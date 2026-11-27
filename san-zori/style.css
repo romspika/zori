@@ -2,7 +2,7 @@
 Theme Name: Касимовские Зори
 Theme URI: https://san-zori.ru
 Description: Тема сайта san-zori.ru: главная, «Новый год», «Цены», «Лечение», «СПА и бани», «Отдых всей семьёй», «Проживание», «Чем заняться», «Вопросы и ответы», «Мероприятия», «Территория», «Как добраться», «Контакты», политика и согласие, приём заявок.
-Version: 1.6.6
+Version: 1.6.7
 Requires at least: 6.0
 Requires PHP: 7.4
 Text Domain: san-zori
@@ -713,3 +713,27 @@ table.tr-table td.num,table.tr-table th.num{width:170px}
 /* ---------- Территория (1.6.6) ---------- */
 .sight__body .sight__more{margin-top:auto;padding-top:6px}
 .sight__body .sight__more a{font-weight:600}
+
+/* ---------- Новый год: программа PDF, бассейны (1.6.7) ---------- */
+.btn-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.stat--link{text-decoration:none;color:inherit}
+.stat--link:hover b{color:var(--blue-m)}
+.pools{position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px 56px;align-items:center;background:var(--blue-d);color:#fff;border-radius:24px;padding:clamp(28px,4vw,48px)}
+.pools::before{content:"";position:absolute;right:-110px;bottom:-110px;width:240px;height:240px;border-radius:50%;border:28px solid rgba(255,194,26,.10);pointer-events:none}
+.pools__txt{display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.pools__txt p{color:#D2E8F6;max-width:44ch}
+.pools__title{display:flex;align-items:flex-end;gap:18px;font-size:clamp(28px,3vw,40px);line-height:1.08}
+.pools__w{padding-bottom:2px}
+.pools__n{font:500 clamp(84px,9vw,128px)/.78 var(--serif);color:var(--sun)}
+.pools__side{position:relative;display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+.pools__list{list-style:none;padding:0;margin:0;width:100%}
+.pools__list li{display:flex;flex-direction:column;gap:2px;padding:12px 0 12px 30px;border-top:1px solid rgba(255,255,255,.18);position:relative}
+.pools__list li:last-child{border-bottom:1px solid rgba(255,255,255,.18)}
+.pools__list li::before{content:"";position:absolute;left:0;top:19px;width:16px;height:10px;background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 10' fill='none' stroke='%23FFC21A' stroke-width='1.8' stroke-linecap='round'%3E%3Cpath d='M1 3c2-2 3 2 5 0s3 2 5 0 3 2 4 0M1 8c2-2 3 2 5 0s3 2 5 0 3 2 4 0'/%3E%3C/svg%3E")}
+.pools__list b{font-weight:600;font-size:18px;color:#fff}
+.pools__list span{font-size:16px;color:#D2E8F6}
+.pools__note{font-size:15px;color:#D2E8F6}
+.spa-grid{margin-top:32px}
+.spa-main .ph{flex:1 1 auto}
+.bas{margin-top:32px}
+@media (max-width:860px){.pools{grid-template-columns:1fr}}

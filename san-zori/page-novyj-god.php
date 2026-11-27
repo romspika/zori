@@ -70,6 +70,7 @@ $programs_short = array(
 		<div class="hero__facts"><span>31 декабря — 10 января</span><span>от 5 100 ₽ в сутки</span><span>Дети с 3 лет</span></div>
 		<div class="hero__btns">
 			<a class="btn btn--sun" href="#zayavka">Забронировать</a>
+			<?php if ( sz_ny_pdf() ) : ?><a class="btn btn--ghost-light" href="<?php echo esc_url( sz_ny_pdf() ); ?>" target="_blank" rel="noopener">Программа на каникулы (PDF)</a><?php endif; ?>
 			<a class="btn btn--ghost-light" href="<?php echo esc_attr( sz_phone_href() ); ?>"><?php echo esc_html( sz_phone() ); ?></a>
 		</div>
 	</div>
@@ -141,7 +142,11 @@ $programs_short = array(
 				<li>Боулинг, бильярд и настольный теннис</li>
 				<li>Прогулки по зимнему лесу вдоль Оки</li>
 			</ul>
-			<a class="btn btn--sun" style="align-self:flex-start;margin-top:8px" href="#zayavka">Забронировать</a>
+			<?php if ( sz_ny_pdf() ) : ?><p>Программа на каникулы с 1 по 10 января — по дням, в отдельном файле.</p><?php endif; ?>
+			<div class="btn-row" style="margin-top:8px">
+				<a class="btn btn--sun" href="#zayavka">Забронировать</a>
+				<?php if ( sz_ny_pdf() ) : ?><a class="btn btn--ghost" href="<?php echo esc_url( sz_ny_pdf() ); ?>" target="_blank" rel="noopener">Программа с 1 января (PDF)</a><?php endif; ?>
+			</div>
 		</div>
 	</div>
 </section>

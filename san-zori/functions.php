@@ -6,7 +6,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'SZ_VER', '1.6.6' );
+define( 'SZ_VER', '1.6.7' );
 
 /* ---------- Настройки темы ---------- */
 add_action( 'after_setup_theme', function () {
@@ -58,13 +58,13 @@ add_action( 'wp_head', function () {
 	echo '<link rel="preload" href="' . esc_url( get_theme_file_uri( 'assets/fonts/golos-text-cyrillic-400-normal.woff2' ) ) . '" as="font" type="font/woff2" crossorigin>' . "\n";
 	echo '<meta name="theme-color" content="#0E4E7A">' . "\n";
 	if ( is_front_page() ) {
-		echo '<meta name="description" content="Санаторий «Касимовские Зори» на берегу Оки в Рязанской области: лечение позвоночника и суставов, торфяная грязь с собственного участка, 13 лечебных программ, коттеджи. Бронирование: ' . esc_attr( sz_phone() ) . '">' . "\n";
+		echo '<meta name="description" content="Санаторий «Касимовские Зори» на берегу Оки в Рязанской области: лечение позвоночника и суставов, торфяная грязь с собственного участка, 13 лечебных программ, три плавательных бассейна, коттеджи. Бронирование: ' . esc_attr( sz_phone() ) . '">' . "\n";
 	} elseif ( is_page( 'lechenie' ) ) {
 		echo '<meta name="description" content="Лечение в санатории «Касимовские Зори»: 13 лечебных программ, Сапожковская торфяная грязь, своя диагностика, каталог процедур с ценами по лечебной путёвке и без лечебной программы, соляная пещера.">' . "\n";
 	} elseif ( is_page( 'spa' ) ) {
 		$bani = sz_leisure_bani();
 		$min  = min( array_column( $bani, 3 ) );
-		echo '<meta name="description" content="СПА и бани в санатории «Касимовские Зори» на Оке: русская баня на воде с купелью, хамам и финская сауна с бассейном от ' . esc_attr( sz_fmt( $min ) ) . ' ₽ за компанию до 6 человек, соляная пещера, СПА-капсула. Запись по телефону ' . esc_attr( sz_phone() ) . '.">' . "\n";
+		echo '<meta name="description" content="СПА в санатории «Касимовские Зори» на Оке: три плавательных бассейна с саунами и хамамами, русская баня на воде с купелью, хамам и финская сауна с бассейном от ' . esc_attr( sz_fmt( $min ) ) . ' ₽ за компанию до 6 человек, соляная пещера, СПА-капсула. Запись по телефону ' . esc_attr( sz_phone() ) . '.">' . "\n";
 	} elseif ( is_page( 'semya' ) ) {
 		echo '<meta name="description" content="Отдых с детьми в санатории «Касимовские Зори» на Оке: лечебная программа для детей 3–14 лет, дети до 3 лет без платы за проживание, коттеджи до 14 гостей, бассейн, боулинг, детская комната и площадка. Бронирование: ' . esc_attr( sz_phone() ) . '">' . "\n";
 	} elseif ( is_page( 'ceny' ) ) {
@@ -120,6 +120,17 @@ function sz_address() {
 function sz_metrika_id() {
 	return preg_replace( '/\D/', '', sz_mod( 'sz_metrika', '' ) );
 }
+/**
+ * Программа новогодних каникул (PDF): путь от корня сайта или полный адрес.
+ * Меняется в «Настроить → Контакты, юрлицо и счётчик»; пусто — кнопки «Программа (PDF)» нет.
+ */
+function sz_ny_pdf() {
+	$u = sz_mod( 'sz_ny_pdf', '/wp-content/uploads/2026/11/new-year-2027.pdf' );
+	if ( '' === $u ) {
+		return '';
+	}
+	return 0 === strpos( $u, '/' ) ? site_url( $u ) : $u;
+}
 /** Номер виджета онлайн-чата Venyoo (из кода вида ...wnew.js?wc=venyoo/default/science&widget_id=НОМЕР). Пусто — чат выключен. */
 function sz_venyoo_id() {
 	return preg_replace( '/\D/', '', sz_mod( 'sz_venyoo', '6459940496605194181' ) );
@@ -138,6 +149,7 @@ add_action( 'customize_register', function ( $wp_customize ) {
 		'sz_map_oid'   => array( 'Яндекс Карты: номер организации (oid), пусто — без карты', '29901253222', 'text' ),
 		'sz_metrika'   => array( 'Номер счётчика Яндекс Метрики', '', 'text' ),
 		'sz_venyoo'    => array( 'Онлайн-чат Venyoo: номер виджета (widget_id), пусто — без чата', '6459940496605194181', 'text' ),
+		'sz_ny_pdf'    => array( 'Новый год: программа PDF (путь из «Медиафайлов» или адрес), пусто — без кнопки', '/wp-content/uploads/2026/11/new-year-2027.pdf', 'text' ),
 		'sz_company'   => array( 'Кто оказывает услуги (для подвала)', 'ООО «Касимовские Зори»', 'text' ),
 		'sz_company_id' => array( 'ИНН / ОГРН (для подвала)', '', 'text' ),
 		'sz_license'   => array( 'Лицензия: номер и дата', '', 'text' ),
@@ -246,8 +258,8 @@ function sz_section_url( $id ) {
 function sz_sections() {
 	return array(
 		'lechenie'      => 'Лечение',
+		'spa'           => 'СПА: бассейн и бани',
 		'kosmetologiya' => 'Косметология',
-		'spa'           => 'СПА и бани',
 		'varianty'      => 'Варианты отдыха',
 		'sport'         => 'Спорт',
 		'prozhivanie'   => 'Проживание',
@@ -315,7 +327,8 @@ function sz_form( $a ) {
 		<input type="hidden" name="action" value="sz_lead">
 		<input type="hidden" name="topic" value="<?php echo esc_attr( $a['topic'] ); ?>">
 		<input type="hidden" name="anchor" value="<?php echo esc_attr( $a['anchor'] ); ?>">
-		<input type="hidden" name="ts" value="<?php echo esc_attr( time() ); ?>">
+		<input type="hidden" name="sz_t" value="<?php echo esc_attr( sz_form_token() ); ?>">
+		<input type="hidden" name="sz_js" value="">
 		<?php wp_referer_field(); ?>
 		<div class="hp" aria-hidden="true"><label>Сайт <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
 		<div class="form-row">
@@ -335,7 +348,7 @@ function sz_form( $a ) {
 				<?php elseif ( 'interest' === $f ) : ?>
 					<label class="field">Тема<select name="offer"><option>Бронирование и цены</option><option>Новый год</option><option>Лечебные программы</option><option>Коттеджи</option><option>Мероприятие или праздник</option><option>Другое</option></select></label>
 				<?php elseif ( 'spa' === $f ) : ?>
-					<label class="field">Что интересует<select name="offer"><option>Русская баня на воде</option><option>Хамам с бассейном</option><option>Финская сауна с бассейном</option><option>Соляная пещера</option><option>СПА-капсула</option><option>Другое</option></select></label>
+					<label class="field">Что интересует<select name="offer"><option>Бассейн</option><option>Русская баня на воде</option><option>Хамам с бассейном</option><option>Финская сауна с бассейном</option><option>Соляная пещера</option><option>СПА-капсула</option><option>Другое</option></select></label>
 				<?php elseif ( 'family' === $f ) : ?>
 					<label class="field">Состав семьи<select name="guests"><option>2 взрослых и ребёнок</option><option>2 взрослых и 2 детей</option><option>1 взрослый и ребёнок</option><option>Большая семья или компания</option><option>Ребёнок до 3 лет</option></select></label>
 				<?php elseif ( 'treatment' === $f ) : ?>
@@ -371,9 +384,10 @@ function sz_handle_lead() {
 	$anchor = sanitize_key( isset( $_POST['anchor'] ) ? wp_unslash( $_POST['anchor'] ) : 'zayavka' );
 	$ok_url = add_query_arg( array( 'sent' => '1', 'f' => $anchor ), $back ) . '#' . $anchor;
 
-	// Ловушка для ботов: скрытое поле заполнено или форма отправлена быстрее чем за 2 секунды.
-	$ts = isset( $_POST['ts'] ) ? (int) $_POST['ts'] : 0;
-	if ( ! empty( $_POST['website'] ) || ( $ts && time() - $ts < 2 ) ) {
+	// Явный робот: заполнено скрытое поле или форма отправлена быстрее чем за 3 секунды после открытия страницы.
+	// Такие заявки не сохраняем, но отвечаем «спасибо», чтобы робот не подбирал обход.
+	$tok = sz_form_token_check( isset( $_POST['sz_t'] ) ? sanitize_text_field( wp_unslash( $_POST['sz_t'] ) ) : '' );
+	if ( ! empty( $_POST['website'] ) || ( $tok && $tok['age'] < 3 ) ) {
 		wp_safe_redirect( $ok_url );
 		exit;
 	}
@@ -412,6 +426,23 @@ function sz_handle_lead() {
 	$body  = implode( "\n", $lines );
 	$title = ( $rows['Имя'] ? $rows['Имя'] : 'Без имени' ) . ' — ' . $phone;
 
+	// Похоже на спам: сохраняем в «Заявки → Спам» без письма, чтобы менеджер мог проверить и вернуть.
+	$js      = isset( $_POST['sz_js'] ) ? sanitize_text_field( wp_unslash( $_POST['sz_js'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification
+	$reasons = sz_lead_spam_reasons( $tok, $js, $rows['Имя'], $rows['Комментарий'], $phone );
+	if ( $reasons ) {
+		$post_id = wp_insert_post( array(
+			'post_type'    => 'sz_lead',
+			'post_status'  => 'sz_spam',
+			'post_title'   => $title,
+			'post_content' => $body,
+		) );
+		if ( $post_id && ! is_wp_error( $post_id ) ) {
+			update_post_meta( $post_id, '_sz_mail', 'спам: ' . implode( '; ', $reasons ) . ' — письмо не отправлялось' );
+		}
+		wp_safe_redirect( $ok_url );
+		exit;
+	}
+
 	$post_id = wp_insert_post( array(
 		'post_type'    => 'sz_lead',
 		'post_status'  => 'private',
@@ -447,6 +478,119 @@ add_action( 'manage_sz_lead_posts_custom_column', function ( $col, $id ) {
 	}
 }, 10, 2 );
 
+/* ---------- Защита заявок от спама ---------- */
+/**
+ * Метка формы: время открытия страницы и подпись (подделать без ключей сайта нельзя).
+ * Браузер человека, начавшего заполнять форму, дописывает в поле sz_js перевёрнутую подпись (assets/js/main.js).
+ */
+function sz_form_token() {
+	$t = time();
+	return $t . '.' . sz_form_sig( $t );
+}
+function sz_form_sig( $t ) {
+	return substr( hash_hmac( 'sha256', 'sz-form|' . (int) $t, wp_salt( 'nonce' ) ), 0, 20 );
+}
+/** Метка верна — array( 'age' => секунд с открытия страницы, 'sig' => подпись ), иначе null. */
+function sz_form_token_check( $tok ) {
+	if ( ! preg_match( '/^(\d{9,11})\.([a-f0-9]{20})$/', (string) $tok, $m ) ) {
+		return null;
+	}
+	if ( ! hash_equals( sz_form_sig( (int) $m[1] ), $m[2] ) ) {
+		return null;
+	}
+	return array( 'age' => time() - (int) $m[1], 'sig' => $m[2] );
+}
+/** Почему заявка похожа на спам: список причин, пустой — заявка обычная. */
+function sz_lead_spam_reasons( $tok, $js, $name, $comment, $phone ) {
+	$r = array();
+	if ( ! $tok ) {
+		$r[] = 'нет метки формы — отправлено не со страницы сайта';
+	} elseif ( strrev( $tok['sig'] ) !== $js ) {
+		$r[] = 'форма заполнена не в браузере';
+	}
+	if ( sz_text_has_link( $name . ' ' . $comment ) ) {
+		$r[] = 'адрес сайта в тексте';
+	}
+	if ( sz_text_is_foreign( $comment ) ) {
+		$r[] = 'комментарий без русских букв';
+	}
+	if ( 0 === strpos( ltrim( $phone ), '+1' ) && 11 === strlen( preg_replace( '/\D/', '', $phone ) ) ) {
+		$r[] = 'номер США или Канады';
+	}
+	return $r;
+}
+/** Ссылка или адрес сайта в тексте (адрес почты ссылкой не считается). */
+function sz_text_has_link( $text ) {
+	$text = preg_replace( '/[^\s@]+@[^\s@]+\.[a-z]{2,}/iu', ' ', (string) $text );
+	return (bool) preg_match( '~https?://|www\.|\b[a-z0-9][a-z0-9-]*\.(?:com|net|org|pro|info|biz|io|co|xyz|online|site|top|club|shop|store|app|link|click|ru|su|me|us|uk|de|in)\b~iu', $text );
+}
+/** Текст без русских букв, но с иностранными словами (от трёх слов). */
+function sz_text_is_foreign( $text ) {
+	return ! preg_match( '/\p{Cyrillic}/u', (string) $text ) && preg_match_all( '/[a-z]{3,}/i', (string) $text ) >= 3;
+}
+
+// Статус «Спам» для заявок: в общий список не попадает, своя вкладка «Спам (N)».
+add_action( 'init', function () {
+	register_post_status( 'sz_spam', array(
+		'label'                     => 'Спам',
+		'public'                    => false,
+		'internal'                  => false,
+		'protected'                 => true,
+		'exclude_from_search'       => true,
+		'show_in_admin_all_list'    => false,
+		'show_in_admin_status_list' => true,
+		/* translators: %s: число заявок */
+		'label_count'               => _n_noop( 'Спам <span class="count">(%s)</span>', 'Спам <span class="count">(%s)</span>' ),
+	) );
+} );
+
+// Ссылка «В спам» / «Не спам» под заявкой в списке.
+add_filter( 'post_row_actions', function ( $actions, $post ) {
+	if ( 'sz_lead' !== $post->post_type || ! current_user_can( 'edit_post', $post->ID ) ) {
+		return $actions;
+	}
+	$to  = 'sz_spam' === $post->post_status ? 'private' : 'sz_spam';
+	$url = wp_nonce_url( admin_url( 'admin-post.php?action=sz_lead_status&post=' . $post->ID . '&to=' . $to ), 'sz_lead_status_' . $post->ID );
+	$actions['sz_spam'] = '<a href="' . esc_url( $url ) . '">' . ( 'private' === $to ? 'Не спам' : 'В спам' ) . '</a>';
+	unset( $actions['inline hide-if-no-js'] ); // «Свойства» сбросили бы статус «Спам».
+	return $actions;
+}, 10, 2 );
+
+add_action( 'admin_post_sz_lead_status', function () {
+	$id = isset( $_GET['post'] ) ? (int) $_GET['post'] : 0; // phpcs:ignore WordPress.Security.NonceVerification
+	$to = ( isset( $_GET['to'] ) && 'private' === $_GET['to'] ) ? 'private' : 'sz_spam'; // phpcs:ignore WordPress.Security.NonceVerification
+	check_admin_referer( 'sz_lead_status_' . $id );
+	if ( ! $id || 'sz_lead' !== get_post_type( $id ) || ! current_user_can( 'edit_post', $id ) ) {
+		wp_die( 'Нет доступа к заявке.' );
+	}
+	wp_update_post( array( 'ID' => $id, 'post_status' => $to ) );
+	if ( 'private' === $to ) {
+		update_post_meta( $id, '_sz_mail', 'возвращена из спама — письмо не отправлялось' );
+	}
+	wp_safe_redirect( admin_url( 'edit.php?post_type=sz_lead' . ( 'private' === $to ? '&post_status=sz_spam' : '' ) ) );
+	exit;
+} );
+
+// Спам старше 30 дней удаляется сам, раз в сутки.
+add_action( 'sz_spam_cleanup', function () {
+	$ids = get_posts( array(
+		'post_type'      => 'sz_lead',
+		'post_status'    => 'sz_spam',
+		'fields'         => 'ids',
+		'posts_per_page' => 200,
+		'no_found_rows'  => true,
+		'date_query'     => array( array( 'before' => '30 days ago' ) ),
+	) );
+	foreach ( $ids as $id ) {
+		wp_delete_post( $id, true );
+	}
+} );
+add_action( 'init', function () {
+	if ( ! wp_next_scheduled( 'sz_spam_cleanup' ) ) {
+		wp_schedule_event( time() + HOUR_IN_SECONDS, 'daily', 'sz_spam_cleanup' );
+	}
+} );
+
 /* ---------- Страницы темы ---------- */
 /** Создаёт недостающие страницы темы. Срабатывает при активации и после обновления темы. */
 function sz_ensure_pages() {
@@ -454,7 +598,7 @@ function sz_ensure_pages() {
 		'novyj-god' => 'Новый год 2027 в санатории «Касимовские Зори»',
 		'ceny'      => 'Цены',
 		'lechenie'  => 'Лечение',
-		'spa'       => 'СПА и бани',
+		'spa'       => 'СПА: бассейн и бани',
 		'semya'     => 'Отдых всей семьёй',
 		'prozhivanie' => 'Проживание',
 		'chem-zanyatsya' => 'Чем заняться',
@@ -475,6 +619,16 @@ function sz_ensure_pages() {
 				'post_title'   => $title,
 				'post_content' => '',
 			) );
+		}
+	}
+	// Переименованные страницы: старое название меняем, только если его не правили вручную.
+	$renamed = array(
+		'spa' => array( 'СПА и бани', 'СПА: бассейн и бани' ),
+	);
+	foreach ( $renamed as $slug => $names ) {
+		$p = get_page_by_path( $slug );
+		if ( $p && $names[0] === $p->post_title ) {
+			wp_update_post( array( 'ID' => $p->ID, 'post_title' => $names[1] ) );
 		}
 	}
 	if ( '/%postname%/' !== get_option( 'permalink_structure' ) ) {

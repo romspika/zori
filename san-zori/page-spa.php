@@ -1,7 +1,7 @@
 <?php
 /**
- * Страница «СПА и бани»: баня на воде, хамам, сауна, соляная пещера, СПА-капсула, бассейн.
- * Данные: inc/leisure-data.php (цены бань), inc/treatment-data.php (пещера, СПА-капсула), inc/spa-data.php (подписи).
+ * Страница «СПА: бассейн и бани»: три бассейна, баня на воде, хамам, сауна, соляная пещера, СПА-капсула.
+ * Данные: inc/leisure-data.php (цены бань), inc/treatment-data.php (пещера, СПА-капсула), inc/spa-data.php (бассейны, подписи).
  */
 get_header();
 
@@ -35,13 +35,13 @@ $both_price = function ( $it ) {
 	return sz_treatment_cell( $it[1] ) . ' / ' . sz_treatment_cell( $it[2] );
 };
 ?>
-<section class="hero hero--page" aria-label="СПА и бани в санатории «Касимовские Зори»">
+<section class="hero hero--page" aria-label="СПА: бассейн и бани в санатории «Касимовские Зори»">
 	<div class="hero__img"><?php echo sz_img( 'spa-hero', 'Баня на воде на берегу Оки', true ); // phpcs:ignore ?></div>
 	<div class="wrap hero__in">
 		<p class="hero__kicker">Санаторий «Касимовские Зори», берег Оки</p>
-		<h1>СПА и бани</h1>
-		<p class="hero__lead">Русская баня на воде, хамам и финская сауна с бассейном, соляная пещера и СПА-капсула. Бани — для компании до 6 человек.</p>
-		<div class="hero__facts"><span>Баня на воде с купелью</span><span>Хамам и сауна с бассейном</span><span>Бани от <?php echo esc_html( sz_fmt( $min_bath ) ); ?>&nbsp;₽ за компанию</span></div>
+		<h1>СПА: бассейн и бани</h1>
+		<p class="hero__lead">Три плавательных бассейна с саунами и хамамами, русская баня на воде, соляная пещера и СПА-капсула. Бани — для компании до 6 человек.</p>
+		<div class="hero__facts"><span>3 плавательных бассейна</span><span>Баня на воде с купелью</span><span>Бани от <?php echo esc_html( sz_fmt( $min_bath ) ); ?>&nbsp;₽ за компанию</span></div>
 		<div class="hero__btns">
 			<a class="btn btn--sun" href="#bani">Бани и цены</a>
 			<a class="btn btn--ghost-light" href="#zayavka">Записаться</a>
@@ -52,12 +52,39 @@ $both_price = function ( $it ) {
 <section class="page-head" style="padding-top:32px">
 	<div class="wrap">
 		<nav class="jump" style="margin-top:0" aria-label="Разделы страницы">
-			<a class="hot" href="#bani">Бани</a>
+			<a class="hot" href="#basseyn">Бассейны</a>
+			<a href="#bani">Бани</a>
 			<a href="#peshchera">Соляная пещера</a>
 			<a href="#kapsula">СПА-капсула</a>
-			<a href="#basseyn">Бассейн</a>
 			<a href="#zayavka">Заявка</a>
 		</nav>
+	</div>
+</section>
+
+<!-- Бассейны -->
+<section class="sec sec--white" id="basseyn">
+	<div class="wrap">
+		<div class="sec__head">
+			<h2>Бассейны и что входит в путёвку</h2>
+			<p>Три плавательных бассейна — в корпусах № 1 и № 2 и в спортивном комплексе. Бассейн и часть банных процедур входят в некоторые путёвки.</p>
+		</div>
+		<?php echo sz_pools_band( false ); // phpcs:ignore ?>
+		<div class="bas">
+			<?php if ( sz_has_img( 'fun-basseyn' ) ) : ?><div class="ph bas__ph"><?php echo sz_img( 'fun-basseyn', 'Большой бассейн в корпусе № 1' ); // phpcs:ignore ?></div><?php endif; ?>
+			<div class="bas__txt">
+				<ul class="inc">
+					<?php foreach ( sz_spa_included() as $x ) : ?>
+						<li><b><?php echo esc_html( $x[0] ); ?></b><span><?php echo esc_html( $x[1] ); ?></span></li>
+					<?php endforeach; ?>
+				</ul>
+				<?php if ( $swim && null !== $swim[2] ) : ?>
+					<ul class="lines lines--price">
+						<li><span>Лечебное плавание в бассейне, 1 час</span><b><?php echo esc_html( sz_fmt( $swim[2] ) ); ?>&nbsp;₽</b></li>
+					</ul>
+					<p class="small muted">Цена из прейскуранта «без лечебной программы». Справка о возможности посещать бассейн есть среди документов санаторно-курортной карты, подробности — в разделе «<a href="<?php echo $url_lech; // phpcs:ignore ?>#karta">Санаторно-курортная карта</a>».</p>
+				<?php endif; ?>
+			</div>
+		</div>
 	</div>
 </section>
 
@@ -161,34 +188,8 @@ $both_price = function ( $it ) {
 	</div>
 </section>
 
-<!-- Бассейн -->
-<section class="sec sec--white" id="basseyn">
-	<div class="wrap">
-		<div class="sec__head">
-			<h2>Бассейн и что входит в путёвку</h2>
-			<p>Бассейн и часть банных процедур входят в некоторые путёвки.</p>
-		</div>
-		<div class="bas">
-			<?php if ( sz_has_img( 'fun-basseyn' ) ) : ?><div class="ph bas__ph"><?php echo sz_img( 'fun-basseyn', 'Бассейн корпуса № 1' ); // phpcs:ignore ?></div><?php endif; ?>
-			<div class="bas__txt">
-				<ul class="inc">
-					<?php foreach ( sz_spa_included() as $x ) : ?>
-						<li><b><?php echo esc_html( $x[0] ); ?></b><span><?php echo esc_html( $x[1] ); ?></span></li>
-					<?php endforeach; ?>
-				</ul>
-				<?php if ( $swim && null !== $swim[2] ) : ?>
-					<ul class="lines lines--price">
-						<li><span>Лечебное плавание в бассейне, 1 час</span><b><?php echo esc_html( sz_fmt( $swim[2] ) ); ?>&nbsp;₽</b></li>
-					</ul>
-					<p class="small muted">Цена из прейскуранта «без лечебной программы». Справка о возможности посещать бассейн есть среди документов санаторно-курортной карты, подробности — в разделе «<a href="<?php echo $url_lech; // phpcs:ignore ?>#karta">Санаторно-курортная карта</a>».</p>
-				<?php endif; ?>
-			</div>
-		</div>
-	</div>
-</section>
-
 <!-- Заявка -->
-<section class="sec" id="zayavka">
+<section class="sec sec--white" id="zayavka">
 	<div class="wrap contact">
 		<div class="contact__form">
 			<h2>Записаться в баню или на процедуру</h2>
@@ -196,7 +197,7 @@ $both_price = function ( $it ) {
 			<?php
 			echo sz_form( array( // phpcs:ignore
 				'anchor' => 'zayavka',
-				'topic'  => 'СПА и бани (страница «СПА и бани»)',
+				'topic'  => 'СПА (страница «СПА: бассейн и бани»)',
 				'fields' => array( 'name', 'phone', 'spa', 'comment' ),
 				'button' => 'Отправить заявку',
 			) );

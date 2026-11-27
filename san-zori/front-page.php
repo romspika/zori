@@ -46,7 +46,10 @@ $ny = esc_url( home_url( '/novyj-god/' ) );
 					<li><span>Коттедж до 5 гостей</span><b>от 12 150 ₽</b></li>
 					<li><span>Лечебные программы с 3 января</span><b>от 6 800 ₽</b></li>
 				</ul>
-				<a class="btn btn--sun" href="<?php echo $ny; // phpcs:ignore ?>">Подробнее</a>
+				<div class="btn-row">
+					<a class="btn btn--sun" href="<?php echo $ny; // phpcs:ignore ?>">Подробнее</a>
+					<?php if ( sz_ny_pdf() ) : ?><a class="btn btn--ghost-light" href="<?php echo esc_url( sz_ny_pdf() ); ?>" target="_blank" rel="noopener">Программа (PDF)</a><?php endif; ?>
+				</div>
 			</div>
 			<a class="ny__media" href="<?php echo $ny; // phpcs:ignore ?>" aria-label="Новогодние предложения — подробнее"><?php echo sz_img( 'ny-banner', 'Зимний лес и коттеджи санатория' ); // phpcs:ignore ?></a>
 		</div>
@@ -60,7 +63,7 @@ $ny = esc_url( home_url( '/novyj-god/' ) );
 			$alts = array(
 				'lechenie'      => 'Кабинет водолечения',
 				'kosmetologiya' => 'СПА-капсула',
-				'spa'           => 'Бассейн СПА-комплекса',
+				'spa'           => 'Бассейн спортивного комплекса',
 				'varianty'      => 'Территория санатория летом',
 				'sport'         => 'Бильярд',
 				'prozhivanie'   => 'Номер санатория',
@@ -87,6 +90,7 @@ $ny = esc_url( home_url( '/novyj-god/' ) );
 			<svg class="stats__sun" width="72" height="36" viewBox="0 0 72 36" aria-hidden="true"><path d="M0 36a36 36 0 0 1 72 0z" fill="#FFC21A"/></svg>
 			<div class="stat"><b>13</b><span>лечебных программ</span></div>
 			<div class="stat"><b>70</b><span>видов лечебных процедур</span></div>
+			<a class="stat stat--link" href="#spa"><b>3</b><span>плавательных бассейна</span></a>
 			<div class="stat"><b>10 га</b><span>благоустроенной территории</span></div>
 			<div class="stat"><b>450</b><span>мест для размещения</span></div>
 		</div>
@@ -169,8 +173,54 @@ $ny = esc_url( home_url( '/novyj-god/' ) );
 	</div>
 </section>
 
+<!-- СПА: бассейн и бани -->
+<?php
+// Цены бань — из inc/leisure-data.php, как на страницах «СПА» и «Цены».
+$bani      = array_column( sz_leisure_bani(), null, 0 );
+$bani_line = function ( $k ) use ( $bani ) {
+	return isset( $bani[ $k ] ) ? ' До 6 человек, ' . $bani[ $k ][2] . "\u{00A0}— " . str_replace( ' ', "\u{00A0}", sz_fmt( $bani[ $k ][3] ) ) . "\u{00A0}₽." : '';
+};
+?>
+<section class="sec" id="spa">
+	<div class="wrap">
+		<div class="sec__head">
+			<h2>СПА: бассейн и бани</h2>
+			<p>Три плавательных бассейна с саунами и хамамами, плавучая русская баня на Оке, соляная пещера — чтобы восстановиться после процедур или просто отдохнуть.</p>
+		</div>
+		<?php echo sz_pools_band(); // phpcs:ignore ?>
+		<div class="flex spa-grid">
+			<div class="spa-main">
+				<div class="ph ph--sky"><?php echo sz_img( 'fun-basseyn', 'Большой бассейн в корпусе № 1' ); // phpcs:ignore ?></div>
+				<h3 class="h3">Большой бассейн в корпусе № 1</h3>
+				<p class="muted">Самый большой из трёх бассейнов санатория. При нём, как и при двух других, — финская сауна и хамам.</p>
+			</div>
+			<div class="spa-side">
+				<?php
+				$spa_rows = array(
+					array( 'spa-main', 'Хамам с бассейном', 'Турецкая парная с мягким влажным паром и бассейн.' . $bani_line( 'hamam' ), 'ph--sky' ),
+					array( 'spa-sauna', 'Финская сауна с бассейном', 'Сухой жар и прохладный бассейн.' . $bani_line( 'sauna' ), '' ),
+					array( 'spa-banya', 'Русская дровяная баня на воде', 'Плавучая баня с купелью прямо на Оке.' . $bani_line( 'banya' ), 'ph--cream' ),
+					array( 'spa-salt', 'Соляная пещера', 'Сеанс климатотерапии: воздух без пыли, насыщенный ионами соли. Полезна при бронхитах, аллергии и частых простудах.', 'ph--sky' ),
+				);
+				foreach ( $spa_rows as $r ) :
+					?>
+					<div class="spa-row">
+						<?php if ( sz_has_img( $r[0] ) ) : ?><div class="ph <?php echo esc_attr( $r[3] ); ?>"><?php echo sz_img( $r[0], $r[1] ); // phpcs:ignore ?></div><?php endif; ?>
+						<div><h3><?php echo esc_html( $r[1] ); ?></h3><p><?php echo esc_html( $r[2] ); ?></p></div>
+					</div>
+				<?php endforeach; ?>
+			</div>
+		</div>
+		<p class="note">Простыню и полотенце выдают. Каждый следующий гость — 500–600 ₽, каждый следующий час — 1 500 ₽.</p>
+		<div class="cta-row">
+			<a class="btn btn--green" href="<?php echo esc_url( home_url( '/spa/' ) ); ?>">Всё о бассейнах, банях и СПА</a>
+			<a class="btn btn--ghost" href="<?php echo esc_url( home_url( '/spa/#peshchera' ) ); ?>">Соляная пещера</a>
+		</div>
+	</div>
+</section>
+
 <!-- Косметология -->
-<section class="sec" id="kosmetologiya">
+<section class="sec sec--white" id="kosmetologiya">
 	<div class="wrap">
 		<div class="band band--sky">
 			<div style="flex:1 1 420px;display:flex;flex-direction:column;gap:14px">
@@ -188,43 +238,6 @@ $ny = esc_url( home_url( '/novyj-god/' ) );
 				</div>
 			</div>
 			<div class="ph ph--sky" style="flex:1 1 320px;min-height:300px;background:#BFE0F7"><?php echo sz_img( 'kosmetologiya', 'СПА-капсула' ); // phpcs:ignore ?></div>
-		</div>
-	</div>
-</section>
-
-<!-- СПА -->
-<section class="sec sec--white" id="spa">
-	<div class="wrap">
-		<div class="sec__head">
-			<h2>СПА и бани</h2>
-			<p>Плавучая русская баня на Оке, хамам и финская сауна с бассейном, соляная пещера — чтобы восстановиться после процедур или просто отдохнуть.</p>
-		</div>
-		<div class="flex">
-			<div class="spa-main">
-				<div class="ph ph--sky"><?php echo sz_img( 'spa-main', 'Хамам' ); // phpcs:ignore ?></div>
-				<h3 class="h3">Хамам с бассейном</h3>
-				<p class="muted">Турецкая парная с мягким влажным паром и бассейн. До 6 человек, 2 часа — 3 850 ₽.</p>
-			</div>
-			<div class="spa-side">
-				<?php
-				$spa_rows = array(
-					array( 'spa-banya', 'Русская дровяная баня на воде', 'Плавучая баня с купелью прямо на Оке. До 6 человек, 3 часа — 6 930 ₽.', 'ph--cream' ),
-					array( 'spa-sauna', 'Финская сауна с бассейном', 'Сухой жар и прохладный бассейн. До 6 человек, 2 часа — 3 850 ₽.', '' ),
-					array( 'spa-salt', 'Соляная пещера', 'Сеанс климатотерапии: воздух без пыли, насыщенный ионами соли. Полезна при бронхитах, аллергии и частых простудах.', 'ph--sky' ),
-				);
-				foreach ( $spa_rows as $r ) :
-					?>
-					<div class="spa-row">
-						<?php if ( sz_has_img( $r[0] ) ) : ?><div class="ph <?php echo esc_attr( $r[3] ); ?>"><?php echo sz_img( $r[0], $r[1] ); // phpcs:ignore ?></div><?php endif; ?>
-						<div><h3><?php echo esc_html( $r[1] ); ?></h3><p><?php echo esc_html( $r[2] ); ?></p></div>
-					</div>
-				<?php endforeach; ?>
-			</div>
-		</div>
-		<p class="note">Простыню и полотенце выдают. Каждый следующий гость — 500–600 ₽, каждый следующий час — 1 500 ₽.</p>
-		<div class="cta-row">
-			<a class="btn btn--green" href="<?php echo esc_url( home_url( '/spa/' ) ); ?>">Все о банях и СПА</a>
-			<a class="btn btn--ghost" href="<?php echo esc_url( home_url( '/spa/#peshchera' ) ); ?>">Соляная пещера</a>
 		</div>
 	</div>
 </section>

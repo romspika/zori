@@ -40,6 +40,20 @@
     }
   });
 
+  // Защита заявок от спама: ключ появляется, только когда человек начал заполнять форму в браузере.
+  // Роботы, которые отправляют форму без браузера, его не передают — такие заявки уходят в «Заявки → Спам».
+  document.querySelectorAll('form.sz-form').forEach(function (f) {
+    var t = f.querySelector('input[name="sz_t"]');
+    var k = f.querySelector('input[name="sz_js"]');
+    if (!t || !k) return;
+    var arm = function () {
+      k.value = (t.value.split('.')[1] || '').split('').reverse().join('');
+    };
+    ['focusin', 'pointerdown', 'keydown', 'touchstart'].forEach(function (ev) {
+      f.addEventListener(ev, arm, { once: true, passive: true });
+    });
+  });
+
   // Кнопка «Скопировать адрес».
   document.querySelectorAll('[data-copy]').forEach(function (btn) {
     btn.addEventListener('click', function () {
