@@ -2,36 +2,88 @@ slot,source,max_width,where
 hero,glavnaya/glavnaya-08.jpg,1920,Главная — первый экран
 ny-hero,glavnaya/glavnaya-07.jpg,1920,«Новый год» — первый экран
 ny-banner,glavnaya/glavnaya-01.jpg,1200,Главная — новогодний баннер
-tile-lechenie,medkabinety/medkabinety-12.jpg,700,Плитка «Лечение»
-tile-kosmetologiya,medkabinety/medkabinety-07.jpg,700,Плитка «Косметология»
-tile-spa,medkabinety/medkabinety-26.jpg,700,Плитка «СПА-комплекс»
+tile-lechenie,Лечение/IMG_9827.jpg,700,Плитка «Лечение»
+tile-kosmetologiya,Лечение/IMG_9813.jpg,700,Плитка «Косметология»
+tile-spa,Спорткомплекс/Бассейн хаммама_Спорткомплекс.jpg,700,Плитка «СПА-комплекс»
 tile-varianty,glavnaya/glavnaya-04.jpg,700,Плитка «Варианты отдыха»
-tile-sport,kottedzhi/kottedzhi-28.jpg,700,Плитка «Спорт»
+tile-sport,Ресторан/Бильярд_Ресторан1.jpg,700,Плитка «Спорт»
 tile-prozhivanie,nomera/nomera-01.jpg,700,Плитка «Проживание»
-tile-meropriyatiya,glavnaya/glavnaya-03.jpg,700,Плитка «Праздники и мероприятия»
+tile-meropriyatiya,виды/ротонда2.jpg,700,Плитка «Праздники и мероприятия»
 mud,glavnaya/glavnaya-09.jpg,700,Лечение — блок про грязь
-kosmetologiya,medkabinety/medkabinety-06.jpg,1000,Косметология
-spa-main,medkabinety/medkabinety-09.jpg,1200,СПА — хамам
-spa-sauna,medkabinety/medkabinety-25.jpg,700,СПА — сауна с бассейном
-var-health,medkabinety/medkabinety-14.jpg,800,Варианты — для здоровья
-var-family,glavnaya/glavnaya-02.jpg,800,Варианты — семьям
-var-corp,glavnaya/glavnaya-06.jpg,800,Варианты — корпоративным
-var-celebr,glavnaya/glavnaya-03.jpg,800,Варианты — торжества
-sport-pool,medkabinety/medkabinety-25.jpg,800,Спорт — бассейн
-sport-bowling,kottedzhi/kottedzhi-28.jpg,800,Спорт — бильярд
+kosmetologiya,Лечение/IMG_9810.jpg,1000,Косметология
+spa-main,Спорткомплекс/Бассейн хаммама_Спорткомплекс1.jpg,1200,СПА — хамам с бассейном (спорткомплекс)
+spa-sauna,Спорткомплекс/Сауна_спортивный комплекс_Ресторан1.jpg,700,СПА — финская сауна (спорткомплекс)
+var-health,Лечение/IMG_9831.jpg,800,Варианты — для здоровья
+var-family,Яблоневый сад/сад.JPG,800,Варианты — семьям (яблоневый сад у реки)
+var-corp,виды/XXXL.jpg,800,Варианты — корпоративным
+var-celebr,виды/ротонда2.jpg,800,Варианты — торжества
+sport-pool,Корпус № 1 (Санаторий)/Бассейн/Бассейн_Корпус 1 (санаторий)2.jpg,800,Спорт — бассейн корпуса №1
+sport-bowling,Ресторан/Бильярд_Ресторан.jpg,800,Спорт — бильярд
 sport-winter,glavnaya/glavnaya-07.jpg,800,Спорт — зимой
 sport-summer,glavnaya/glavnaya-04.jpg,800,Спорт — летом
-stay-rooms,nomera/nomera-02.jpg,1000,Проживание — номера
+stay-rooms,Корпус № 1 (Санаторий)/Номера/2-местный стандарт.JPG,1000,Проживание — номера
 stay-cottages,kottedzhi/kottedzhi-11.jpg,1000,Проживание — коттеджи
 stay-korpus2,vip-korpus/vip-korpus-02.jpg,1000,Проживание — корпус №2
-ev-wedding,glavnaya/glavnaya-02.jpg,1000,Мероприятия — свадьбы
-ev-business,glavnaya/glavnaya-06.jpg,1000,Мероприятия — бизнес
+ev-wedding,"виды/ротонда, розы катер.jpg",1000,Мероприятия — свадьбы
+ev-business,виды/админ.jpg,1000,Мероприятия — бизнес
 ev-kids,glavnaya/glavnaya-01.jpg,1000,Мероприятия — семейные праздники
-terr-1,glavnaya/glavnaya-02.jpg,1400,Территория — большое фото
-terr-2,glavnaya/glavnaya-06.jpg,800,Территория
-terr-3,glavnaya/glavnaya-05.jpg,800,Территория
+terr-1,виды/mmznxifi-00.jpg,1400,Территория — большое фото
+terr-2,виды/IMG_0327.jpg,800,Территория
+terr-3,Яблоневый сад/яблоневый сад.jpg,800,Территория — яблоневый сад
 ny-rooms,nomera/nomera-05.jpg,1000,«Новый год» — номер с завтраком
-ny-lite,medkabinety/medkabinety-26.jpg,1000,«Новый год» — путёвка «Лайт»
+ny-lite,Корпус № 1 (Санаторий)/Бассейн/Бассейн_Корпус 1 (санаторий)1.jpg,1000,«Новый год» — путёвка «Лайт» (бассейн корпуса №1)
 ny-cottages,kottedzhi/kottedzhi-11.jpg,1000,«Новый год» — коттедж
 ny-programs,medkabinety/medkabinety-12.jpg,1000,«Новый год» — лечебные программы
 ny-poster,afisha/afisha-02.jpg,941,«Новый год» — афиша праздничной программы
+prozhivanie-hero,prozhivanie/prozhivanie-01.jpg,1920,Проживание — первый экран (шапка страниц проживания старого сайта; 1610×850)
+room-odnomestnyj,Корпус № 1 (Санаторий)/Номера/1-местный номер.JPG,900,Проживание — одноместный стандарт
+room-dvuhmestnyj,Корпус № 1 (Санаторий)/Номера/2-местный стандарт 3-й этаж.jpg,900,Проживание — двухместный стандарт
+room-trehmestnyj,nomera/nomera-07.jpg,900,Проживание — трёхместный стандарт
+room-polulyuks,Корпус № 1 (Санаторий)/Номера/полулюкс 3-этаж.JPG,900,Проживание — полулюкс
+room-lyuks,nomera/nomera-01.jpg,900,Проживание — люкс
+cottage-1,kottedzhi/kottedzhi-01.jpg,900,Проживание — коттедж №1
+cottage-2,kottedzhi/kottedzhi-11.jpg,900,Проживание — коттедж №2
+cottage-3,kottedzhi/kottedzhi-18.jpg,900,Проживание — коттедж №3
+cottage-4,kottedzhi/kottedzhi-25.jpg,900,Проживание — коттедж №4 (850 px; мало)
+cottage-5,kottedzhi/kottedzhi-29.jpg,900,Проживание — коттедж №5
+cottage-6,kottedzhi/kottedzhi-36.jpg,900,Проживание — коттедж №6
+cottage-7,kottedzhi/kottedzhi-43.jpg,900,Проживание — коттедж №7
+cottage-8,kottedzhi/kottedzhi-50.jpg,900,Проживание — коттедж №8
+cottage-9,kottedzhi/kottedzhi-56.jpg,900,Проживание — коттедж №9
+cottage-10,kottedzhi/kottedzhi-63.jpg,900,Проживание — коттедж №10
+cottage-11,kottedzhi/kottedzhi-70.jpg,900,Проживание — коттедж №11
+fun-banya,Баня на воде/1.JPG,1200,"Чем заняться — баня на воде (большая плитка, снаружи)"
+fun-basseyn,Корпус № 1 (Санаторий)/Бассейн/Бассейн_Корпус 1 (санаторий)3.jpg,800,Чем заняться — бассейн корпуса №1
+fun-boulin,Ресторан/IMG_9977.jpg,800,Чем заняться — боулинг
+fun-bilyard,Ресторан/Бильярд_Ресторан.jpg,800,Чем заняться — бильярд
+fun-lyzhi,glavnaya/glavnaya-07.jpg,800,Чем заняться — лыжи (зимний кадр; можно заменить)
+fun-konki,весна/autumn2016_29.jpg,800,"Чем заняться — коньки и ватрушки (временно зимний пейзаж территории 900×600, не каток; лучше заменить кадром катка или горки)"
+see-tropa,вид на реку с горки .JPG,1400,"Что посетить — Тропа Кудеяра (большая плитка; панорама Оки с высокого берега, 1024×682; лучше заменить кадром с самой тропы)"
+see-mechet,,800,Что посетить — мечеть и Текие Шах Али хана (фото нужно своё)
+see-samovar,,800,Что посетить — музей «Русский самовар» (фото нужно своё)
+see-ryady,,800,Что посетить — Соборная площадь и торговые ряды (фото нужно своё)
+see-monastyr,,800,Что посетить — Никольский Шостьенский монастырь (фото нужно своё)
+see-tatar,,800,Страница «Чем заняться» — Татарский центр культуры (фото нужно своё)
+see-syuyumbike,,800,Страница «Чем заняться» — памятник Сююмбике (фото нужно своё)
+lechenie-hero,Лечение/IMG_9792.jpg,1920,"Лечение — первый экран (длинный зал, снимок санатория 5184 px; запасной вариант — Лечение/IMG_9855.jpg, бассейн)"
+lechenie-gryaz,procedury/procedury-16.jpg,900,"Лечение — блок про Сапожковскую грязь (стоковый кадр, 900×731; запасной вариант procedury/procedury-23.jpg — ребёнок с грязевой аппликацией, 1200×975)"
+lechenie-diagnostika,Лечение/IMG_9838.jpg,900,Лечение — блок «Своя диагностика» (кабинет УЗИ)
+lechenie-peshchera,Лечение/IMG_9835.jpg,900,Лечение — соляная пещера
+apparat-1,oborudovanie/oborudovanie-01.jpg,800,"Лечение — аппарат «Радиус-01 Интер» (коллаж из 4 снимков, 1724×1400)"
+apparat-2,oborudovanie/oborudovanie-02.jpg,800,"Лечение — аппарат «Полюс-2М» (коллаж из 4 снимков, 1724×1400)"
+apparat-3,oborudovanie/oborudovanie-03.jpg,800,"Лечение — аппарат «Амплиимпульс-7» (коллаж из 4 снимков, 1724×1400)"
+apparat-4,Лечение/IMG_9828.jpg,800,"Лечение — гальваническая ванна «Истра-4К» (по моему выбору, проверьте)"
+apparat-5,Лечение/IMG_9851.jpg,800,"Лечение — «Ормед-кинезо» (по моему выбору: кадр с надписью ORMED, проверьте)"
+apparat-6,oborudovanie/oborudovanie-06.jpg,800,"Лечение — свинг-машина «Такасима» (коллаж из 4 снимков, 1724×1400)"
+apparat-7,Лечение/IMG_9853.jpg,800,"Лечение — «Ормед-Флекс» (по моему выбору: кадр с надписью ORMED, проверьте)"
+apparat-8,oborudovanie/oborudovanie-08.jpg,800,"Лечение — ванна «Оккервиль-Комби» (коллаж из 4 снимков, 1724×1400)"
+spa-banya,Баня на воде/3.JPG,700,"Главная, СПА — парилка бани на воде"
+spa-salt,Лечение/IMG_9835.jpg,700,"Главная, СПА — соляная пещера"
+sport-hall,Спорткомплекс/Спортивный зал_Спорткомплекс.jpg,1000,"Главная, Спорт — большой спортивный зал"
+lechenie-bochka,Лечение/IMG_9801.jpg,800,Лечение — кедровая бочка (группа «Теплолечение» в каталоге)
+ev-birthday,виды/барбекю.jpg,1000,Мероприятия — дни рождения (зона барбекю)
+spa-hero,Баня на воде/1.JPG,1920,Страница «СПА и бани» — первый экран
+spa-banya-2,Баня на воде/2.JPG,900,Страница «СПА и бани» — баня на воде (доп. фото)
+spa-hamam-2,Ресторан/Хаммам_спортивный комплекс_Ресторан.jpg,900,Страница «СПА и бани» — хамам (доп. фото)
+spa-sauna-2,Ресторан/Сауна_спортивный комплекс_Ресторан.jpg,900,Страница «СПА и бани» — сауна (доп. фото)
+family-hero,Яблоневый сад/сад.JPG,1920,Страница «Отдых всей семьёй» — первый экран (яблоневый сад у реки)

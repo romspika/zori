@@ -1,0 +1,161 @@
+(function () {
+  var cfg = window.SZ || {};
+  var id = parseInt(cfg.metrika, 10);
+
+  function goal(name) {
+    if (id && typeof window.ym === 'function') {
+      try { window.ym(id, 'reachGoal', name); } catch (e) {}
+    }
+  }
+
+  // Клик по телефону — цель «phone».
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest ? e.target.closest('a[href^="tel:"]') : null;
+    if (a) goal('phone');
+  });
+
+  // Заявка отправлена — цель «lead», и убираем ?sent=1 из адреса, чтобы обновление страницы не засчитало её второй раз.
+  if (cfg.sent) {
+    goal('lead');
+    try {
+      var url = new URL(window.location.href);
+      url.searchParams.delete('sent');
+      url.searchParams.delete('f');
+      window.history.replaceState(null, '', url.pathname + url.search + url.hash);
+    } catch (e) {}
+  }
+
+  // Минимальная дата выезда — не раньше заезда.
+  document.querySelectorAll('form.sz-form').forEach(function (f) {
+    var ci = f.querySelector('input[name="checkin"]');
+    var co = f.querySelector('input[name="checkout"]');
+    var today = new Date().toISOString().slice(0, 10);
+    if (ci) ci.min = today;
+    if (co) co.min = today;
+    if (ci && co) {
+      ci.addEventListener('change', function () {
+        co.min = ci.value || today;
+        if (co.value && co.value < ci.value) co.value = '';
+      });
+    }
+  });
+
+  // Кнопка «Скопировать адрес».
+  document.querySelectorAll('[data-copy]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var text = btn.getAttribute('data-copy');
+      var done = function () {
+        var old = btn.textContent;
+        btn.textContent = 'Скопировано';
+        setTimeout(function () { btn.textContent = old; }, 1800);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, function () { window.prompt('Скопируйте адрес:', text); });
+      } else {
+        window.prompt('Скопируйте адрес:', text);
+      }
+    });
+  });
+
+  // Фильтр коттеджей по числу гостей (страница «Проживание»).
+  var cf = document.getElementById('cot-filter');
+  if (cf) {
+    var cards = document.querySelectorAll('.cot[data-guests]');
+    var cnt = document.getElementById('cot-count');
+    cf.hidden = false;
+    cf.addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('button[data-min]') : null;
+      if (!b) return;
+      var min = parseInt(b.getAttribute('data-min'), 10);
+      var max = parseInt(b.getAttribute('data-max'), 10);
+      var shown = 0;
+      cf.querySelectorAll('button').forEach(function (x) {
+        var on = x === b;
+        x.classList.toggle('is-on', on);
+        x.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      cards.forEach(function (c) {
+        var g = parseInt(c.getAttribute('data-guests'), 10);
+        var ok = g >= min && g <= max;
+        c.hidden = !ok;
+        if (ok) shown++;
+      });
+      if (cnt) cnt.textContent = (min === 0 && max === 99) ? '' : 'Подходит коттеджей: ' + shown;
+    });
+  }
+
+  // Каталог процедур («Лечение»): поиск по названию, выбор прайса, навигация по группам.
+  var trc = document.getElementById('tr-catalog');
+  if (trc) {
+    var tools = document.getElementById('tr-tools');
+    var q = document.getElementById('tr-q');
+    var vw = document.getElementById('tr-view');
+    var cntEl = document.getElementById('tr-count');
+    var empty = document.getElementById('tr-empty');
+    var groups = trc.querySelectorAll('.tr-group');
+    var chips = document.querySelectorAll('#tr-nav a[data-group]');
+    var norm = function (t) { return (t || '').toLowerCase().replace(/ё/g, 'е').replace(/\s+/g, ' ').trim(); };
+    var plural = function (n) {
+      var m10 = n % 10, m100 = n % 100;
+      if (m10 === 1 && m100 !== 11) return 'позиция';
+      if (m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)) return 'позиции';
+      return 'позиций';
+    };
+    var apply = function () {
+      var term = norm(q ? q.value : '');
+      var words = term ? term.split(' ') : [];
+      var total = 0;
+      groups.forEach(function (g) {
+        var shown = 0;
+        g.querySelectorAll('tbody tr[data-name]').forEach(function (r) {
+          var name = r.getAttribute('data-name');
+          var ok = words.every(function (w) { return name.indexOf(w) !== -1; });
+          r.hidden = !ok;
+          if (ok) shown++;
+        });
+        g.hidden = shown === 0;
+        total += shown;
+        chips.forEach(function (c) {
+          if (c.getAttribute('data-group') === g.getAttribute('data-group')) c.classList.toggle('is-empty', shown === 0);
+        });
+      });
+      if (empty) empty.hidden = total !== 0;
+      if (cntEl) cntEl.textContent = term ? (total ? 'Найдено: ' + total + ' ' + plural(total) : '') : '';
+    };
+    if (tools) tools.hidden = false;
+    if (q) {
+      q.addEventListener('input', apply);
+      q.addEventListener('keydown', function (e) { if (e.key === 'Escape') { q.value = ''; apply(); } });
+    }
+    var reset = document.getElementById('tr-reset');
+    if (reset) reset.addEventListener('click', function () { if (q) { q.value = ''; q.focus(); } apply(); });
+    if (vw) {
+      vw.addEventListener('click', function (e) {
+        var b = e.target.closest ? e.target.closest('button[data-view]') : null;
+        if (!b) return;
+        trc.setAttribute('data-view', b.getAttribute('data-view'));
+        vw.querySelectorAll('button').forEach(function (x) {
+          var on = x === b;
+          x.classList.toggle('is-on', on);
+          x.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+      });
+    }
+    // Ссылка вида /lechenie/?q=массаж#katalog сразу ищет по слову.
+    try {
+      var pq = new URL(window.location.href).searchParams.get('q');
+      if (pq && q) { q.value = pq; apply(); }
+    } catch (e) {}
+  }
+
+  // Уведомление о cookie.
+  var box = document.getElementById('sz-cookie');
+  var ok = document.getElementById('sz-cookie-ok');
+  var seen = false;
+  try { seen = window.localStorage.getItem('sz-cookie') === '1'; } catch (e) {}
+  if (box && !seen) box.hidden = false;
+  if (ok) ok.addEventListener('click', function () {
+    box.hidden = true;
+    try { window.localStorage.setItem('sz-cookie', '1'); } catch (e) {}
+  });
+})();

@@ -30,11 +30,14 @@ def main() -> int:
     img_dir = theme / "assets" / "img"
     img_dir.mkdir(parents=True, exist_ok=True)
 
-    done, missing = 0, []
+    done, missing, waiting = 0, [], []
     with open(args.map, encoding="utf-8") as f:
         for row in csv.DictReader(f):
+            if not row["source"].strip():
+                waiting.append(f'{row["slot"]}: {row["where"]}')
+                continue
             src = media / row["source"]
-            if not src.exists():
+            if not src.is_file():
                 missing.append(f'{row["slot"]}: нет файла {src}')
                 continue
             im = ImageOps.exif_transpose(Image.open(src)).convert("RGB")
@@ -55,6 +58,11 @@ def main() -> int:
     print(f"\nФото: {done}, не найдено: {len(missing)}")
     for m in missing:
         print("  " + m)
+    if waiting:
+        print(f"\nЖдут ваших фото (в img-map.csv не указан файл), пока там цветной блок: {len(waiting)}")
+        for w in waiting:
+            print("  " + w)
+        print("Положите свой файл в san-zori/assets/img/<слот>.jpg или впишите путь в колонку source.")
     print(f"Архив: {args.out}, {size_mb:.1f} МБ")
     return 0
 

@@ -1,6 +1,6 @@
 # Медиафайлы
 /media/
-
+.idea/
 # Временные файлы
 *.tmp
 *.log
@@ -13,3 +13,11 @@ Desktop.ini
 .env
 .env.*
 !.env.example
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Результат сборки темы (архив с фото собирается заново)
+/san-zori.zip
