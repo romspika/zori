@@ -2,7 +2,7 @@
 Theme Name: Касимовские Зори
 Theme URI: https://san-zori.ru
 Description: Тема сайта san-zori.ru: главная, «Новый год», «Цены», «Лечение», «СПА и бани», «Отдых всей семьёй», «Проживание», «Чем заняться», «Вопросы и ответы», «Мероприятия», «Территория», «Как добраться», «Контакты», политика и согласие, приём заявок.
-Version: 1.6.7
+Version: 1.6.8
 Requires at least: 6.0
 Requires PHP: 7.4
 Text Domain: san-zori
@@ -737,3 +737,25 @@ table.tr-table td.num,table.tr-table th.num{width:170px}
 .spa-main .ph{flex:1 1 auto}
 .bas{margin-top:32px}
 @media (max-width:860px){.pools{grid-template-columns:1fr}}
+
+/* ---------- Территория: схема и «Ещё на территории» (1.6.8) ---------- */
+.terrmap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px 48px;align-items:start;margin-bottom:44px;scroll-margin-top:120px}
+.terrmap__fig{margin:0;display:flex;flex-direction:column;gap:10px}
+.terrmap__fig a{display:block;border-radius:24px;overflow:hidden;background:#fff;box-shadow:0 1px 0 var(--line-2)}
+.terrmap__fig img{display:block;width:100%;height:auto}
+.terrmap__fig figcaption{font-size:14px;color:var(--muted)}
+.terrmap__side{display:flex;flex-direction:column;gap:18px;align-items:flex-start;position:sticky;top:130px}
+.terrmap__side h3{font-size:clamp(24px,2.4vw,30px)}
+.terrmap__legend{list-style:none;margin:0;padding:0;width:100%}
+.terrmap__legend li{display:flex;flex-direction:column;gap:4px;padding:14px 0;border-top:1px solid var(--line-2)}
+.terrmap__legend li:last-child{border-bottom:1px solid var(--line-2)}
+.terrmap__legend b{font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--green-dd)}
+.terrmap__legend span{font-size:17px}
+.sight-more__title{margin:44px 0 16px;font-size:clamp(22px,2.2vw,28px)}
+.sight-more{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:16px}
+.sight-more__item{display:flex;flex-direction:column;gap:6px;padding:20px 22px;border-radius:20px;background:#fff;border:1px solid var(--line-2)}
+.sec--white .sight-more__item{background:var(--bg);border-color:transparent}
+.sight-more__item h4{font-size:18px;font-weight:600}
+.sight-more__item p{color:var(--muted);font-size:15px}
+.sight-more__item a{margin-top:auto;padding-top:4px;font-weight:600;font-size:15px}
+@media (max-width:860px){.terrmap{grid-template-columns:1fr}.terrmap__side{position:static}}

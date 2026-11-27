@@ -1,11 +1,13 @@
 <?php
 /**
- * Страница «Территория»: что где находится, по сезонам, порядок на территории, что рядом.
+ * Страница «Территория»: схема, что где находится, по сезонам, порядок на территории, что рядом.
  * Данные — inc/territory-data.php.
  */
 get_header();
 
 $places  = sz_territory_places();
+$more    = sz_territory_more();
+$map     = sz_territory_map_url();
 $seasons = sz_territory_seasons();
 $rules   = sz_territory_rules();
 $tones   = array( 'tone-green', 'tone-blue', 'tone-forest', 'tone-sky', 'tone-navy' );
@@ -21,6 +23,7 @@ $tones   = array( 'tone-green', 'tone-blue', 'tone-forest', 'tone-sky', 'tone-na
 			<li>берег Оки</li>
 		</ul>
 		<nav class="jump" aria-label="Разделы страницы">
+			<?php if ( $map ) : ?><a href="#skhema">Схема</a><?php endif; ?>
 			<a href="#chto-gde">Что где находится</a>
 			<a href="#sezony">Зима и лето</a>
 			<a href="#poryadok">Порядок на территории</a>
@@ -45,6 +48,25 @@ $tones   = array( 'tone-green', 'tone-blue', 'tone-forest', 'tone-sky', 'tone-na
 			<h2>Что где находится</h2>
 			<p>Всё, что есть на территории: где жить, где поесть, чем заняться и куда выйти на прогулку.</p>
 		</div>
+		<?php if ( $map ) : ?>
+			<div class="terrmap" id="skhema">
+				<figure class="terrmap__fig">
+					<a href="<?php echo esc_url( $map ); ?>" target="_blank" rel="noopener" title="Открыть схему крупно">
+						<img src="<?php echo esc_url( $map ); ?>" width="1086" height="1448" loading="lazy" decoding="async" alt="Схема территории санатория «Касимовские Зори»: въезд, охрана и парковка, администрация с фонтаном, коттеджи 1–11, яблоневый сад, ресторан со спорткомплексом, корпуса, ротонда, пляж, зона барбекю, баня на воде и дебаркадер на Оке">
+					</a>
+					<figcaption>Схема без масштаба. Нажмите, чтобы открыть крупно.</figcaption>
+				</figure>
+				<div class="terrmap__side">
+					<h3>Схема территории</h3>
+					<ul class="terrmap__legend">
+						<?php foreach ( sz_territory_map_legend() as $l ) : ?>
+							<li><b><?php echo esc_html( $l[0] ); ?></b><span><?php echo esc_html( $l[1] ); ?></span></li>
+						<?php endforeach; ?>
+					</ul>
+					<a class="btn btn--ghost btn--sm" href="<?php echo esc_url( $map ); ?>" target="_blank" rel="noopener">Открыть схему крупно</a>
+				</div>
+			</div>
+		<?php endif; ?>
 		<div class="sight-grid">
 			<?php foreach ( $places as $i => $pl ) : ?>
 				<article class="sight">
@@ -60,6 +82,18 @@ $tones   = array( 'tone-green', 'tone-blue', 'tone-forest', 'tone-sky', 'tone-na
 				</article>
 			<?php endforeach; ?>
 		</div>
+		<?php if ( $more ) : ?>
+			<h3 class="sight-more__title">Ещё на территории</h3>
+			<div class="sight-more">
+				<?php foreach ( $more as $m ) : ?>
+					<div class="sight-more__item">
+						<h4><?php echo esc_html( $m[0] ); ?></h4>
+						<p><?php echo esc_html( $m[1] ); ?></p>
+						<?php if ( $m[2] ) : ?><a href="<?php echo esc_url( home_url( $m[2] ) ); ?>">Подробнее</a><?php endif; ?>
+					</div>
+				<?php endforeach; ?>
+			</div>
+		<?php endif; ?>
 	</div>
 </section>
 
