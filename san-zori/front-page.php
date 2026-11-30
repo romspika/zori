@@ -35,23 +35,23 @@ $ny = esc_url( home_url( '/novyj-god/' ) );
 
 <section class="ny" aria-label="Новый год 2027">
 	<div class="wrap">
-		<div class="ny__box">
+		<div class="ny__box ny__box--poster">
 			<div class="ny__txt">
 				<p class="ny__label">Новый год 2027</p>
 				<h2>Новогодние каникулы на Оке</h2>
 				<p class="ny__dates">31 декабря 2026 — 10 января 2027</p>
 				<ul class="ny__list">
-					<li><span>Номер с завтраком</span><b>от 5 100 ₽ в сутки</b></li>
-					<li><span>Путёвка «Лайт» с питанием и бассейном</span><b>от 6 150 ₽</b></li>
-					<li><span>Коттедж до 5 гостей</span><b>от 12 150 ₽</b></li>
-					<li><span>Лечебные программы с 3 января</span><b>от 6 800 ₽</b></li>
+					<li><span>Номер с завтраком</span></li>
+					<li><span>Путёвка «Лайт» с питанием и бассейном</span></li>
+					<li><span>Коттедж для семьи или компании</span></li>
+					<li><span>Лечебные программы с 3 января</span></li>
 				</ul>
 				<div class="btn-row">
 					<a class="btn btn--sun" href="<?php echo $ny; // phpcs:ignore ?>">Подробнее</a>
-					<?php if ( sz_ny_pdf() ) : ?><a class="btn btn--ghost-light" href="<?php echo esc_url( sz_ny_pdf() ); ?>" target="_blank" rel="noopener">Программа (PDF)</a><?php endif; ?>
+					<?php if ( sz_ny_pdf() ) : ?><a class="btn btn--ghost-light" href="<?php echo esc_url( sz_ny_pdf() ); ?>" target="_blank" rel="noopener">Новогодняя программа</a><?php endif; ?>
 				</div>
 			</div>
-			<a class="ny__media" href="<?php echo $ny; // phpcs:ignore ?>" aria-label="Новогодние предложения — подробнее"><?php echo sz_img( 'ny-banner', 'Зимний лес и коттеджи санатория' ); // phpcs:ignore ?></a>
+			<a class="ny__media ny__media--poster" href="<?php echo $ny; // phpcs:ignore ?>" aria-label="Новогодние предложения — подробнее"><?php echo sz_img( 'ny-poster', 'Афиша «Новогодние приключения в Касимовских Зорях»: развлекательная программа шоу-дуэта ФМ+1' ); // phpcs:ignore ?></a>
 		</div>
 	</div>
 </section>
@@ -157,15 +157,14 @@ $ny = esc_url( home_url( '/novyj-god/' ) );
 						<div class="card">
 							<h3><?php echo esc_html( $tp['name'] ); ?></h3>
 							<p><?php echo esc_html( $tp['lead'] ); ?></p>
-							<p class="price">от <b><?php echo esc_html( sz_fmt( sz_treatment_program_from( $tp ) ) ); ?></b> ₽ в сутки</p>
 						</div>
 					<?php endif; ?>
 				<?php endforeach; ?>
 			</div>
-			<p class="note">Цена — за одного человека в одноместном номере. Действует до 30 декабря 2026 года. Всего 13 программ, в том числе для детей с 3 лет, для участников СВО и их семей, для членов профсоюзов.</p>
+			<p class="note">Всего 13 программ, в том числе для детей с 3 лет, для участников СВО и их семей, для членов профсоюзов. Цены — на странице <a href="<?php echo esc_url( home_url( '/ceny/#programmy' ) ); ?>">«Цены»</a>.</p>
 			<div class="cta-row">
 				<a class="btn btn--green" href="<?php echo esc_url( home_url( '/lechenie/#programmy' ) ); ?>">Все программы лечения</a>
-				<a class="btn btn--ghost" href="<?php echo esc_url( home_url( '/lechenie/#katalog' ) ); ?>">Все процедуры и цены</a>
+				<a class="btn btn--ghost" href="<?php echo esc_url( home_url( '/lechenie/#katalog' ) ); ?>"><?php echo sz_show_extra_prices() ? 'Все процедуры и цены' : 'Все процедуры'; ?></a>
 				<a class="btn btn--ghost" href="<?php echo esc_url( home_url( '/ceny/#programmy' ) ); ?>">Цены всех программ</a>
 				<a class="btn btn--ghost" href="<?php echo $ny; // phpcs:ignore ?>">Программы на новогодние каникулы</a>
 			</div>
@@ -175,9 +174,12 @@ $ny = esc_url( home_url( '/novyj-god/' ) );
 
 <!-- СПА: бассейн и бани -->
 <?php
-// Цены бань — из inc/leisure-data.php, как на страницах «СПА» и «Цены».
+// Цены бань — из inc/leisure-data.php и только с галочкой «Показывать цены доп. услуг…» в «Настроить».
 $bani      = array_column( sz_leisure_bani(), null, 0 );
 $bani_line = function ( $k ) use ( $bani ) {
+	if ( ! sz_show_extra_prices() ) {
+		return ' Для компании до 6 человек.';
+	}
 	return isset( $bani[ $k ] ) ? ' До 6 человек, ' . $bani[ $k ][2] . "\u{00A0}— " . str_replace( ' ', "\u{00A0}", sz_fmt( $bani[ $k ][3] ) ) . "\u{00A0}₽." : '';
 };
 ?>
@@ -211,7 +213,7 @@ $bani_line = function ( $k ) use ( $bani ) {
 				<?php endforeach; ?>
 			</div>
 		</div>
-		<p class="note">Простыню и полотенце выдают. Каждый следующий гость — 500–600 ₽, каждый следующий час — 1 500 ₽.</p>
+		<p class="note">Простыню и полотенце выдают.<?php echo sz_show_extra_prices() ? ' Каждый следующий гость — 500–600 ₽, каждый следующий час — 1 500 ₽.' : ''; ?></p>
 		<div class="cta-row">
 			<a class="btn btn--green" href="<?php echo esc_url( home_url( '/spa/' ) ); ?>">Всё о бассейнах, банях и СПА</a>
 			<a class="btn btn--ghost" href="<?php echo esc_url( home_url( '/spa/#peshchera' ) ); ?>">Соляная пещера</a>
@@ -227,10 +229,10 @@ $bani_line = function ( $k ) use ( $bani ) {
 				<h2 style="font-size:clamp(32px,3.6vw,46px)">Косметология</h2>
 				<p style="color:var(--blue-ink);max-width:52ch">СПА-капсула объединяет несколько процедур в одной: душ Виши, вибромассаж, ароматерапию, хромотерапию и паровую баню или инфракрасную сауну. В расширенных программах — обёртывание, скрабирование и маски для лица и тела.</p>
 				<ul class="lines" style="max-width:520px">
-					<li style="display:flex;justify-content:space-between;gap:16px"><span>СПА-капсула</span><b>2 100 ₽</b></li>
-					<li style="display:flex;justify-content:space-between;gap:16px"><span>СПА-капсула «Детокс»</span><b>2 300 ₽</b></li>
-					<li style="display:flex;justify-content:space-between;gap:16px"><span>«Детокс» с масками для лица и тела</span><b>2 600 ₽</b></li>
-					<li style="display:flex;justify-content:space-between;gap:16px"><span>С обёртыванием и масками</span><b>3 100 ₽</b></li>
+					<li style="display:flex;justify-content:space-between;gap:16px"><span>СПА-капсула</span><?php if ( sz_show_extra_prices() ) : ?><b>2 100 ₽</b><?php endif; ?></li>
+					<li style="display:flex;justify-content:space-between;gap:16px"><span>СПА-капсула «Детокс»</span><?php if ( sz_show_extra_prices() ) : ?><b>2 300 ₽</b><?php endif; ?></li>
+					<li style="display:flex;justify-content:space-between;gap:16px"><span>«Детокс» с масками для лица и тела</span><?php if ( sz_show_extra_prices() ) : ?><b>2 600 ₽</b><?php endif; ?></li>
+					<li style="display:flex;justify-content:space-between;gap:16px"><span>С обёртыванием и масками</span><?php if ( sz_show_extra_prices() ) : ?><b>3 100 ₽</b><?php endif; ?></li>
 				</ul>
 				<div class="cta-row">
 					<a class="btn btn--green" href="#zayavka">Записаться</a>
@@ -290,7 +292,7 @@ $bani_line = function ( $k ) use ( $bani ) {
 			<div class="hall__txt">
 				<h3>Большой спортивный зал</h3>
 				<div class="chips"><span>Мини-футбол</span><span>Баскетбол</span><span>Волейбол</span><span>Большой теннис</span></div>
-				<p class="price" style="color:#CDEBDC">Аренда — <b>2 500</b> ₽ в час</p>
+				<?php if ( sz_show_extra_prices() ) : ?><p class="price" style="color:#CDEBDC">Аренда — <b>2 500</b> ₽ в час</p><?php else : ?><p style="color:#CDEBDC">Можно арендовать для команды или турнира.</p><?php endif; ?>
 				<a class="btn btn--ghost-light" style="align-self:flex-start;border-color:#FFC21A" href="#zayavka">Забронировать зал</a>
 			</div>
 		</div>
@@ -298,22 +300,22 @@ $bani_line = function ( $k ) use ( $bani ) {
 			<div class="media-card">
 				<div class="ph ph--sky"><?php echo sz_img( 'sport-pool', 'Бассейн' ); // phpcs:ignore ?></div>
 				<h3>Бассейн и тренажёрный зал</h3>
-				<p>Бассейн входит в путёвку «Лайт» и тариф с полным питанием. Тренажёрный зал — 500 ₽ в час.</p>
+				<p>В путёвку «Лайт» входит бассейн корпуса №1 (санаторий). Тренажёрный зал — с почасовой оплатой.</p>
 			</div>
 			<div class="media-card">
 				<div class="ph ph--cream"><?php echo sz_img( 'sport-bowling', 'Бильярд' ); // phpcs:ignore ?></div>
 				<h3>Боулинг и бильярд</h3>
-				<p>Боулинг — 1 500 ₽ в час за 2 дорожки. Бильярд и настольный теннис — 500 ₽ в час.</p>
+				<p>Боулинг на 2 дорожки, бильярд и настольный теннис — с почасовой оплатой.</p>
 			</div>
 			<div class="media-card">
 				<div class="ph ph--sky"><?php echo sz_img( 'sport-winter', 'Зимний лес у санатория' ); // phpcs:ignore ?></div>
 				<h3>Зимой</h3>
-				<p>Лыжи с ботинками и коньки — 500 ₽ в час, ватрушки — 300 ₽, санки — 350 ₽, ледянки бесплатно.</p>
+				<p>Напрокат: лыжи с ботинками, коньки, ватрушки и санки. Ледянки бесплатно.</p>
 			</div>
 			<div class="media-card">
 				<div class="ph"><?php echo sz_img( 'sport-summer', 'Берег Оки летом' ); // phpcs:ignore ?></div>
 				<h3>Летом</h3>
-				<p>Велосипеды, ролики, самокаты, гребные лодки и снасти для рыбалки — от 300 ₽ в час.</p>
+				<p>Напрокат: велосипеды, ролики, самокаты, гребные лодки и снасти для рыбалки.</p>
 			</div>
 		</div>
 		<div class="band band--mint" style="margin-top:56px">
@@ -337,10 +339,9 @@ $bani_line = function ( $k ) use ( $bani ) {
 			<div class="stay">
 				<div class="ph"><?php echo sz_img( 'stay-rooms', 'Номер в корпусе №1' ); // phpcs:ignore ?></div>
 				<div class="stay__body">
-					<h3>Номера в корпусе №1</h3>
+					<h3>Номера в корпусе №1 (санаторий)</h3>
 					<p>Одноместные, двухместные, трёхместные, полулюкс и люкс. В каждом — ванная с душевой кабиной, кондиционер, телевизор и холодильник.</p>
-					<p class="price">от <b>2 900</b> ₽ в сутки с завтраком</p>
-					<a class="btn btn--ghost btn--sm" href="#zayavka">Узнать цену на даты</a>
+					<a class="btn btn--ghost btn--sm" href="<?php echo esc_url( home_url( '/prozhivanie/#nomera' ) ); ?>">Подробнее</a>
 				</div>
 			</div>
 			<div class="stay">
@@ -348,8 +349,7 @@ $bani_line = function ( $k ) use ( $bani ) {
 				<div class="stay__body">
 					<h3>Коттеджи</h3>
 					<p>11 домов на 4–14 гостей, от 120 до 420 м²: кухня, гостиная, спальни, Wi-Fi. В некоторых — камин, сауна или бильярд.</p>
-					<p class="price">от <b>6 500</b> ₽ в сутки за дом</p>
-					<a class="btn btn--ghost btn--sm" href="#zayavka">Выбрать коттедж</a>
+					<a class="btn btn--ghost btn--sm" href="<?php echo esc_url( home_url( '/prozhivanie/#kottedzhi' ) ); ?>">Подробнее</a>
 				</div>
 			</div>
 			<div class="stay stay--dark">
@@ -357,21 +357,21 @@ $bani_line = function ( $k ) use ( $bani ) {
 				<div class="stay__body">
 					<p class="label-sun">Отдельный корпус</p>
 					<h3>Корпус №2 повышенной комфортности</h3>
-					<p>18 просторных номеров в отдельном корпусе. Гостям доступны все услуги и лечебные программы санатория.</p>
-					<a class="btn btn--ghost-light btn--sm" style="border-color:#FFC21A" href="#zayavka">Узнать подробности</a>
+					<p>18 просторных номеров в отдельном корпусе со своим бассейном, сауной и хамамом. Гостям доступны все услуги и лечебные программы санатория.</p>
+					<a class="btn btn--ghost-light btn--sm" style="border-color:#FFC21A" href="<?php echo esc_url( home_url( '/prozhivanie/#korpus-2' ) ); ?>">Подробнее</a>
 				</div>
 			</div>
 		</div>
 		<div class="band band--mint" style="margin-top:32px">
 			<div style="flex:1 1 420px;display:flex;flex-direction:column;gap:8px">
 				<h3>Питание</h3>
-				<p style="color:var(--green-dd);max-width:60ch">Трёхразовое, по системе «шведский стол». Если выбрали тариф без питания, его можно добавить — цену подскажет администратор.</p>
+				<p style="color:var(--green-dd);max-width:60ch">Трёхразовое, по системе «шведский стол» — в путёвке «Лайт» и в лечебных программах корпуса №1. В коттеджах питания нет: его можно добавить, цену подскажет администратор.</p>
 			</div>
 		</div>
 		<div class="cta-row">
 			<a class="btn btn--green" href="<?php echo esc_url( home_url( '/prozhivanie/' ) ); ?>">Все номера и коттеджи</a>
+			<a class="btn btn--ghost" href="<?php echo esc_url( home_url( '/ceny/' ) ); ?>">Цены</a>
 		</div>
-		<p class="note">Цены на номера — за одноместный стандарт в ноябре–декабре 2026 года, на коттеджи — в будни зимнего сезона при заезде от 2 суток.</p>
 	</div>
 </section>
 
@@ -400,7 +400,7 @@ $bani_line = function ( $k ) use ( $bani ) {
 				<div class="event__card"><h3>Семейные праздники</h3><p>Банкет для взрослых, а для детей — зимние забавы, бассейн и боулинг.</p></div>
 			</div>
 		</div>
-		<p class="note">Банкетный зал — 1 000 ₽ с человека, конференц-зал — от 4 000 ₽ в час, зона барбекю — 3 000 ₽ в час.</p>
+		<?php if ( sz_show_extra_prices() ) : ?><p class="note">Банкетный зал — 1 000 ₽ с человека, конференц-зал — от 4 000 ₽ в час, зона барбекю — 3 000 ₽ в час.</p><?php endif; ?>
 		<div class="cta-row"><a class="btn btn--green" href="#zayavka">Обсудить мероприятие</a><a class="btn btn--ghost" href="<?php echo esc_url( home_url( '/meropriyatiya/' ) ); ?>">Афиша и запись на экскурсии</a></div>
 	</div>
 </section>
@@ -410,7 +410,7 @@ $bani_line = function ( $k ) use ( $bani ) {
 	<div class="wrap">
 		<div class="sec__head">
 			<h2>10 гектаров у Оки</h2>
-			<p>Санаторий стоит в лесу на берегу Оки, в экологически чистом районе. На территории — пляж с прокатом лодок, беседка с фонтаном, детская площадка, яблоневый сад, магазин, спортивный комплекс и ресторан.</p>
+			<p>Санаторий стоит в лесу на берегу Оки, в экологически чистом районе. На территории — пляж с прокатом лодок, беседка с фонтаном, детская площадка, яблоневый сад, спортивный комплекс и ресторан.</p>
 		</div>
 		<div class="flex">
 			<div class="ph" style="flex:2 1 420px;min-height:340px"><?php echo sz_img( 'terr-1', 'Территория санатория и Ока' ); // phpcs:ignore ?></div>
@@ -426,7 +426,7 @@ $bani_line = function ( $k ) use ( $bani ) {
 	<div class="wrap">
 		<div class="sec__head">
 			<h2>Чем заняться</h2>
-			<p>Бани и бассейн, боулинг и бильярд, а зимой — лыжи, коньки и ватрушки. Цены указаны за час или за аренду.</p>
+			<p>Бани и бассейн, боулинг и бильярд, а зимой — лыжи, коньки и ватрушки.<?php echo sz_show_extra_prices() ? ' Цены указаны за час или за аренду.' : ''; ?></p>
 		</div>
 		<div class="fun-grid">
 			<?php foreach ( sz_leisure_tiles() as $t ) : ?>
@@ -438,7 +438,7 @@ $bani_line = function ( $k ) use ( $bani ) {
 					<div class="fun__body">
 						<h3><?php echo esc_html( $title ); ?></h3>
 						<span class="fun__txt"><?php echo esc_html( $text ); ?></span>
-						<span class="fun__price"><?php echo esc_html( $price ); ?></span>
+						<?php if ( $price && ( sz_show_extra_prices() || false === strpos( $price, '₽' ) ) ) : ?><span class="fun__price"><?php echo esc_html( $price ); ?></span><?php endif; ?>
 					</div>
 				</a>
 			<?php endforeach; ?>
@@ -446,7 +446,7 @@ $bani_line = function ( $k ) use ( $bani ) {
 				<span class="fun__ic"><?php echo sz_leisure_icon( 'basseyn' ); // phpcs:ignore ?></span>
 				<div class="fun__body">
 					<h3>Все услуги</h3>
-					<span class="fun__txt">Все дополнительные услуги: бани, спорт, прокат, залы, питание и цены.</span>
+					<span class="fun__txt">Все дополнительные услуги: бани, спорт, прокат, залы и питание.</span>
 					<span class="fun__go"><?php echo sz_leisure_icon( 'strelka' ); // phpcs:ignore ?></span>
 				</div>
 			</a>

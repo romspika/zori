@@ -1,12 +1,11 @@
 <?php
 /**
  * Страница «Проживание»: номера корпуса №1, коттеджи, корпус №2, питание, услуги.
- * Цены и описания — в inc/stay-data.php.
+ * Описания — в inc/stay-data.php. Цен здесь нет: кнопки «Подробнее» ведут на нужный блок страницы «Цены» (inc/price-data.php).
  */
 get_header();
 
-$rooms     = sz_stay_room_prices();
-$cottages  = sz_stay_cottage_prices();
+$cottages  = sz_price_cottages()['rows'];
 $cot_info  = sz_stay_cottage_info();
 $types     = sz_stay_room_types();
 $url_ceny  = esc_url( home_url( '/ceny/' ) );
@@ -20,7 +19,7 @@ $vip_rooms = array( '201–206', '301–306', '401–406' );
 		<p class="hero__kicker">Санаторий «Касимовские Зори», берег Оки</p>
 		<h1>Проживание</h1>
 		<p class="hero__lead">Номера пяти категорий в корпусе №1, 11 коттеджей и корпус №2 повышенной комфортности — всего 450 мест. Из многих номеров видна Ока.</p>
-		<div class="hero__facts"><span>Номера от <?php echo esc_html( sz_fmt( sz_stay_room_from( $rooms[0] ) ) ); ?> ₽ в сутки</span><span>11 коттеджей на 4–14 гостей</span><span>Корпус №2 повышенной комфортности</span></div>
+		<div class="hero__facts"><span>Номера пяти категорий</span><span>11 коттеджей на 4–14 гостей</span><span>Корпус №2 повышенной комфортности</span></div>
 		<div class="hero__btns">
 			<a class="btn btn--sun" href="#zayavka">Забронировать</a>
 			<a class="btn btn--ghost-light" href="<?php echo esc_attr( sz_phone_href() ); ?>"><?php echo esc_html( sz_phone() ); ?></a>
@@ -40,7 +39,7 @@ $vip_rooms = array( '201–206', '301–306', '401–406' );
 			<a href="<?php echo $url_ceny; // phpcs:ignore ?>">Все цены</a>
 		</nav>
 		<div class="ny-strip">
-			<p>С 31 декабря по 10 января — <b>новогодние цены</b>: номера с завтраком от 5 100 ₽ в сутки, коттеджи от 12 150 ₽.</p>
+			<p>С 31 декабря по 10 января — <b>новогодние цены</b> на номера, путёвки и коттеджи.</p>
 			<a class="btn btn--sun btn--sm" href="<?php echo $url_ny; // phpcs:ignore ?>">Новогодние предложения</a>
 		</div>
 	</div>
@@ -50,7 +49,7 @@ $vip_rooms = array( '201–206', '301–306', '401–406' );
 <section class="sec" id="nomera">
 	<div class="wrap">
 		<div class="sec__head">
-			<h2>Номера в корпусе №1</h2>
+			<h2>Номера в корпусе №1 (санаторий)</h2>
 			<p>Одноместные, двухместные, трёхместные, полулюкс и люкс. В каждом номере — ванная с душевой кабиной, кондиционер, телевизор и холодильник.</p>
 		</div>
 		<div class="stay-grid">
@@ -60,21 +59,13 @@ $vip_rooms = array( '201–206', '301–306', '401–406' );
 					<div class="stay__body">
 						<h3><?php echo esc_html( $t[1] ); ?></h3>
 						<p><?php echo esc_html( $t[2] ); ?></p>
-						<p class="price">от <b><?php echo esc_html( sz_fmt( sz_stay_room_from( $rooms[ $t[3][0] ] ) ) ); ?></b> ₽ за номер в сутки<?php
-						if ( isset( $t[3][1] ) ) :
-							?><br>С видом на Оку — от <?php echo esc_html( sz_fmt( sz_stay_room_from( $rooms[ $t[3][1] ] ) ) ); ?> ₽<?php
-						endif;
-						?></p>
-						<a class="btn btn--ghost btn--sm" href="#zayavka">Узнать цену на даты</a>
+						<a class="btn btn--ghost btn--sm" href="<?php echo $url_ceny; // phpcs:ignore ?>#korpus-1">Подробнее</a>
 					</div>
 				</div>
 			<?php endforeach; ?>
 		</div>
 
-		<h3 class="table-title" id="ceny-nomera">Цены на номера с завтраком</h3>
-		<p class="table-sub">Ноябрь — декабрь 2026 года. Цена за номер в сутки, завтрак «шведский стол» включён.</p>
-		<?php echo sz_room_table( $rooms ); // phpcs:ignore ?>
-		<p class="note">Цены на другие месяцы — на странице <a href="<?php echo $url_ceny; // phpcs:ignore ?>#nomera">«Цены»</a>, на новогодние каникулы — на странице <a href="<?php echo $url_ny; // phpcs:ignore ?>#ceny">«Новый год»</a>.</p>
+		<p class="note">В номерах корпуса №1 живут по путёвке «Лайт» (без лечения, с бассейном) или по лечебной программе — обе с трёхразовым питанием «шведский стол». Цены — на странице <a href="<?php echo $url_ceny; // phpcs:ignore ?>#korpus-1">«Цены»</a>, на новогодние каникулы — на странице <a href="<?php echo $url_ny; // phpcs:ignore ?>#ceny">«Новый год»</a>.</p>
 		<div class="cta-row"><a class="btn btn--green" href="#zayavka">Забронировать номер</a></div>
 	</div>
 </section>
@@ -94,7 +85,7 @@ $vip_rooms = array( '201–206', '301–306', '401–406' );
 				<li>Коммунальные услуги — в стоимости</li>
 				<li>Смена белья и полотенец каждые 4 дня</li>
 			</ul>
-			<p class="muted small">Рядом: деревянная баня на воде с купелью, бесплатная крытая стоянка, магазин, яблоневый сад и спортивный комплекс.</p>
+			<p class="muted small">Рядом: деревянная баня на воде с купелью, бесплатная крытая стоянка, яблоневый сад и спортивный комплекс.</p>
 		</div>
 		<div class="cot-filter" id="cot-filter" role="group" aria-label="Сколько вас приедет" hidden>
 			<span class="cot-filter__lbl">Сколько вас приедет:</span>
@@ -117,13 +108,12 @@ $vip_rooms = array( '201–206', '301–306', '401–406' );
 						<h3>Коттедж №<?php echo $n; // phpcs:ignore ?></h3>
 						<p class="cot__meta"><span>до <?php echo (int) $c[1]; ?> гостей</span><?php if ( $info[0] ) : ?><span><?php echo (int) $info[0]; ?> м²</span><?php endif; ?></p>
 						<p><?php echo esc_html( $info[1] ); ?></p>
-						<p class="price">от <b><?php echo esc_html( sz_fmt( $c[4][1] ) ); ?></b> ₽ в сутки за дом</p>
-						<a class="btn btn--ghost btn--sm" href="#zayavka">Узнать цену на даты</a>
+						<a class="btn btn--ghost btn--sm" href="<?php echo $url_ceny; // phpcs:ignore ?>#kottedzhi">Подробнее</a>
 					</div>
 				</article>
 			<?php endforeach; ?>
 		</div>
-		<p class="note">Цена — за весь дом без питания, в будни зимнего сезона при заезде от 2 суток, до 29 декабря 2026 года. В выходные и на другие даты цена выше, при заезде на одни сутки тоже. Заезд в 14:00, выезд в 12:00. Дополнительное место — 2 000 ₽ в сутки. Полный прейскурант — на странице <a href="<?php echo $url_ceny; // phpcs:ignore ?>#kottedzhi">«Цены»</a>.</p>
+		<p class="note">Цена — за весь дом без питания и зависит от сезона, дней недели и срока: при заезде от 2 суток дешевле. Заезд в 14:00, выезд в 12:00. Прейскурант — на странице <a href="<?php echo $url_ceny; // phpcs:ignore ?>#kottedzhi">«Цены»</a>.</p>
 		<div class="cta-row"><a class="btn btn--green" href="#zayavka">Выбрать коттедж</a></div>
 	</div>
 </section>
@@ -136,9 +126,9 @@ $vip_rooms = array( '201–206', '301–306', '401–406' );
 			<div class="hall__txt">
 				<p class="label-sun">Отдельный корпус</p>
 				<h3>Корпус №2 повышенной комфортности</h3>
-				<p>18 просторных номеров в отдельном корпусе: <?php echo esc_html( implode( ', ', $vip_rooms ) ); ?>. Гостям доступны все услуги и лечебные программы санатория.</p>
+				<p>18 просторных номеров в отдельном корпусе: <?php echo esc_html( implode( ', ', $vip_rooms ) ); ?>. Свой бассейн с сауной и хамамом, своя парковка. Гостям доступны все услуги и лечебные программы санатория.</p>
 				<p>Стоимость зависит от номера и дат — менеджер подберёт вариант и назовёт цену.</p>
-				<a class="btn btn--ghost-light" style="align-self:flex-start;border-color:#FFC21A" href="#zayavka">Узнать подробности</a>
+				<a class="btn btn--ghost-light" style="align-self:flex-start;border-color:#FFC21A" href="<?php echo $url_ceny; // phpcs:ignore ?>#korpus-2">Подробнее</a>
 			</div>
 		</div>
 	</div>
@@ -150,14 +140,14 @@ $vip_rooms = array( '201–206', '301–306', '401–406' );
 		<div class="band band--mint">
 			<div style="flex:1 1 420px;display:flex;flex-direction:column;gap:10px">
 				<h3>Питание</h3>
-				<p style="color:var(--green-dd);max-width:62ch">Трёхразовое, по системе «шведский стол». В цену номеров на странице входит завтрак, коттеджи — без питания. Если выбрали тариф без питания, его можно добавить — цену подскажет администратор. На новогодние каникулы есть путёвка «Лайт»: проживание, трёхразовое питание и бассейн.</p>
+				<p style="color:var(--green-dd);max-width:62ch">Трёхразовое, по системе «шведский стол»: завтрак, обед и ужин входят в путёвку «Лайт» и в лечебные программы корпуса №1. В коттеджах питания нет — его можно добавить, цену подскажет администратор.</p>
 			</div>
-			<a class="btn btn--green" href="<?php echo $url_ny; // phpcs:ignore ?>#ceny-lait">Цены на путёвку «Лайт»</a>
+			<a class="btn btn--green" href="<?php echo $url_ceny; // phpcs:ignore ?>#lait">Цены на путёвку «Лайт»</a>
 		</div>
 
 		<div class="sec__head" id="uslugi" style="margin-top:72px">
 			<h2>Услуги при проживании</h2>
-			<p>Часть услуг бесплатна для всех гостей, остальные — по прейскуранту.</p>
+			<p>Часть услуг бесплатна для всех гостей, остальные — за отдельную плату: стоимость подскажет администратор.</p>
 		</div>
 		<div class="flex">
 			<div class="panel" style="flex:1 1 320px">
@@ -173,13 +163,19 @@ $vip_rooms = array( '201–206', '301–306', '401–406' );
 			</div>
 			<div class="panel" style="flex:1 1 320px">
 				<h3 class="h3">За отдельную плату</h3>
-				<ul class="lines lines--price">
-					<li><span>Дополнительное место для ребёнка 3–14 лет в номере</span><b>2 300 ₽ в сутки</b></li>
-					<li><span>Дополнительное место в коттедже</span><b>2 000 ₽ в сутки</b></li>
-					<li><span>Проживание с домашним животным в коттедже</span><b>650 ₽ в сутки</b></li>
-					<li><span>Стирка белья, загрузка до 5 кг</span><b>250 ₽</b></li>
-					<li><span>Стоянка моторных лодок (авто) без проживания</span><b>500 ₽ в сутки</b></li>
-					<li><span>Слипование лодок и катера без проживания</span><b>750 ₽</b></li>
+				<?php
+				// Цены показываются только с галочкой «Показывать цены доп. услуг…» в «Настроить».
+				$paid = array(
+					array( 'Проживание с домашним животным в коттедже', '650 ₽ в сутки' ),
+					array( 'Стирка белья, загрузка до 5 кг', '250 ₽' ),
+					array( 'Стоянка моторных лодок (авто) без проживания', '500 ₽ в сутки' ),
+					array( 'Слипование лодок и катера без проживания', '750 ₽' ),
+				);
+				?>
+				<ul class="lines<?php echo sz_show_extra_prices() ? ' lines--price' : ''; ?>">
+					<?php foreach ( $paid as $pd ) : ?>
+						<li><span><?php echo esc_html( $pd[0] ); ?></span><?php if ( sz_show_extra_prices() ) : ?><b><?php echo esc_html( $pd[1] ); ?></b><?php endif; ?></li>
+					<?php endforeach; ?>
 				</ul>
 			</div>
 		</div>
@@ -205,11 +201,11 @@ $vip_rooms = array( '201–206', '301–306', '401–406' );
 			</details>
 			<details>
 				<summary>Можно ли приехать с животными?</summary>
-				<p>В коттедже — да, это стоит 650 ₽ в сутки. Для номеров корпуса условия уточняйте у менеджера при бронировании.</p>
+				<p>В коттедже — да, за дополнительную плату. Для номеров корпуса условия уточняйте у менеджера при бронировании.</p>
 			</details>
 			<details>
 				<summary>Сколько стоит проживание ребёнка?</summary>
-				<p>Для детей 3–14 лет в номере с завтраком: на основном месте 2 500 ₽ в сутки, на дополнительном — 2 300 ₽ (ноябрь — декабрь 2026 года). Цены на другие даты — на странице <a href="<?php echo $url_ceny; // phpcs:ignore ?>#nomera">«Цены»</a>.</p>
+				<p>Для детей 3–14 лет есть основное и дополнительное место, цена зависит от путёвки и номера — она указана в таблицах на странице <a href="<?php echo $url_ceny; // phpcs:ignore ?>#korpus-1">«Цены»</a>.</p>
 			</details>
 		</div>
 	</div>

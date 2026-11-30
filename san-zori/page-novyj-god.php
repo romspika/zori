@@ -67,10 +67,10 @@ $programs_short = array(
 		<p class="hero__kicker">Новый год 2027 в санатории «Касимовские Зори»</p>
 		<h1>Новый год на Оке</h1>
 		<p class="hero__lead">Встречайте 2027 год в лесу на берегу Оки: праздничный банкет и шоу-программа, баня на воде, бассейн, лыжи и коньки. Номера, коттеджи для компании и лечебные программы.</p>
-		<div class="hero__facts"><span>31 декабря — 10 января</span><span>от 5 100 ₽ в сутки</span><span>Дети с 3 лет</span></div>
+		<div class="hero__facts"><span>31 декабря — 10 января</span><span>Номера, путёвки и коттеджи</span><span>Дети с 3 лет</span></div>
 		<div class="hero__btns">
 			<a class="btn btn--sun" href="#zayavka">Забронировать</a>
-			<?php if ( sz_ny_pdf() ) : ?><a class="btn btn--ghost-light" href="<?php echo esc_url( sz_ny_pdf() ); ?>" target="_blank" rel="noopener">Программа на каникулы (PDF)</a><?php endif; ?>
+			<?php if ( sz_ny_pdf() ) : ?><a class="btn btn--ghost-light" href="<?php echo esc_url( sz_ny_pdf() ); ?>" target="_blank" rel="noopener">Новогодняя программа</a><?php endif; ?>
 			<a class="btn btn--ghost-light" href="<?php echo esc_attr( sz_phone_href() ); ?>"><?php echo esc_html( sz_phone() ); ?></a>
 		</div>
 	</div>
@@ -89,7 +89,6 @@ $programs_short = array(
 					<p class="offer__dates">31 декабря — 10 января</p>
 					<h3>Номер с завтраком</h3>
 					<p>Проживание в корпусе №1 и завтрак «шведский стол». Номера от одноместного стандарта до люкса.</p>
-					<p class="price">от <b>5 100</b> ₽ в сутки</p>
 					<a class="btn btn--green btn--sm" href="#ceny-zavtrak">Все цены</a>
 				</div>
 			</div>
@@ -99,7 +98,6 @@ $programs_short = array(
 					<p class="offer__dates">31 декабря — 10 января</p>
 					<h3>Путёвка «Лайт»</h3>
 					<p>Проживание, завтрак, обед, ужин и бассейн. Санаторно-курортная карта не нужна.</p>
-					<p class="price">от <b>6 150</b> ₽ в сутки</p>
 					<a class="btn btn--green btn--sm" href="#ceny-lait">Все цены</a>
 				</div>
 			</div>
@@ -109,7 +107,6 @@ $programs_short = array(
 					<p class="offer__dates">31 декабря — 10 января</p>
 					<h3>Коттедж для семьи или компании</h3>
 					<p>Отдельный дом на 4–14 гостей с кухней и гостиной, без питания. В некоторых — камин, сауна или бильярд.</p>
-					<p class="price">от <b>12 150</b> ₽ в сутки за дом</p>
 					<a class="btn btn--green btn--sm" href="#ceny-kottedzhi">Все цены</a>
 				</div>
 			</div>
@@ -119,7 +116,6 @@ $programs_short = array(
 					<p class="offer__dates">3 — 10 января</p>
 					<h3>Лечебные программы</h3>
 					<p>13 программ: позвоночник и суставы, сердце, дыхание, детская и другие. Проживание и процедуры по назначению врача.</p>
-					<p class="price">от <b>6 800</b> ₽ в сутки</p>
 					<a class="btn btn--green btn--sm" href="#ceny-programmy">Все цены</a>
 				</div>
 			</div>
@@ -145,7 +141,7 @@ $programs_short = array(
 			<?php if ( sz_ny_pdf() ) : ?><p>Программа на каникулы с 1 по 10 января — по дням, в отдельном файле.</p><?php endif; ?>
 			<div class="btn-row" style="margin-top:8px">
 				<a class="btn btn--sun" href="#zayavka">Забронировать</a>
-				<?php if ( sz_ny_pdf() ) : ?><a class="btn btn--ghost" href="<?php echo esc_url( sz_ny_pdf() ); ?>" target="_blank" rel="noopener">Программа с 1 января (PDF)</a><?php endif; ?>
+				<?php if ( sz_ny_pdf() ) : ?><a class="btn btn--ghost" href="<?php echo esc_url( sz_ny_pdf() ); ?>" target="_blank" rel="noopener">Новогодняя программа</a><?php endif; ?>
 			</div>
 		</div>
 	</div>

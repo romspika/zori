@@ -5,7 +5,7 @@
  */
 get_header();
 
-$child  = sz_family_child_room();
+$px     = sz_show_extra_prices(); // цены доп. услуг — только с галочкой в «Настроить»
 $kid    = sz_treatment_program( 'dlya-detej' );
 $kid_svo = sz_treatment_program( 'dlya-detej-svo' );
 $cave_c = sz_treatment_find( 'Большая «Соляная пещера» — дети' );
@@ -55,13 +55,7 @@ $url_stay = esc_url( home_url( '/prozhivanie/' ) );
 			<div class="kind">
 				<p class="kind__lbl">Номер в корпусе № 1</p>
 				<h3>Ребёнок 3–14 лет</h3>
-				<p>Место для ребёнка в номере с завтраком. Цены на ноябрь — декабрь 2026 года, на другие даты — в «<a href="<?php echo $url_ceny; // phpcs:ignore ?>#nomera">Ценах</a>».</p>
-				<?php if ( $child[0] ) : ?>
-					<ul class="lines lines--price">
-						<li><span>Основное место</span><b><?php echo esc_html( sz_fmt( $child[0] ) ); ?>&nbsp;₽ в сутки</b></li>
-						<li><span>Дополнительное место</span><b><?php echo esc_html( sz_fmt( $child[1] ) ); ?>&nbsp;₽ в сутки</b></li>
-					</ul>
-				<?php endif; ?>
+				<p>Для ребёнка в номере есть основное или дополнительное место. Цена зависит от путёвки и номера — она указана в таблицах на странице «<a href="<?php echo $url_ceny; // phpcs:ignore ?>#korpus-1">Цены</a>».</p>
 			</div>
 			<div class="kind">
 				<p class="kind__lbl">Малыши</p>
@@ -72,8 +66,6 @@ $url_stay = esc_url( home_url( '/prozhivanie/' ) );
 				<p class="kind__lbl">Большой семье</p>
 				<h3>Коттедж</h3>
 				<p>11 домов на 4–14 гостей. В коттедже № 1 на мансарде — игровая комната для детей.</p>
-				<p class="price">от <b><?php echo esc_html( sz_fmt( sz_family_cottage_from() ) ); ?></b> ₽ в сутки за дом</p>
-				<p class="small muted">Будни зимнего сезона, заезд от 2 суток.</p>
 				<a class="btn btn--green btn--sm" href="<?php echo $url_stay; // phpcs:ignore ?>#kottedzhi">Все коттеджи</a>
 			</div>
 		</div>
@@ -97,17 +89,12 @@ $url_stay = esc_url( home_url( '/prozhivanie/' ) );
 						<p class="prog__h">Виды лечения</p>
 						<ul class="tags"><?php foreach ( $kid['kinds'] as $x ) : ?><li><?php echo esc_html( $x ); ?></li><?php endforeach; ?></ul>
 					<?php endif; ?>
-					<ul class="lines lines--price">
-						<li><span>Основное место, в сутки</span><b><?php echo esc_html( sz_fmt( $kid['prices'][0] ) ); ?>&nbsp;₽</b></li>
-						<li><span>Дополнительное место, в сутки</span><b><?php echo esc_html( sz_fmt( $kid['prices'][1] ) ); ?>&nbsp;₽</b></li>
-						<?php if ( $kid_svo ) : ?>
-							<li><span>Для детей участников СВО: основное / дополнительное место</span><b><?php echo esc_html( sz_fmt( $kid_svo['prices'][0] ) ); ?> / <?php echo esc_html( sz_fmt( $kid_svo['prices'][1] ) ); ?>&nbsp;₽</b></li>
-						<?php endif; ?>
-						<?php if ( $cave_c ) : ?>
+					<?php if ( $cave_c && $px ) : ?>
+						<ul class="lines lines--price">
 							<li><span>Соляная пещера для ребёнка</span><b><?php echo sz_treatment_cell( $cave_c[1] ); // phpcs:ignore ?></b></li>
-						<?php endif; ?>
-					</ul>
-					<p class="small muted">Рекомендуемый курс — <?php echo esc_html( $kid['course'] ); ?>. Цены — из прейскурантов санатория, состав процедур назначает лечащий врач.</p>
+						</ul>
+					<?php endif; ?>
+					<p class="small muted">Рекомендуемый курс — <?php echo esc_html( $kid['course'] ); ?>. Состав процедур назначает лечащий врач. Есть и программа для детей участников СВО. Цены — на странице «<a href="<?php echo $url_ceny; // phpcs:ignore ?>#programmy">Цены</a>».</p>
 				<?php endif; ?>
 				<div class="cta-row" style="margin-top:8px">
 					<a class="btn btn--green" href="<?php echo $url_lech; // phpcs:ignore ?>#programmy">Все программы лечения</a>
@@ -134,13 +121,13 @@ $url_stay = esc_url( home_url( '/prozhivanie/' ) );
 			</article>
 			<article class="fam">
 				<h3>Бассейн</h3>
-				<p>Входит в путёвку «Лайт» и в тариф с полным питанием. Подробности — на странице <a href="<?php echo esc_url( home_url( '/spa/#basseyn' ) ); ?>">«СПА и бани»</a>.</p>
+				<p>Бассейн корпуса №1 (санаторий) входит в путёвку «Лайт». Всего бассейнов три — подробности на странице <a href="<?php echo esc_url( home_url( '/spa/#basseyn' ) ); ?>">«СПА: бассейн и бани»</a>.</p>
 				<p class="fam__price">в путёвке</p>
 			</article>
 			<article class="fam">
 				<h3>Боулинг и бильярд</h3>
 				<p>Боулинг-клуб на две дорожки, бильярд и настольный теннис.</p>
-				<p class="fam__price">от 500 ₽ в час</p>
+				<?php if ( $px ) : ?><p class="fam__price">от 500 ₽ в час</p><?php endif; ?>
 			</article>
 			<article class="fam">
 				<h3>Тропа Кудеяра</h3>
@@ -154,7 +141,7 @@ $url_stay = esc_url( home_url( '/prozhivanie/' ) );
 			<article class="fam">
 				<h3>Игры на воздухе</h3>
 				<p>Яблоневый сад, лес и берег Оки. Летом можно взять напрокат велосипед, ролики или самокат.</p>
-				<p class="fam__price"><a href="#sezon">Цены проката</a></p>
+				<p class="fam__price"><a href="#sezon"><?php echo $px ? 'Цены проката' : 'Что есть напрокат'; ?></a></p>
 			</article>
 		</div>
 		<?php
@@ -178,19 +165,19 @@ $url_stay = esc_url( home_url( '/prozhivanie/' ) );
 	<div class="wrap">
 		<div class="sec__head">
 			<h2>Прокат зимой и летом</h2>
-			<p>Цены из прайса на дополнительные услуги, он действует <?php echo esc_html( sz_leisure_period() ); ?>.</p>
+			<p><?php echo $px ? 'Цены из прайса на дополнительные услуги, он действует ' . esc_html( sz_leisure_period() ) . '.' : 'Прокат оплачивается отдельно, стоимость подскажет администратор.'; // phpcs:ignore ?></p>
 		</div>
 		<div class="cols-2">
 			<div class="panel">
 				<h3>Зимой</h3>
-				<ul class="lines lines--price">
-					<?php foreach ( $winter as $r ) : ?><li><span><?php echo esc_html( $r[0] ); ?></span><b><?php echo esc_html( $r[1] ); ?></b></li><?php endforeach; ?>
+				<ul class="lines<?php echo $px ? ' lines--price' : ''; ?>">
+					<?php foreach ( $winter as $r ) : ?><li><span><?php echo esc_html( $r[0] ); ?></span><?php if ( $px || false === strpos( $r[1], '₽' ) ) : ?><b><?php echo esc_html( $r[1] ); ?></b><?php endif; ?></li><?php endforeach; ?>
 				</ul>
 			</div>
 			<div class="panel">
 				<h3>Летом</h3>
-				<ul class="lines lines--price">
-					<?php foreach ( $summer as $r ) : ?><li><span><?php echo esc_html( $r[0] ); ?></span><b><?php echo esc_html( $r[1] ); ?></b></li><?php endforeach; ?>
+				<ul class="lines<?php echo $px ? ' lines--price' : ''; ?>">
+					<?php foreach ( $summer as $r ) : ?><li><span><?php echo esc_html( $r[0] ); ?></span><?php if ( $px || false === strpos( $r[1], '₽' ) ) : ?><b><?php echo esc_html( $r[1] ); ?></b><?php endif; ?></li><?php endforeach; ?>
 				</ul>
 				<p class="small muted">Весь прокат, включая лодки и рыбалку, — на странице «<a href="<?php echo $url_leis; // phpcs:ignore ?>">Чем заняться</a>».</p>
 			</div>

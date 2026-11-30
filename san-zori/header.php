@@ -16,7 +16,7 @@
 		</a>
 		<nav class="hdr-links" aria-label="Служебное меню">
 			<a class="pill" href="<?php echo esc_url( home_url( '/novyj-god/' ) ); ?>">Новый год</a>
-			<a href="<?php echo esc_url( home_url( '/ceny/' ) ); ?>">Цены</a>
+			<a class="pill pill--green" href="<?php echo esc_url( home_url( '/ceny/' ) ); ?>">Цены</a>
 			<a href="<?php echo esc_url( home_url( '/kak-dobratsya/' ) ); ?>">Как добраться</a>
 			<a href="<?php echo esc_url( home_url( '/kontakty/' ) ); ?>">Контакты</a>
 		</nav>

@@ -1,10 +1,11 @@
 <?php
 /**
  * Страница «Чем заняться»: все дополнительные услуги санатория, Тропа Кудеяра и места рядом.
- * Данные — inc/leisure-data.php (те же цены показывает страница «Цены»).
+ * Данные — inc/leisure-data.php. Цены — только с галочкой «Показывать цены доп. услуг…» в «Настроить».
  */
 get_header();
 
+$px     = sz_show_extra_prices();
 $groups = sz_leisure_price_groups();
 $trail  = sz_leisure_trail();
 $tone   = array( 'banya' => 'blue', 'hamam' => 'green', 'sauna' => 'navy' );
@@ -33,7 +34,7 @@ $tone   = array( 'banya' => 'blue', 'hamam' => 'green', 'sauna' => 'navy' );
 	<div class="wrap">
 		<div class="sec__head">
 			<h2>Бани и сауна</h2>
-			<p>Простыню и полотенце выдают. Цена — за компанию до 6 человек. Бассейн входит в путёвку «Лайт» и в тариф с полным питанием.</p>
+			<p>Простыню и полотенце выдают. <?php echo $px ? 'Цена — за компанию до 6 человек.' : 'Для компании до 6 человек, стоимость подскажет администратор.'; ?> Бассейн корпуса №1 (санаторий) входит в путёвку «Лайт».</p>
 		</div>
 		<div class="svc-grid">
 			<?php foreach ( sz_leisure_bani() as $b ) : ?>
@@ -42,11 +43,13 @@ $tone   = array( 'banya' => 'blue', 'hamam' => 'green', 'sauna' => 'navy' );
 					<span class="svc__ic"><?php echo sz_leisure_icon( 'banya' ); // phpcs:ignore ?></span>
 					<h3><?php echo esc_html( $name ); ?></h3>
 					<p class="svc__time"><?php echo esc_html( $hours ); ?>, до 6 человек</p>
-					<p class="svc__price"><?php echo esc_html( sz_fmt( $price ) ); ?> <small>₽</small></p>
-					<ul class="svc__extra">
-						<li>Каждый следующий гость <b>+<?php echo esc_html( sz_fmt( $guest ) ); ?> ₽</b></li>
-						<li>Каждый следующий час <b>+<?php echo esc_html( sz_fmt( $hour ) ); ?> ₽</b></li>
-					</ul>
+					<?php if ( $px ) : ?>
+						<p class="svc__price"><?php echo esc_html( sz_fmt( $price ) ); ?> <small>₽</small></p>
+						<ul class="svc__extra">
+							<li>Каждый следующий гость <b>+<?php echo esc_html( sz_fmt( $guest ) ); ?> ₽</b></li>
+							<li>Каждый следующий час <b>+<?php echo esc_html( sz_fmt( $hour ) ); ?> ₽</b></li>
+						</ul>
+					<?php endif; ?>
 				</article>
 			<?php endforeach; ?>
 		</div>
@@ -67,17 +70,17 @@ $tone   = array( 'banya' => 'blue', 'hamam' => 'green', 'sauna' => 'navy' );
 		<div class="cols-2">
 			<div class="panel">
 				<h3><?php echo esc_html( $groups['sport'][0] ); ?></h3>
-				<ul class="lines lines--price">
+				<ul class="lines<?php echo $px ? ' lines--price' : ''; ?>">
 					<?php foreach ( $groups['sport'][1] as $r ) : ?>
-						<li><span><?php echo esc_html( $r[0] ); ?></span><b><?php echo esc_html( $r[1] ); ?></b></li>
+						<li><span><?php echo esc_html( $px ? $r[0] : preg_replace( '/\s*\([^)]*₽[^)]*\)/u', '', $r[0] ) ); ?></span><?php if ( $px || false === strpos( $r[1], '₽' ) ) : ?><b><?php echo esc_html( $r[1] ); ?></b><?php endif; ?></li>
 					<?php endforeach; ?>
 				</ul>
 			</div>
 			<div class="panel" id="zima">
 				<h3><?php echo esc_html( $groups['zima'][0] ); ?></h3>
-				<ul class="lines lines--price">
+				<ul class="lines<?php echo $px ? ' lines--price' : ''; ?>">
 					<?php foreach ( $groups['zima'][1] as $r ) : ?>
-						<li><span><?php echo esc_html( $r[0] ); ?></span><b><?php echo esc_html( $r[1] ); ?></b></li>
+						<li><span><?php echo esc_html( $px ? $r[0] : preg_replace( '/\s*\([^)]*₽[^)]*\)/u', '', $r[0] ) ); ?></span><?php if ( $px || false === strpos( $r[1], '₽' ) ) : ?><b><?php echo esc_html( $r[1] ); ?></b><?php endif; ?></li>
 					<?php endforeach; ?>
 				</ul>
 			</div>
@@ -92,9 +95,9 @@ $tone   = array( 'banya' => 'blue', 'hamam' => 'green', 'sauna' => 'navy' );
 			<p>Велосипеды, ролики, самокаты, лодки и снасти для рыбалки на берегу Оки.</p>
 		</div>
 		<div class="panel">
-			<ul class="lines lines--price">
+			<ul class="lines<?php echo $px ? ' lines--price' : ''; ?>">
 				<?php foreach ( $groups['leto'][1] as $r ) : ?>
-					<li><span><?php echo esc_html( $r[0] ); ?></span><b><?php echo esc_html( $r[1] ); ?></b></li>
+					<li><span><?php echo esc_html( $px ? $r[0] : preg_replace( '/\s*\([^)]*₽[^)]*\)/u', '', $r[0] ) ); ?></span><?php if ( $px || false === strpos( $r[1], '₽' ) ) : ?><b><?php echo esc_html( $r[1] ); ?></b><?php endif; ?></li>
 				<?php endforeach; ?>
 			</ul>
 		</div>
@@ -124,9 +127,9 @@ $tone   = array( 'banya' => 'blue', 'hamam' => 'green', 'sauna' => 'navy' );
 			<p>Конференц-зал, банкетный зал в ресторане, зона барбекю и выездная регистрация. Как проходят мероприятия — в <a href="<?php echo esc_url( sz_section_url( 'meropriyatiya' ) ); ?>">разделе о мероприятиях</a>.</p>
 		</div>
 		<div class="panel">
-			<ul class="lines lines--price">
+			<ul class="lines<?php echo $px ? ' lines--price' : ''; ?>">
 				<?php foreach ( $groups['zaly'][1] as $r ) : ?>
-					<li><span><?php echo esc_html( $r[0] ); ?></span><b><?php echo esc_html( $r[1] ); ?></b></li>
+					<li><span><?php echo esc_html( $px ? $r[0] : preg_replace( '/\s*\([^)]*₽[^)]*\)/u', '', $r[0] ) ); ?></span><?php if ( $px || false === strpos( $r[1], '₽' ) ) : ?><b><?php echo esc_html( $r[1] ); ?></b><?php endif; ?></li>
 				<?php endforeach; ?>
 			</ul>
 		</div>
@@ -138,15 +141,15 @@ $tone   = array( 'banya' => 'blue', 'hamam' => 'green', 'sauna' => 'navy' );
 	<div class="wrap">
 		<div class="sec__head">
 			<h2>Питание и другие услуги</h2>
-			<p>Питание отдельно — если в вашем размещении оно не включено. Полный прейскурант — на странице <a href="<?php echo esc_url( home_url( '/ceny/' ) ); ?>">«Цены»</a>.</p>
+			<p>Питание отдельно — если в вашем размещении оно не включено. <?php echo $px ? 'Полный прейскурант — на странице <a href="' . esc_url( home_url( '/ceny/' ) ) . '">«Цены»</a>.' : 'Стоимость подскажет администратор.'; // phpcs:ignore ?></p>
 		</div>
 		<div class="cols-2">
 			<?php foreach ( array( 'pitanie', 'drugoe' ) as $k ) : ?>
 				<div class="panel">
 					<h3><?php echo esc_html( $groups[ $k ][0] ); ?></h3>
-					<ul class="lines lines--price">
+					<ul class="lines<?php echo $px ? ' lines--price' : ''; ?>">
 						<?php foreach ( $groups[ $k ][1] as $r ) : ?>
-							<li><span><?php echo esc_html( $r[0] ); ?></span><b><?php echo esc_html( $r[1] ); ?></b></li>
+							<li><span><?php echo esc_html( $px ? $r[0] : preg_replace( '/\s*\([^)]*₽[^)]*\)/u', '', $r[0] ) ); ?></span><?php if ( $px || false === strpos( $r[1], '₽' ) ) : ?><b><?php echo esc_html( $r[1] ); ?></b><?php endif; ?></li>
 						<?php endforeach; ?>
 					</ul>
 				</div>

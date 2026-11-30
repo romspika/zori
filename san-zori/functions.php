@@ -6,7 +6,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'SZ_VER', '1.6.8' );
+define( 'SZ_VER', '1.6.9' );
 
 /* ---------- Настройки темы ---------- */
 add_action( 'after_setup_theme', function () {
@@ -60,23 +60,21 @@ add_action( 'wp_head', function () {
 	if ( is_front_page() ) {
 		echo '<meta name="description" content="Санаторий «Касимовские Зори» на берегу Оки в Рязанской области: лечение позвоночника и суставов, торфяная грязь с собственного участка, 13 лечебных программ, три плавательных бассейна, коттеджи. Бронирование: ' . esc_attr( sz_phone() ) . '">' . "\n";
 	} elseif ( is_page( 'lechenie' ) ) {
-		echo '<meta name="description" content="Лечение в санатории «Касимовские Зори»: 13 лечебных программ, Сапожковская торфяная грязь, своя диагностика, каталог процедур с ценами по лечебной путёвке и без лечебной программы, соляная пещера.">' . "\n";
+		echo '<meta name="description" content="Лечение в санатории «Касимовские Зори»: 13 лечебных программ, Сапожковская торфяная грязь, своя диагностика, каталог процедур, соляная пещера.">' . "\n";
 	} elseif ( is_page( 'spa' ) ) {
-		$bani = sz_leisure_bani();
-		$min  = min( array_column( $bani, 3 ) );
-		echo '<meta name="description" content="СПА в санатории «Касимовские Зори» на Оке: три плавательных бассейна с саунами и хамамами, русская баня на воде с купелью, хамам и финская сауна с бассейном от ' . esc_attr( sz_fmt( $min ) ) . ' ₽ за компанию до 6 человек, соляная пещера, СПА-капсула. Запись по телефону ' . esc_attr( sz_phone() ) . '.">' . "\n";
+		echo '<meta name="description" content="СПА в санатории «Касимовские Зори» на Оке: три плавательных бассейна с саунами и хамамами, русская баня на воде с купелью, хамам и финская сауна с бассейном для компании до 6 человек, соляная пещера, СПА-капсула. Запись по телефону ' . esc_attr( sz_phone() ) . '.">' . "\n";
 	} elseif ( is_page( 'semya' ) ) {
 		echo '<meta name="description" content="Отдых с детьми в санатории «Касимовские Зори» на Оке: лечебная программа для детей 3–14 лет, дети до 3 лет без платы за проживание, коттеджи до 14 гостей, бассейн, боулинг, детская комната и площадка. Бронирование: ' . esc_attr( sz_phone() ) . '">' . "\n";
 	} elseif ( is_page( 'ceny' ) ) {
-		echo '<meta name="description" content="Цены санатория «Касимовские Зори»: лечебные программы от 5 440 ₽ в сутки, номера с завтраком от 2 900 ₽, коттеджи, процедуры, баня, прокат и мероприятия.">' . "\n";
+		echo '<meta name="description" content="Цены санатория «Касимовские Зори»: путёвка «Лайт» и лечебные программы в корпусе № 1 с трёхразовым питанием, коттеджи без питания.">' . "\n";
 	} elseif ( is_page( 'prozhivanie' ) ) {
-		echo '<meta name="description" content="Проживание в санатории «Касимовские Зори» на Оке: номера с завтраком от 2 900 ₽ в сутки, 11 коттеджей на 4–14 гостей, корпус №2 повышенной комфортности. Бронирование: ' . esc_attr( sz_phone() ) . '">' . "\n";
+		echo '<meta name="description" content="Проживание в санатории «Касимовские Зори» на Оке: номера пяти категорий в корпусе № 1 (санаторий), корпус № 2 повышенной комфортности, 11 коттеджей на 4–14 гостей. Бронирование: ' . esc_attr( sz_phone() ) . '">' . "\n";
 	} elseif ( is_page( 'chem-zanyatsya' ) ) {
 		echo '<meta name="description" content="Чем заняться в санатории «Касимовские Зори»: баня на воде, хамам, сауна с бассейном, боулинг, бильярд, лыжи и коньки, прокат. Что посетить рядом: Тропа Кудеяра и достопримечательности Касимова.">' . "\n";
 	} elseif ( is_page( 'voprosy' ) ) {
 		echo '<meta name="description" content="Вопросы и ответы санатория «Касимовские Зори»: как забронировать и оплатить путёвку, какие документы нужны для лечения, условия возврата, заезд и выезд, питание, дети и животные. Телефон ' . esc_attr( sz_phone() ) . '.">' . "\n";
 	} elseif ( is_page( 'meropriyatiya' ) ) {
-		echo '<meta name="description" content="Мероприятия в санатории «Касимовские Зори»: еженедельная афиша, экскурсии в Касимов и монастырь, запись на ресепшн, свадьбы, юбилеи и конференции. Залы и цены. Телефон ' . esc_attr( sz_phone() ) . '.">' . "\n";
+		echo '<meta name="description" content="Мероприятия в санатории «Касимовские Зори»: еженедельная афиша, экскурсии в Касимов и монастырь, запись на ресепшн, свадьбы, юбилеи и конференции. Залы и зона барбекю. Телефон ' . esc_attr( sz_phone() ) . '.">' . "\n";
 	} elseif ( is_page( 'territoriya' ) ) {
 		echo '<meta name="description" content="Территория санатория «Касимовские Зори»: 10 гектаров в лесу на берегу Оки. Корпуса и коттеджи, спортивный комплекс, ресторан, баня на воде, пляж с лодками, яблоневый сад, детская площадка. Телефон ' . esc_attr( sz_phone() ) . '.">' . "\n";
 	} elseif ( is_page( 'kak-dobratsya' ) ) {
@@ -84,7 +82,7 @@ add_action( 'wp_head', function () {
 	} elseif ( is_page( 'kontakty' ) ) {
 		echo '<meta name="description" content="Контакты санатория «Касимовские Зори»: телефон ' . esc_attr( sz_phone() ) . ', почта ' . esc_attr( sz_email() ) . ', адрес — село Телебукино, 7Е. Отдел бронирования ежедневно с 9:00 до 21:00.">' . "\n";
 	} elseif ( is_page( 'novyj-god' ) ) {
-		echo '<meta name="description" content="Новый год 2027 в санатории «Касимовские Зори» на Оке: номера с завтраком от 5 100 ₽ в сутки, коттеджи для компании, лечебные программы. 31 декабря — 10 января.">' . "\n";
+		echo '<meta name="description" content="Новый год 2027 в санатории «Касимовские Зори» на Оке: номера с завтраком, путёвка «Лайт», коттеджи для компании, лечебные программы. 31 декабря — 10 января.">' . "\n";
 	}
 }, 1 );
 
@@ -120,6 +118,18 @@ function sz_address() {
 function sz_metrika_id() {
 	return preg_replace( '/\D/', '', sz_mod( 'sz_metrika', '' ) );
 }
+/** Галочка в «Настроить»: '1' или пусто. */
+function sz_sanitize_checkbox( $v ) {
+	return $v ? '1' : '';
+}
+/**
+ * Показывать ли цены дополнительных услуг (бани, прокат, спорт, залы, питание отдельно, прочее) и отдельных процедур.
+ * По умолчанию нет (решение санатория, 30.11.2026): цены меняются, на сайте — только прайсы проживания и путёвок.
+ * Данные цен остаются в inc/leisure-data.php и inc/treatment-data.php; включается галочкой в «Настроить».
+ */
+function sz_show_extra_prices() {
+	return '1' === get_theme_mod( 'sz_extra_prices', '' );
+}
 /**
  * Программа новогодних каникул (PDF): путь от корня сайта или полный адрес.
  * Меняется в «Настроить → Контакты, юрлицо и счётчик»; пусто — кнопки «Программа (PDF)» нет.
@@ -149,6 +159,7 @@ add_action( 'customize_register', function ( $wp_customize ) {
 		'sz_map_oid'   => array( 'Яндекс Карты: номер организации (oid), пусто — без карты', '29901253222', 'text' ),
 		'sz_metrika'   => array( 'Номер счётчика Яндекс Метрики', '', 'text' ),
 		'sz_venyoo'    => array( 'Онлайн-чат Venyoo: номер виджета (widget_id), пусто — без чата', '6459940496605194181', 'text' ),
+		'sz_extra_prices' => array( 'Показывать цены доп. услуг и отдельных процедур (бани, прокат, залы, процедуры)', '', 'checkbox' ),
 		'sz_ny_pdf'    => array( 'Новый год: программа PDF (путь из «Медиафайлов» или адрес), пусто — без кнопки', '/wp-content/uploads/2026/11/new-year-2027.pdf', 'text' ),
 		'sz_company'   => array( 'Кто оказывает услуги (для подвала)', 'ООО «Касимовские Зори»', 'text' ),
 		'sz_company_id' => array( 'ИНН / ОГРН (для подвала)', '', 'text' ),
@@ -160,7 +171,7 @@ add_action( 'customize_register', function ( $wp_customize ) {
 	foreach ( $fields as $id => $f ) {
 		$wp_customize->add_setting( $id, array(
 			'default'           => $f[1],
-			'sanitize_callback' => 'textarea' === $f[2] ? 'sanitize_textarea_field' : 'sanitize_text_field',
+			'sanitize_callback' => 'checkbox' === $f[2] ? 'sz_sanitize_checkbox' : ( 'textarea' === $f[2] ? 'sanitize_textarea_field' : 'sanitize_text_field' ),
 		) );
 		$wp_customize->add_control( $id, array(
 			'label'   => $f[0],
@@ -670,6 +681,7 @@ require_once get_theme_file_path( 'inc/events-data.php' );
 require_once get_theme_file_path( 'inc/territory-data.php' );
 require_once get_theme_file_path( 'inc/trail-map.php' );
 require_once get_theme_file_path( 'inc/stay-data.php' );
+require_once get_theme_file_path( 'inc/price-data.php' );
 require_once get_theme_file_path( 'inc/leisure-data.php' );
 require_once get_theme_file_path( 'inc/contacts.php' );
 

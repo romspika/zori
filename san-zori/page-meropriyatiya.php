@@ -10,6 +10,7 @@ $excurs = sz_events_excursions();
 $steps  = sz_events_steps();
 $celebr = sz_events_celebrations();
 $zaly   = sz_leisure_rows( 'zaly' );
+$px     = sz_show_extra_prices(); // цены залов и экскурсий — только с галочкой в «Настроить»
 ?>
 
 <section class="page-head">
@@ -56,7 +57,7 @@ $zaly   = sz_leisure_rows( 'zaly' );
 				<article class="fam">
 					<h3><?php echo esc_html( $e[0] ); ?></h3>
 					<p><?php echo esc_html( $e[1] ); ?></p>
-					<?php if ( $e[2] ) : ?>
+					<?php if ( $e[2] && ( $px || false === strpos( $e[2], '₽' ) ) ) : ?>
 						<p class="fam__price"><?php echo esc_html( $e[2] ); ?></p>
 					<?php endif; ?>
 				</article>
@@ -104,13 +105,13 @@ $zaly   = sz_leisure_rows( 'zaly' );
 		</div>
 		<h3 class="table-title" style="margin-top:36px">Залы и площадки</h3>
 		<div class="panel">
-			<ul class="lines lines--price">
+			<ul class="lines<?php echo $px ? ' lines--price' : ''; ?>">
 				<?php foreach ( $zaly as $r ) : ?>
-					<li><span><?php echo esc_html( $r[0] ); ?></span><b><?php echo esc_html( $r[1] ); ?></b></li>
+					<li><span><?php echo esc_html( $r[0] ); ?></span><?php if ( $px || false === strpos( $r[1], '₽' ) ) : ?><b><?php echo esc_html( $r[1] ); ?></b><?php endif; ?></li>
 				<?php endforeach; ?>
 			</ul>
 		</div>
-		<p class="note">Цены на 2026 год. Меню банкета и условия бронирования зала обсуждаются отдельно. На Новый год у нас своя <a href="<?php echo esc_url( home_url( '/novyj-god/' ) ); ?>">программа</a>.</p>
+		<p class="note"><?php echo $px ? 'Цены на 2026 год.' : 'Стоимость подскажет администратор.'; ?> Меню банкета и условия бронирования зала обсуждаются отдельно. На Новый год у нас своя <a href="<?php echo esc_url( home_url( '/novyj-god/' ) ); ?>">программа</a>.</p>
 		<div class="cta-row"><a class="btn btn--green" href="#zayavka">Обсудить мероприятие</a></div>
 	</div>
 </section>

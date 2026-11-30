@@ -52,7 +52,7 @@ $tones   = array( 'tone-green', 'tone-blue', 'tone-forest', 'tone-sky', 'tone-na
 			<div class="terrmap" id="skhema">
 				<figure class="terrmap__fig">
 					<a href="<?php echo esc_url( $map ); ?>" target="_blank" rel="noopener" title="Открыть схему крупно">
-						<img src="<?php echo esc_url( $map ); ?>" width="1086" height="1448" loading="lazy" decoding="async" alt="Схема территории санатория «Касимовские Зори»: въезд, охрана и парковка, администрация с фонтаном, коттеджи 1–11, яблоневый сад, ресторан со спорткомплексом, корпуса, ротонда, пляж, зона барбекю, баня на воде и дебаркадер на Оке">
+						<img src="<?php echo esc_url( $map ); ?>" width="1086" height="1448" loading="lazy" decoding="async" alt="Схема территории санатория «Касимовские Зори»: въезд, охрана и парковка, администрация с фонтаном, коттеджи 1–11, яблоневый сад, ресторан со спорткомплексом, корпус № 1 (санаторий), корпуса № 2 и № 3, ротонда, пляж, зона барбекю, баня на воде и дебаркадер на Оке">
 					</a>
 					<figcaption>Схема без масштаба. Нажмите, чтобы открыть крупно.</figcaption>
 				</figure>

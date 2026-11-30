@@ -126,7 +126,7 @@ function sz_leisure_free() {
 function sz_leisure_tiles() {
 	return array(
 		array( 'fun-banya', 'banya', 'Баня на воде, хамам и сауна', 'Русская дровяная баня, турецкая парная и финская сауна с бассейном. Простыню и полотенце выдают.', 'от 3 850 ₽', '', 'blue', 'bani', true ),
-		array( 'fun-basseyn', 'basseyn', 'Бассейн', 'Входит в путёвку «Лайт» и тариф с полным питанием.', 'в путёвке', '', 'green', 'bani', false ),
+		array( 'fun-basseyn', 'basseyn', 'Бассейн', 'Бассейн корпуса № 1 входит в путёвку «Лайт».', 'в путёвке', '', 'green', 'bani', false ),
 		array( 'fun-boulin', 'boulin', 'Боулинг', 'Боулинг-клуб на две дорожки.', '1 500 ₽ в час', '', 'navy', 'sport', false ),
 		array( 'fun-bilyard', 'bilyard', 'Бильярд', 'Бильярд и настольный теннис.', '500 ₽ в час', '', 'forest', 'sport', false ),
 		array( 'fun-lyzhi', 'lyzhi', 'Лыжи', 'Лыжи, палки и ботинки — и в лес на берегу Оки.', '500 ₽ в час', 'Зимой', 'sky', 'zima', false ),

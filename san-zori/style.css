@@ -2,7 +2,7 @@
 Theme Name: Касимовские Зори
 Theme URI: https://san-zori.ru
 Description: Тема сайта san-zori.ru: главная, «Новый год», «Цены», «Лечение», «СПА и бани», «Отдых всей семьёй», «Проживание», «Чем заняться», «Вопросы и ответы», «Мероприятия», «Территория», «Как добраться», «Контакты», политика и согласие, приём заявок.
-Version: 1.6.8
+Version: 1.6.9
 Requires at least: 6.0
 Requires PHP: 7.4
 Text Domain: san-zori
@@ -759,3 +759,30 @@ table.tr-table td.num,table.tr-table th.num{width:170px}
 .sight-more__item p{color:var(--muted);font-size:15px}
 .sight-more__item a{margin-top:auto;padding-top:4px;font-weight:600;font-size:15px}
 @media (max-width:860px){.terrmap{grid-template-columns:1fr}.terrmap__side{position:static}}
+
+/* ---------- 1.6.9: афиша в новогоднем блоке главной ---------- */
+.ny__box--poster{grid-template-columns:minmax(0,1fr) clamp(240px,27vw,330px)}
+.ny__media--poster{background:#01040f;min-height:0}
+.ny__media--poster img{object-fit:contain}
+@media (max-width:860px){.ny__box--poster{grid-template-columns:1fr}.ny__media--poster{order:0;height:min(140vw,560px)}}
+
+/* ---------- 1.6.9: прайсы на странице «Цены» ---------- */
+table.prices--programs{min-width:940px}
+table.prices--grouped tr.grp td{background:var(--mint);color:var(--green-dd);font-size:14px;font-weight:600;letter-spacing:.03em;text-transform:uppercase;padding-top:14px}
+table.prices--grouped tr.prgrow td{background:var(--bg);padding-top:14px}
+table.prices--grouped tr.prgrow b{font-weight:600}
+table.prices--grouped tr.prgrow span{color:var(--muted);font-size:14px}
+.price-expired{background:var(--cream);border-radius:16px;padding:18px 22px;font-size:17px;max-width:70ch}
+#korpus-1 .table-title{margin-top:28px}
+.table-wrap--narrow{max-width:760px}
+
+/* ---------- 1.6.9: меню — «Цены» зелёной плашкой, разделы помещаются в строку ---------- */
+.hdr-links .pill--green{background:var(--green);color:#fff}
+.hdr-links .pill--green:hover{background:var(--green-d);color:#fff}
+.hdr-nav{justify-content:space-between}
+.hdr-nav a{padding:9px 8px;gap:6px}
+@media (max-width:1180px){.hdr-nav a{font-size:15px;padding:8px 6px}.hdr-nav svg{width:20px;height:20px}}
+@media (max-width:1100px){.hdr-nav a{font-size:14px;padding:8px 4px;gap:5px}.hdr-nav svg{width:18px;height:18px}}
+table.prices--programs td:first-child{min-width:250px}
+.table-wrap--narrow table.prices{min-width:0}
+.table-wrap--narrow table.prices td:first-child{min-width:0}
