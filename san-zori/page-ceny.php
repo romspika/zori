@@ -6,17 +6,12 @@
  */
 get_header();
 
-$lite  = sz_price_lite();
+$lite  = sz_price_lite_active();
+$ny    = sz_price_ny();
 $tr    = sz_price_treatment();
 $cot   = sz_price_cottages();
 $extra = sz_show_extra_prices();
 $month = (int) current_time( 'n' );
-$lite_periods = array();
-foreach ( $lite['periods'] as $i => $pp ) {
-	if ( sz_price_active( $pp[1] ) ) {
-		$lite_periods[ $i ] = $pp[0];
-	}
-}
 ?>
 
 <section class="page-head">
@@ -24,17 +19,19 @@ foreach ( $lite['periods'] as $i => $pp ) {
 		<h1>Цены</h1>
 		<p>Цены на проживание и путёвки санатория «Касимовские Зори». Менеджер подберёт вариант под ваши даты и рассчитает точную стоимость.</p>
 		<nav class="jump" aria-label="Разделы цен">
-			<a class="hot" href="<?php echo esc_url( home_url( '/novyj-god/#ceny' ) ); ?>">Новый год</a>
+			<?php if ( sz_price_active( $ny['to'] ) ) : ?><a class="hot" href="<?php echo esc_url( home_url( '/novyj-god/#ceny' ) ); ?>">Новый год</a><?php endif; ?>
 			<a href="#lait">Путёвка «Лайт»</a>
 			<a href="#programmy">Лечебные программы</a>
 			<a href="#kottedzhi">Коттеджи</a>
 			<a href="#korpus-2">Корпус № 2</a>
 			<a href="#dop">Дополнительные услуги</a>
 		</nav>
+		<?php if ( sz_price_active( $ny['to'] ) ) : ?>
 		<div class="ny-strip">
 			<p>С 31 декабря по 10 января — <b>новогодние цены</b> на номера, путёвки и коттеджи.</p>
 			<a class="btn btn--sun btn--sm" href="<?php echo esc_url( home_url( '/novyj-god/#ceny' ) ); ?>">Новогодние цены</a>
 		</div>
+		<?php endif; ?>
 	</div>
 </section>
 
@@ -44,40 +41,13 @@ foreach ( $lite['periods'] as $i => $pp ) {
 		<p class="table-sub">Путёвки с трёхразовым питанием «шведский стол»: завтрак, обед и ужин. Цены в рублях за сутки: за номер — при одно-, двух- и трёхместном размещении, за ребёнка — на основном и дополнительном месте.</p>
 
 		<h3 class="table-title" id="lait">Оздоровительная путёвка «Лайт»</h3>
-		<p class="table-sub">Без лечения: проживание, питание, бассейн корпуса № 1 и скандинавская ходьба. Бронирование от 2 суток. Санаторно-курортная карта не нужна. Прайс <?php echo esc_html( sz_price_dates( $lite['from'], $lite['to'] ) ); ?>.</p>
-		<?php if ( $lite_periods && sz_price_active( $lite['to'] ) ) : ?>
-			<div class="table-wrap table-wrap--narrow"><table class="prices prices--grouped">
-				<thead><tr><th>Номер и размещение</th><?php foreach ( $lite_periods as $label ) : ?><th class="num"><?php echo esc_html( $label ); ?></th><?php endforeach; ?></tr></thead>
-				<tbody>
-				<?php foreach ( $lite['rows'] as $cat ) : ?>
-					<tr class="grp"><td colspan="<?php echo count( $lite_periods ) + 1; ?>"><?php echo esc_html( $cat[0] ); ?></td></tr>
-					<?php foreach ( $cat[1] as $r ) : ?>
-						<tr><td><?php echo esc_html( $r[0] ); ?></td><?php foreach ( array_keys( $lite_periods ) as $i ) : ?><td class="num"><?php echo esc_html( sz_price_cell( $r[ $i + 1 ] ) ); ?></td><?php endforeach; ?></tr>
-					<?php endforeach; ?>
-				<?php endforeach; ?>
-				</tbody>
-			</table></div>
-		<?php else : ?>
-			<?php echo sz_price_expired_note(); // phpcs:ignore ?>
-		<?php endif; ?>
+		<p class="table-sub">Без лечения: проживание, питание, бассейн корпуса № 1 и скандинавская ходьба. Бронирование от 2 суток. Санаторно-курортная карта не нужна.<?php if ( $lite ) : ?> Прайс <?php echo esc_html( sz_price_dates_list( $lite ) ); ?>.<?php endif; ?></p>
+		<?php echo sz_price_lite_table(); // phpcs:ignore ?>
 
 		<h3 class="table-title" id="programmy" style="margin-top:40px">Лечебные программы</h3>
 		<p class="table-sub">Проживание, питание и процедуры по назначению врача. Нужна санаторно-курортная карта. Цена за номер в сутки, в детских программах — за ребёнка. Прайс <?php echo esc_html( sz_price_dates( $tr['from'], $tr['to'] ) ); ?>.</p>
 		<?php if ( sz_price_active( $tr['to'] ) ) : ?>
-			<div class="table-wrap"><table class="prices prices--grouped prices--programs">
-				<thead><tr><th>Программа и размещение</th><?php foreach ( $tr['columns'] as $c ) : ?><th class="num"><?php echo esc_html( $c ); ?></th><?php endforeach; ?></tr></thead>
-				<tbody>
-				<?php foreach ( $tr['groups'] as $g ) : ?>
-					<tr class="grp"><td colspan="<?php echo count( $tr['columns'] ) + 1; ?>"><?php echo esc_html( $g[0] ); ?></td></tr>
-					<?php foreach ( $g[1] as $prog ) : ?>
-						<tr class="prgrow"><td colspan="<?php echo count( $tr['columns'] ) + 1; ?>"><b><?php echo esc_html( $prog[0] ); ?></b><?php if ( $prog[1] ) : ?> <span><?php echo esc_html( $prog[1] ); ?></span><?php endif; ?></td></tr>
-						<?php foreach ( $prog[2] as $r ) : ?>
-							<tr><td><?php echo esc_html( $r[0] ); ?></td><?php foreach ( $r[1] as $v ) : ?><td class="num"><?php echo esc_html( sz_price_cell( $v ) ); ?></td><?php endforeach; ?></tr>
-						<?php endforeach; ?>
-					<?php endforeach; ?>
-				<?php endforeach; ?>
-				</tbody>
-			</table></div>
+			<?php echo sz_price_treatment_table( $tr ); // phpcs:ignore ?>
 			<p class="note">Имеются противопоказания, необходима консультация специалиста. Что входит в программы — на странице <a href="<?php echo esc_url( home_url( '/lechenie/#programmy' ) ); ?>">«Лечение»</a>.</p>
 		<?php else : ?>
 			<?php echo sz_price_expired_note(); // phpcs:ignore ?>
