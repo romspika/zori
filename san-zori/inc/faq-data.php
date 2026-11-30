@@ -55,7 +55,7 @@ function sz_faq_groups() {
 			$pet = sz_show_extra_prices() ? $r[1] : '';
 		}
 	}
-	return array(
+	$groups = array(
 		array(
 			'bronirovanie',
 			'Бронирование и оплата',
@@ -129,6 +129,7 @@ function sz_faq_groups() {
 						array( 'ol', sz_faq_esc_list( $card['paid_docs'] ) ),
 						array( 'p', 'Цены — в каталоге на странице ' . sz_faq_link( '/lechenie/#katalog', '«Лечение»' ) . ', колонка «Без программы».' ),
 					),
+					'open_list', // только когда на сайте есть прейскурант «без лечебной программы»
 				),
 				array(
 					'Какие есть противопоказания?',
@@ -221,6 +222,15 @@ function sz_faq_groups() {
 			),
 		),
 	);
+	// Прейскурант «без лечебной программы» пока не публикуется — вопрос о платных процедурах без путёвки скрыт.
+	if ( ! sz_treatment_open_list() ) {
+		foreach ( $groups as $gi => $g ) {
+			$groups[ $gi ][3] = array_values( array_filter( $g[3], function ( $qa ) {
+				return empty( $qa[2] );
+			} ) );
+		}
+	}
+	return $groups;
 }
 
 /** Ответ одним текстом (для разметки FAQPage). */

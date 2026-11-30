@@ -24,18 +24,12 @@ foreach ( $bani as $b ) {
 $url_leis = esc_url( home_url( '/chem-zanyatsya/#bani' ) );
 $px       = sz_show_extra_prices(); // цены бань и процедур — только с галочкой в «Настроить»
 $cell     = $px ? 'sz_treatment_cell' : 'sz_treatment_mark';
+$open     = sz_treatment_open_list(); // прейскурант «без лечебной программы» — пока не публикуется
+$col_v    = $open || $px;
 $url_lech = esc_url( home_url( '/lechenie/' ) );
 
-// Одна цена, если в обоих прейскурантах она одинакова, иначе две.
-$both_price = function ( $it ) {
-	if ( ! $it ) {
-		return '';
-	}
-	if ( $it[1] === $it[2] ) {
-		return sz_treatment_cell( $it[1] );
-	}
-	return sz_treatment_cell( $it[1] ) . ' / ' . sz_treatment_cell( $it[2] );
-};
+// Цена позиции: по лечебной путёвке (при двух прайсах — одна или две цены).
+$both_price = 'sz_treatment_price';
 ?>
 <section class="hero hero--page" aria-label="СПА: бассейн и бани в санатории «Касимовские Зори»">
 	<div class="hero__img"><?php echo sz_img( 'spa-hero', 'Баня на воде на берегу Оки', true ); // phpcs:ignore ?></div>
@@ -79,7 +73,7 @@ $both_price = function ( $it ) {
 						<li><b><?php echo esc_html( $x[0] ); ?></b><span><?php echo esc_html( $x[1] ); ?></span></li>
 					<?php endforeach; ?>
 				</ul>
-				<?php if ( $swim && null !== $swim[2] && $px ) : ?>
+				<?php if ( $open && $swim && null !== $swim[2] && $px ) : ?>
 					<ul class="lines lines--price">
 						<li><span>Лечебное плавание в бассейне, 1 час</span><b><?php echo esc_html( sz_fmt( $swim[2] ) ); ?>&nbsp;₽</b></li>
 					</ul>
@@ -176,22 +170,22 @@ $both_price = function ( $it ) {
 			<?php if ( sz_has_img( 'kosmetologiya' ) ) : ?><div class="ph kap__ph"><?php echo sz_img( 'kosmetologiya', 'СПА-капсула' ); // phpcs:ignore ?></div><?php endif; ?>
 			<div class="kap__list">
 				<?php if ( $caps ) : ?>
-					<div class="table-wrap"><table class="prices tr-table">
-						<thead><tr><th>Вариант</th><th class="num">По лечебной путёвке</th><th class="num">Без лечебной программы</th></tr></thead>
+					<div class="table-wrap"><table class="prices tr-table<?php echo $col_v ? '' : ' tr-table--names'; ?>">
+						<thead><tr><th>Вариант</th><?php if ( $col_v ) : ?><th class="num"><?php echo $open ? 'По лечебной путёвке' : 'Цена'; ?></th><?php endif; ?><?php if ( $open ) : ?><th class="num">Без лечебной программы</th><?php endif; ?></tr></thead>
 						<tbody>
 						<?php foreach ( $caps as $c ) :
 							$parts = explode( ' — ', $c[0], 2 );
 							?>
 							<tr>
 								<td class="tr-name"><b><?php echo esc_html( $parts[0] ); ?></b><?php if ( isset( $parts[1] ) ) : ?><span class="tr-sub"><?php echo esc_html( $parts[1] ); ?></span><?php endif; ?></td>
-								<td class="num" data-label="По путёвке"><?php echo $cell( $c[1] ); // phpcs:ignore ?></td>
-								<td class="num" data-label="Без программы"><?php echo $cell( $c[2] ); // phpcs:ignore ?></td>
+								<?php if ( $col_v ) : ?><td class="num" data-label="<?php echo $open ? 'По путёвке' : 'Цена'; ?>"><?php echo $cell( $c[1] ); // phpcs:ignore ?></td><?php endif; ?>
+								<?php if ( $open ) : ?><td class="num" data-label="Без программы"><?php echo $cell( $c[2] ); // phpcs:ignore ?></td><?php endif; ?>
 							</tr>
 						<?php endforeach; ?>
 						</tbody>
 					</table></div>
 				<?php endif; ?>
-				<p class="small muted">Две колонки — два прейскуранта санатория; полный каталог процедур и пояснения — на странице <a href="<?php echo $url_lech; // phpcs:ignore ?>#katalog">«Лечение»</a>.</p>
+				<p class="small muted"><?php echo $open ? 'Две колонки — два прейскуранта санатория; полный' : ( $px ? 'Цены — для проживающих по лечебным путёвкам. Полный' : 'Для проживающих по лечебным путёвкам. Полный' ); ?> каталог процедур и пояснения — на странице <a href="<?php echo $url_lech; // phpcs:ignore ?>#katalog">«Лечение»</a>.</p>
 				<a class="btn btn--green" href="#zayavka">Записаться на СПА-капсулу</a>
 			</div>
 		</div>

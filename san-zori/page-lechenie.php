@@ -1,7 +1,7 @@
 <?php
 /**
- * Страница «Лечение»: программы, грязь, диагностика, каталог процедур с двумя прайсами,
- * оборудование, соляная пещера, санаторно-курортная карта, противопоказания.
+ * Страница «Лечение»: программы, грязь, диагностика, каталог процедур (пока — только прайс по лечебной путёвке,
+ * см. sz_treatment_open_list), оборудование, соляная пещера, санаторно-курортная карта, противопоказания.
  * Данные — inc/treatment-data.php. Цены процедур — только с галочкой «Показывать цены доп. услуг…» в «Настроить»;
  * цены программ — на странице «Цены» (inc/price-data.php).
  */
@@ -45,18 +45,12 @@ $join = function ( $list ) {
 	return implode( '; ', $out );
 };
 
-$px = sz_show_extra_prices();
+$px   = sz_show_extra_prices();
+$open = sz_treatment_open_list(); // прейскурант «без лечебной программы» — пока не публикуется
 
-// Цена, одинаковая в обоих прейскурантах, или две цены.
-$both_price = function ( $it ) {
-	if ( ! $it ) {
-		return '';
-	}
-	if ( $it[1] === $it[2] ) {
-		return sz_treatment_cell( $it[1] );
-	}
-	return sz_treatment_cell( $it[1] ) . ' / ' . sz_treatment_cell( $it[2] );
-};
+// Цена позиции: по лечебной путёвке (при двух прайсах — одна или две цены).
+$both_price = 'sz_treatment_price';
+$price_note = $open ? 'Цена одинакова в обоих прейскурантах.' : 'Цены — для проживающих по лечебным путёвкам.';
 
 $pant      = sz_treatment_pant();
 $pant_rows = array_values( array_filter( array(
@@ -69,7 +63,7 @@ $mud_all = sz_treatment_find( 'Грязевые аппликации на все
 $cave_a  = sz_treatment_find( 'Большая «Соляная пещера» — взрослые' );
 $cave_c  = sz_treatment_find( 'Большая «Соляная пещера» — дети' );
 
-// Мини-таблица диагностики: консультация, обследование для курорта, ЭКГ.
+// Мини-таблица диагностики: консультация, обследование для курорта, ЭКГ (ЭКГ — только во втором прайсе).
 $diag_rows = array_values( array_filter( array(
 	sz_treatment_find( 'Консультация врача' ),
 	sz_treatment_find( 'Обследование для санаторно-курортного' ),
@@ -79,7 +73,7 @@ $us_min = 0;
 foreach ( $groups as $g ) {
 	foreach ( $g['items'] as $it ) {
 		if ( 0 === strpos( $it[0], 'УЗИ' ) ) {
-			foreach ( array( $it[1], $it[2] ) as $p ) {
+			foreach ( $open ? array( $it[1], $it[2] ) : array( $it[1] ) as $p ) {
 				if ( is_int( $p ) && ( ! $us_min || $p < $us_min ) ) {
 					$us_min = $p;
 				}
@@ -207,7 +201,7 @@ foreach ( $groups as $g ) {
 						<li><span>Грязевые аппликации, 1 зона</span><b><?php echo $both_price( $mud_one ); // phpcs:ignore ?></b></li>
 						<li><span>Грязевые аппликации на все зоны</span><b><?php echo $both_price( $mud_all ); // phpcs:ignore ?></b></li>
 					</ul>
-					<p class="small">Цена одинакова в обоих прейскурантах. Озокеритотерапия и другие процедуры теплолечения — в <a href="#grp-teplolechenie">каталоге</a>.</p>
+					<p class="small"><?php echo esc_html( $price_note ); ?> Озокеритотерапия и другие процедуры теплолечения — в <a href="#grp-teplolechenie">каталоге</a>.</p>
 				<?php endif; ?>
 			</div>
 			<?php if ( sz_has_img( 'lechenie-gryaz' ) ) : ?><div class="ph"><?php echo sz_img( 'lechenie-gryaz', 'Процедура грязелечения' ); // phpcs:ignore ?></div><?php endif; ?>
@@ -259,7 +253,7 @@ foreach ( $groups as $g ) {
 					<ul class="lines lines--price">
 						<?php foreach ( $pant_rows as $r ) : ?><li><span><?php echo esc_html( $r[0] ); ?></span><b><?php echo $both_price( $r ); // phpcs:ignore ?></b></li><?php endforeach; ?>
 					</ul>
-					<p class="small muted">Первая цена — по лечебной путёвке, вторая — без лечебной программы.</p>
+					<p class="small muted"><?php echo $open ? 'Первая цена — по лечебной путёвке, вторая — без лечебной программы.' : 'Цены — для проживающих по лечебным путёвкам.'; ?></p>
 				<?php endif; ?>
 			</div>
 			<div class="panel" style="flex:1.3 1 420px;align-self:flex-start">
@@ -280,12 +274,15 @@ foreach ( $groups as $g ) {
 		<div class="sec__head">
 			<h2><?php echo $px ? 'Процедуры и цены' : 'Процедуры'; ?></h2>
 			<?php if ( $px ) : ?>
-				<p>Прейскурант с 1 февраля 2026 года. Цена — за одну процедуру, в рублях. Курс и число процедур назначает врач санатория.</p>
-			<?php else : ?>
+				<p>Прейскурант <?php echo $open ? '' : 'для проживающих по лечебным путёвкам '; ?>с 1 февраля 2026 года. Цена — за одну процедуру, в рублях. Курс и число процедур назначает врач санатория.</p>
+			<?php elseif ( $open ) : ?>
 				<p>Курс и число процедур назначает врач санатория. Процедуры оплачиваются по одному из двух прейскурантов — в таблицах отмечено, в каком из них есть процедура. Стоимость подскажет администратор.</p>
+			<?php else : ?>
+				<p>Процедуры для проживающих по лечебным путёвкам. Курс и число процедур назначает врач санатория, стоимость подскажет администратор.</p>
 			<?php endif; ?>
 		</div>
 
+		<?php if ( $open ) : ?>
 		<div class="kinds">
 			<div class="kind">
 				<p class="kind__lbl">Прайс 1</p>
@@ -307,16 +304,17 @@ foreach ( $groups as $g ) {
 				<a class="btn btn--green btn--sm" href="<?php echo esc_attr( sz_phone_href() ); ?>"><?php echo esc_html( sz_phone() ); ?></a>
 			</div>
 		</div>
+		<?php endif; ?>
 
 		<div class="tr-tools" id="tr-tools" hidden>
 			<label class="tr-search" for="tr-q"><span class="sr-only">Найти процедуру по названию</span>
 				<input type="search" id="tr-q" placeholder="Найти процедуру, например: ванна" autocomplete="off">
 			</label>
-			<div class="tr-view" id="tr-view" role="group" aria-label="<?php echo $px ? 'Какие цены показывать' : 'Какой прейскурант показывать'; ?>">
+			<?php if ( $open ) : ?><div class="tr-view" id="tr-view" role="group" aria-label="<?php echo $px ? 'Какие цены показывать' : 'Какой прейскурант показывать'; ?>">
 				<button type="button" class="is-on" aria-pressed="true" data-view="all"><?php echo $px ? 'Обе цены' : 'Оба прейскуранта'; ?></button>
 				<button type="button" aria-pressed="false" data-view="voucher">По путёвке</button>
 				<button type="button" aria-pressed="false" data-view="open">Без программы</button>
-			</div>
+			</div><?php endif; ?>
 			<p class="tr-count" id="tr-count" aria-live="polite"></p>
 		</div>
 
@@ -339,10 +337,12 @@ foreach ( $groups as $g ) {
 			<?php endforeach; ?>
 			<p class="tr-empty" id="tr-empty" hidden>Ничего не нашлось. Попробуйте другое слово или <button type="button" class="linkbtn" id="tr-reset">покажите все процедуры</button>.</p>
 		</div>
-		<?php if ( $px ) : ?>
+		<?php if ( $open && $px ) : ?>
 			<p class="note">«Нет в прейскуранте» — этой позиции нет в соответствующем прейскуранте санатория, цену для неё мы не указываем. Уточнить можно у администратора. Цены на сайте справочные.</p>
-		<?php else : ?>
+		<?php elseif ( $open ) : ?>
 			<p class="note">«—» — процедуры нет в соответствующем прейскуранте. Стоимость процедур подскажет администратор.</p>
+		<?php elseif ( $px ) : ?>
+			<p class="note">Цены — для проживающих по лечебным путёвкам, справочные. Уточнить можно у администратора.</p>
 		<?php endif; ?>
 		<div class="cta-row"><a class="btn btn--green" href="#zayavka">Задать вопрос врачу</a><a class="btn btn--ghost" href="<?php echo $url_ceny; // phpcs:ignore ?>">Все цены санатория</a></div>
 	</div>
@@ -386,7 +386,7 @@ foreach ( $groups as $g ) {
 						<li><span>Взрослые</span><b><?php echo $both_price( $cave_a ); // phpcs:ignore ?></b></li>
 						<li><span>Дети</span><b><?php echo $both_price( $cave_c ); // phpcs:ignore ?></b></li>
 					</ul>
-					<p class="small muted">Цена одинакова в обоих прейскурантах. Соляная пещера входит в путёвку выходного дня и в экспресс-отдых.</p>
+					<p class="small muted"><?php echo esc_html( $price_note ); ?> Соляная пещера входит в путёвку выходного дня и в экспресс-отдых.</p>
 				<?php else : ?>
 					<p class="small muted">Соляная пещера — в корпусе №1 (санаторий). Входит в путёвку выходного дня и в экспресс-отдых.</p>
 				<?php endif; ?>
@@ -431,17 +431,19 @@ foreach ( $groups as $g ) {
 					<p><?php echo esc_html( $exam[0] ); ?>.</p>
 					<?php if ( $px ) : ?>
 						<p class="price"><b><?php echo sz_treatment_cell( $exam[1] ); // phpcs:ignore ?></b></p>
-						<p class="small muted">Эта позиция есть в прейскуранте для проживающих по лечебным путёвкам. В прейскуранте без лечебной программы её нет.</p>
+						<p class="small muted"><?php echo $open ? 'Эта позиция есть в прейскуранте для проживающих по лечебным путёвкам. В прейскуранте без лечебной программы её нет.' : 'Для проживающих по лечебным путёвкам.'; ?></p>
 					<?php else : ?>
-						<p class="small muted">Есть только для проживающих по лечебным путёвкам.</p>
+						<p class="small muted"><?php echo $open ? 'Есть только для проживающих по лечебным путёвкам.' : 'Для проживающих по лечебным путёвкам.'; ?></p>
 					<?php endif; ?>
 				</div>
 			<?php endif; ?>
+			<?php if ( $open ) : ?>
 			<div class="panel" style="flex:1 1 320px">
 				<h3 class="h3">Путёвка без лечения, но нужны процедуры</h3>
 				<p>Платные процедуры можно получить и без лечебной программы. Понадобятся:</p>
 				<ul class="bul"><?php foreach ( $card['paid_docs'] as $x ) : ?><li><?php echo esc_html( $x ); ?></li><?php endforeach; ?></ul>
 			</div>
+			<?php endif; ?>
 			<div class="panel" style="flex:1 1 320px">
 				<h3 class="h3">Без лечения</h3>
 				<p>Для проживания без лечения и для путёвки «Лайт» санаторно-курортная карта не нужна: достаточно <?php echo esc_html( $card['no_card'][0] ); ?>.</p>

@@ -8,19 +8,48 @@
  *    и «без лечебной программы». Это два прайса с разными ценами на одни и те же процедуры;
  *  — цены программ — из прейскурантов до 30.12.2026 (страница «Цены»);
  *  — описания, показания, оборудование, документы — со старого сайта (content/old).
- * Позиция, которой нет в одном из прейскурантов, хранится с ценой null и на сайте
- * показывается как «нет в прейскуранте». Цену для неё не придумываем.
+ * Позиция, которой нет в одном из прейскурантов, хранится с ценой null. Цену для неё не придумываем.
+ *
+ * Прейскурант «без лечебной программы» пока не публикуется (sz_treatment_open_list() = false):
+ * на сайте — только услуги и цены для проживающих по лечебным путёвкам. Данные второго прайса
+ * оставлены в массиве ниже: чтобы вернуть его на сайт, поменяйте false на true.
  */
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+/** Показывать ли на сайте прейскурант «без лечебной программы». Пока нет. */
+function sz_treatment_open_list() {
+	return false;
+}
+
 /**
- * Процедуры по группам.
+ * Процедуры по группам, как они показываются на сайте. Пока второй прайс не публикуется —
+ * без позиций, которых нет в прейскуранте для проживающих по лечебным путёвкам.
+ */
+function sz_treatment_groups() {
+	$groups = sz_treatment_groups_all();
+	if ( sz_treatment_open_list() ) {
+		return $groups;
+	}
+	$out = array();
+	foreach ( $groups as $g ) {
+		$g['items'] = array_values( array_filter( $g['items'], function ( $it ) {
+			return null !== $it[1];
+		} ) );
+		if ( $g['items'] ) {
+			$out[] = $g;
+		}
+	}
+	return $out;
+}
+
+/**
+ * Все процедуры по группам (оба прейскуранта, с 01.02.2026).
  * Позиция: [название, цена по лечебной путёвке, цена без лечебной программы].
  * Цена — число, «бесплатно» или null (позиции нет в этом прейскуранте).
  */
-function sz_treatment_groups() {
+function sz_treatment_groups_all() {
 	return array(
 		array(
 			'slug'  => 'vodolechenie',
@@ -244,6 +273,20 @@ function sz_treatment_cell( $p ) {
 	return esc_html( sz_fmt( $p ) ) . '&nbsp;₽';
 }
 
+/**
+ * Цена позиции для коротких списков. Один прайс — цена по лечебной путёвке;
+ * два прайса — одна цена, если совпадает, иначе обе через «/».
+ */
+function sz_treatment_price( $it ) {
+	if ( ! $it ) {
+		return '';
+	}
+	if ( ! sz_treatment_open_list() || $it[1] === $it[2] ) {
+		return sz_treatment_cell( $it[1] );
+	}
+	return sz_treatment_cell( $it[1] ) . ' / ' . sz_treatment_cell( $it[2] );
+}
+
 /** Без цен (галочка в «Настроить» выключена): есть ли процедура в прейскуранте. */
 function sz_treatment_mark( $p ) {
 	if ( null === $p ) {
@@ -256,22 +299,26 @@ function sz_treatment_mark( $p ) {
 }
 
 /**
- * Таблица процедур с двумя колонками цен. На телефоне строки превращаются в карточки
- * (подписи колонок берутся из data-label). Цены — только с галочкой «Показывать цены доп. услуг…»,
- * без неё в колонках отмечено, есть ли процедура в каждом прейскуранте.
+ * Таблица процедур. На телефоне строки превращаются в карточки (подписи колонок — из data-label).
+ * Цены — только с галочкой «Показывать цены доп. услуг…». Пока второй прайс не публикуется:
+ * с галочкой — колонка цен по лечебной путёвке, без галочки — только названия процедур.
+ * С двумя прайсами без галочки в колонках отмечено, есть ли процедура в каждом прейскуранте.
  */
 function sz_treatment_table( $items, $searchable = false ) {
-	$cell = sz_show_extra_prices() ? 'sz_treatment_cell' : 'sz_treatment_mark';
+	$px    = sz_show_extra_prices();
+	$cell  = $px ? 'sz_treatment_cell' : 'sz_treatment_mark';
+	$open  = sz_treatment_open_list();
+	$col_v = $open || $px;
 	ob_start();
 	?>
-	<div class="table-wrap"><table class="prices tr-table">
-		<thead><tr><th>Процедура</th><th class="num col-v">По лечебной путёвке</th><th class="num col-o">Без лечебной программы</th></tr></thead>
+	<div class="table-wrap"><table class="prices tr-table<?php echo $col_v ? '' : ' tr-table--names'; ?>">
+		<thead><tr><th>Процедура</th><?php if ( $col_v ) : ?><th class="num col-v"><?php echo $open ? 'По лечебной путёвке' : 'Цена'; ?></th><?php endif; ?><?php if ( $open ) : ?><th class="num col-o">Без лечебной программы</th><?php endif; ?></tr></thead>
 		<tbody>
 		<?php foreach ( $items as $it ) : ?>
 			<tr<?php echo $searchable ? ' data-name="' . esc_attr( sz_treatment_norm( $it[0] ) ) . '"' : ''; ?>>
 				<td class="tr-name"><?php echo esc_html( $it[0] ); ?></td>
-				<td class="num col-v" data-label="По путёвке"><?php echo $cell( $it[1] ); // phpcs:ignore ?></td>
-				<td class="num col-o" data-label="Без программы"><?php echo $cell( $it[2] ); // phpcs:ignore ?></td>
+				<?php if ( $col_v ) : ?><td class="num col-v" data-label="<?php echo $open ? 'По путёвке' : 'Цена'; ?>"><?php echo $cell( $it[1] ); // phpcs:ignore ?></td><?php endif; ?>
+				<?php if ( $open ) : ?><td class="num col-o" data-label="Без программы"><?php echo $cell( $it[2] ); // phpcs:ignore ?></td><?php endif; ?>
 			</tr>
 		<?php endforeach; ?>
 		</tbody>

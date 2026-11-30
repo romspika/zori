@@ -6,7 +6,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'SZ_VER', '1.6.10' );
+define( 'SZ_VER', '1.6.11' );
 
 /* ---------- Настройки темы ---------- */
 add_action( 'after_setup_theme', function () {
@@ -363,7 +363,7 @@ function sz_form( $a ) {
 				<?php elseif ( 'family' === $f ) : ?>
 					<label class="field">Состав семьи<select name="guests"><option>2 взрослых и ребёнок</option><option>2 взрослых и 2 детей</option><option>1 взрослый и ребёнок</option><option>Большая семья или компания</option><option>Ребёнок до 3 лет</option></select></label>
 				<?php elseif ( 'treatment' === $f ) : ?>
-					<label class="field">Что интересует<select name="offer"><option>Лечебная программа</option><option>Консультация врача и обследование</option><option>Платные процедуры без лечебной программы</option><option>Санаторно-курортная карта</option><option>Другое</option></select></label>
+					<label class="field">Что интересует<select name="offer"><option>Лечебная программа</option><option>Консультация врача и обследование</option><?php if ( sz_treatment_open_list() ) : ?><option>Платные процедуры без лечебной программы</option><?php endif; ?><option>Санаторно-курортная карта</option><option>Другое</option></select></label>
 				<?php elseif ( 'comment' === $f ) : ?>
 					<label class="field field--wide">Комментарий<textarea name="comment" rows="3"></textarea></label>
 				<?php elseif ( 'submit' === $f ) : ?>
