@@ -34,7 +34,7 @@ $tone   = array( 'banya' => 'blue', 'hamam' => 'green', 'sauna' => 'navy' );
 	<div class="wrap">
 		<div class="sec__head">
 			<h2>Бани и сауна</h2>
-			<p>Простыню и полотенце выдают. <?php echo $px ? 'Цена — за компанию до 6 человек.' : 'Для компании до 6 человек, стоимость подскажет администратор.'; ?> Бассейн корпуса №1 (санаторий) входит в путёвку «Лайт».</p>
+			<p>Простыню и полотенце выдают. <?php echo $px ? 'Цена — за компанию до 6 человек.' : 'Для компании до 6 человек, цены — на странице <a href="' . esc_url( home_url( '/ceny/#dop' ) ) . '">«Цены»</a>.'; ?> Бассейн корпуса №1 (санаторий) входит в путёвку «Лайт».</p>
 		</div>
 		<div class="svc-grid">
 			<?php foreach ( sz_leisure_bani() as $b ) : ?>
@@ -141,7 +141,7 @@ $tone   = array( 'banya' => 'blue', 'hamam' => 'green', 'sauna' => 'navy' );
 	<div class="wrap">
 		<div class="sec__head">
 			<h2>Питание и другие услуги</h2>
-			<p>Питание отдельно — если в вашем размещении оно не включено. <?php echo $px ? 'Полный прейскурант — на странице <a href="' . esc_url( home_url( '/ceny/' ) ) . '">«Цены»</a>.' : 'Стоимость подскажет администратор.'; // phpcs:ignore ?></p>
+			<p>Питание отдельно — если в вашем размещении оно не включено. <?php echo $px ? 'Полный прейскурант — на странице <a href="' . esc_url( home_url( '/ceny/' ) ) . '">«Цены»</a>.' : 'Цены — на странице <a href="' . esc_url( home_url( '/ceny/#dop' ) ) . '">«Цены»</a>.'; // phpcs:ignore ?></p>
 		</div>
 		<div class="cols-2">
 			<?php foreach ( array( 'pitanie', 'drugoe' ) as $k ) : ?>

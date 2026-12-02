@@ -6,6 +6,8 @@
 				<a class="logo" href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php echo sz_logo_img( true ); // phpcs:ignore ?><span class="logo__name">Касимовские Зори</span></a>
 				<a class="ft-phone" href="<?php echo esc_attr( sz_phone_href() ); ?>"><?php echo esc_html( sz_phone() ); ?></a>
 				<p><?php echo esc_html( sz_hours() ); ?></p>
+				<?php $sz_msg = sz_messenger_links( 28 ); ?>
+				<?php if ( $sz_msg ) : ?><div class="ft-msg"><?php echo $sz_msg; // phpcs:ignore ?></div><?php endif; ?>
 				<p><a href="mailto:<?php echo esc_attr( sz_email() ); ?>"><?php echo esc_html( sz_email() ); ?></a></p>
 				<p class="small" style="color:#A9C1D6"><?php echo esc_html( sz_address() ); ?></p>
 			</div>
@@ -43,6 +45,9 @@
 		</div>
 	</div>
 </footer>
+<?php if ( sz_messengers() && '1' === sz_mod( 'sz_msg_float', '1' ) ) : ?>
+<div class="msg-float"><?php echo sz_messenger_links( 52 ); // phpcs:ignore ?></div>
+<?php endif; ?>
 <div class="mbar">
 	<a class="btn btn--ghost" href="<?php echo esc_attr( sz_phone_href() ); ?>">Позвонить</a>
 	<a class="btn btn--sun" href="<?php echo esc_url( sz_form_link() ); ?>">Заявка</a>

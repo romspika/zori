@@ -11,7 +11,7 @@ $ny = esc_url( home_url( '/novyj-god/' ) );
 	<div class="wrap hero__in">
 		<p class="hero__kicker">Санаторий на берегу Оки, Рязанская область</p>
 		<h1>Касимовские Зори</h1>
-		<p class="hero__lead">Лечение позвоночника и суставов на собственной Сапожковской торфяной грязи. Своя диагностика, 13 лечебных программ и 10 гектаров леса у реки.</p>
+		<p class="hero__lead">Лечение позвоночника и суставов на собственной Сапожковской торфяной грязи. Своя диагностика, 12 лечебных программ и 10 гектаров леса у реки.</p>
 		<div class="hero__btns">
 			<a class="btn btn--sun" href="<?php echo $ny; // phpcs:ignore ?>">Новогодние предложения</a>
 			<a class="btn btn--ghost-light" href="#programmy">Подобрать программу</a>
@@ -41,7 +41,6 @@ $ny = esc_url( home_url( '/novyj-god/' ) );
 				<h2>Новогодние каникулы на Оке</h2>
 				<p class="ny__dates">31 декабря 2026 — 10 января 2027</p>
 				<ul class="ny__list">
-					<li><span>Номер с завтраком</span></li>
 					<li><span>Путёвка «Лайт» с питанием и бассейном</span></li>
 					<li><span>Коттедж для семьи или компании</span></li>
 					<li><span>Лечебные программы с 3 января</span></li>
@@ -88,7 +87,7 @@ $ny = esc_url( home_url( '/novyj-god/' ) );
 	<div class="wrap">
 		<div class="stats__row">
 			<svg class="stats__sun" width="72" height="36" viewBox="0 0 72 36" aria-hidden="true"><path d="M0 36a36 36 0 0 1 72 0z" fill="#FFC21A"/></svg>
-			<div class="stat"><b>13</b><span>лечебных программ</span></div>
+			<div class="stat"><b><?php echo (int) count( sz_treatment_programs() ); ?></b><span>лечебных программ</span></div>
 			<div class="stat"><b>70</b><span>видов лечебных процедур</span></div>
 			<a class="stat stat--link" href="#spa"><b>3</b><span>плавательных бассейна</span></a>
 			<div class="stat"><b>10 га</b><span>благоустроенной территории</span></div>
@@ -161,7 +160,7 @@ $ny = esc_url( home_url( '/novyj-god/' ) );
 					<?php endif; ?>
 				<?php endforeach; ?>
 			</div>
-			<p class="note">Всего 13 программ, в том числе для детей с 3 лет, для участников СВО и их семей, для членов профсоюзов. Цены — на странице <a href="<?php echo esc_url( home_url( '/ceny/#programmy' ) ); ?>">«Цены»</a>.</p>
+			<p class="note">Всего 12 программ, в том числе для детей с 3 лет, для участников СВО и их семей. Цены — на странице <a href="<?php echo esc_url( home_url( '/ceny/#programmy' ) ); ?>">«Цены»</a>.</p>
 			<div class="cta-row">
 				<a class="btn btn--green" href="<?php echo esc_url( home_url( '/lechenie/#programmy' ) ); ?>">Все программы лечения</a>
 				<a class="btn btn--ghost" href="<?php echo esc_url( home_url( '/lechenie/#katalog' ) ); ?>"><?php echo sz_show_extra_prices() ? 'Все процедуры и цены' : 'Все процедуры'; ?></a>

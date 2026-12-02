@@ -12,6 +12,9 @@
   document.addEventListener('click', function (e) {
     var a = e.target.closest ? e.target.closest('a[href^="tel:"]') : null;
     if (a) goal('phone');
+    // Мессенджеры — цели «whatsapp» и «max».
+    var m = e.target.closest ? e.target.closest('a[data-goal]') : null;
+    if (m) goal(m.getAttribute('data-goal'));
   });
 
   // Заявка отправлена — цель «lead», и убираем ?sent=1 из адреса, чтобы обновление страницы не засчитало её второй раз.
@@ -167,9 +170,15 @@
   var ok = document.getElementById('sz-cookie-ok');
   var seen = false;
   try { seen = window.localStorage.getItem('sz-cookie') === '1'; } catch (e) {}
-  if (box && !seen) box.hidden = false;
+  if (box && !seen) {
+    box.hidden = false;
+    // Плавающие кнопки мессенджеров поднимаются над плашкой, пока она видна.
+    document.body.style.setProperty('--sz-cookie-h', box.offsetHeight + 'px');
+    document.body.classList.add('has-cookie');
+  }
   if (ok) ok.addEventListener('click', function () {
     box.hidden = true;
+    document.body.classList.remove('has-cookie');
     try { window.localStorage.setItem('sz-cookie', '1'); } catch (e) {}
   });
 })();

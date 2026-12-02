@@ -82,8 +82,6 @@ $vip_rooms = array( '201–206', '301–306', '401–406' );
 			<ul class="tags">
 				<li>Wi-Fi</li>
 				<li>Зона барбекю</li>
-				<li>Коммунальные услуги — в стоимости</li>
-				<li>Смена белья и полотенец каждые 4 дня</li>
 			</ul>
 			<p class="muted small">Рядом: деревянная баня на воде с купелью, бесплатная крытая стоянка, яблоневый сад и спортивный комплекс.</p>
 		</div>
@@ -140,44 +138,17 @@ $vip_rooms = array( '201–206', '301–306', '401–406' );
 		<div class="band band--mint">
 			<div style="flex:1 1 420px;display:flex;flex-direction:column;gap:10px">
 				<h3>Питание</h3>
-				<p style="color:var(--green-dd);max-width:62ch">Трёхразовое, по системе «шведский стол»: завтрак, обед и ужин входят в путёвку «Лайт» и в лечебные программы корпуса №1. В коттеджах питания нет — его можно добавить, цену подскажет администратор.</p>
+				<p style="color:var(--green-dd);max-width:62ch">Трёхразовое, по системе «шведский стол»: завтрак, обед и ужин входят в путёвку «Лайт» и в лечебные программы корпуса №1. В коттеджах питания нет — его можно добавить за отдельную плату.</p>
 			</div>
-			<a class="btn btn--green" href="<?php echo $url_ceny; // phpcs:ignore ?>#lait">Цены на путёвку «Лайт»</a>
+			<a class="btn btn--green" href="<?php echo $url_ceny; // phpcs:ignore ?>">Цены</a>
 		</div>
 
-		<div class="sec__head" id="uslugi" style="margin-top:72px">
-			<h2>Услуги при проживании</h2>
-			<p>Часть услуг бесплатна для всех гостей, остальные — за отдельную плату: стоимость подскажет администратор.</p>
-		</div>
-		<div class="flex">
-			<div class="panel" style="flex:1 1 320px">
-				<h3 class="h3">Бесплатно</h3>
-				<ul class="lines">
-					<li>Автостоянка — круглосуточно</li>
-					<li>Wi-Fi — круглосуточно</li>
-					<li>Гладильная комната — круглосуточно</li>
-					<li>Детская комната</li>
-					<li>Шезлонги — днём, по требованию</li>
-					<li>Настольные игры</li>
-				</ul>
+		<div class="band" id="uslugi" style="margin-top:28px;background:var(--bg)">
+			<div style="flex:1 1 420px;display:flex;flex-direction:column;gap:10px">
+				<h3>Услуги при проживании</h3>
+				<p class="muted" style="max-width:62ch">Бесплатные и платные услуги санатория: стоянка, Wi-Fi, прачечная, бани, прокат, спорткомплекс и другие.</p>
 			</div>
-			<div class="panel" style="flex:1 1 320px">
-				<h3 class="h3">За отдельную плату</h3>
-				<?php
-				// Цены показываются только с галочкой «Показывать цены доп. услуг…» в «Настроить».
-				$paid = array(
-					array( 'Проживание с домашним животным в коттедже', '650 ₽ в сутки' ),
-					array( 'Стирка белья, загрузка до 5 кг', '250 ₽' ),
-					array( 'Стоянка моторных лодок (авто) без проживания', '500 ₽ в сутки' ),
-					array( 'Слипование лодок и катера без проживания', '750 ₽' ),
-				);
-				?>
-				<ul class="lines<?php echo sz_show_extra_prices() ? ' lines--price' : ''; ?>">
-					<?php foreach ( $paid as $pd ) : ?>
-						<li><span><?php echo esc_html( $pd[0] ); ?></span><?php if ( sz_show_extra_prices() ) : ?><b><?php echo esc_html( $pd[1] ); ?></b><?php endif; ?></li>
-					<?php endforeach; ?>
-				</ul>
-			</div>
+			<a class="btn btn--ghost" href="<?php echo $url_ceny; // phpcs:ignore ?>#dop">Дополнительные услуги</a>
 		</div>
 	</div>
 </section>

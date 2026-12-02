@@ -6,7 +6,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'SZ_VER', '1.6.11' );
+define( 'SZ_VER', '1.6.13' );
 
 /* ---------- Настройки темы ---------- */
 add_action( 'after_setup_theme', function () {
@@ -58,9 +58,9 @@ add_action( 'wp_head', function () {
 	echo '<link rel="preload" href="' . esc_url( get_theme_file_uri( 'assets/fonts/golos-text-cyrillic-400-normal.woff2' ) ) . '" as="font" type="font/woff2" crossorigin>' . "\n";
 	echo '<meta name="theme-color" content="#0E4E7A">' . "\n";
 	if ( is_front_page() ) {
-		echo '<meta name="description" content="Санаторий «Касимовские Зори» на берегу Оки в Рязанской области: лечение позвоночника и суставов, торфяная грязь с собственного участка, 13 лечебных программ, три плавательных бассейна, коттеджи. Бронирование: ' . esc_attr( sz_phone() ) . '">' . "\n";
+		echo '<meta name="description" content="Санаторий «Касимовские Зори» на берегу Оки в Рязанской области: лечение позвоночника и суставов, торфяная грязь с собственного участка, 12 лечебных программ, три плавательных бассейна, коттеджи. Бронирование: ' . esc_attr( sz_phone() ) . '">' . "\n";
 	} elseif ( is_page( 'lechenie' ) ) {
-		echo '<meta name="description" content="Лечение в санатории «Касимовские Зори»: 13 лечебных программ, Сапожковская торфяная грязь, своя диагностика, каталог процедур, соляная пещера.">' . "\n";
+		echo '<meta name="description" content="Лечение в санатории «Касимовские Зори»: 12 лечебных программ, Сапожковская торфяная грязь, своя диагностика, каталог процедур, соляная пещера.">' . "\n";
 	} elseif ( is_page( 'spa' ) ) {
 		echo '<meta name="description" content="СПА в санатории «Касимовские Зори» на Оке: три плавательных бассейна с саунами и хамамами, русская баня на воде с купелью, хамам и финская сауна с бассейном для компании до 6 человек, соляная пещера, СПА-капсула. Запись по телефону ' . esc_attr( sz_phone() ) . '.">' . "\n";
 	} elseif ( is_page( 'semya' ) ) {
@@ -82,7 +82,7 @@ add_action( 'wp_head', function () {
 	} elseif ( is_page( 'kontakty' ) ) {
 		echo '<meta name="description" content="Контакты санатория «Касимовские Зори»: телефон ' . esc_attr( sz_phone() ) . ', почта ' . esc_attr( sz_email() ) . ', адрес — село Телебукино, 7Е. Отдел бронирования ежедневно с 9:00 до 21:00.">' . "\n";
 	} elseif ( is_page( 'novyj-god' ) ) {
-		echo '<meta name="description" content="Новый год 2027 в санатории «Касимовские Зори» на Оке: номера с завтраком, путёвка «Лайт», коттеджи для компании, лечебные программы. 31 декабря — 10 января.">' . "\n";
+		echo '<meta name="description" content="Новый год 2027 в санатории «Касимовские Зори» на Оке: путёвка «Лайт», коттеджи для компании, лечебные программы. 31 декабря — 10 января.">' . "\n";
 	}
 }, 1 );
 
@@ -141,6 +141,53 @@ function sz_ny_pdf() {
 	}
 	return 0 === strpos( $u, '/' ) ? site_url( $u ) : $u;
 }
+/**
+ * Мессенджеры: WhatsApp (по номеру, ссылка wa.me) и MAX (ссылка на профиль из приложения, вида https://max.ru/u/…).
+ * Сообщения приходят на номер, подключённый к amoCRM, — на сайте нужны только ссылки.
+ * Меняется в «Настроить → Контакты, юрлицо и счётчик»; пустое поле — этого мессенджера на сайте нет.
+ */
+function sz_messengers() {
+	$out = array();
+	$wa  = preg_replace( '/\D/', '', sz_mod( 'sz_wa', '+7 977 815-80-79' ) );
+	if ( 11 === strlen( $wa ) && '8' === $wa[0] ) {
+		$wa = '7' . substr( $wa, 1 );
+	}
+	if ( $wa ) {
+		$out['wa'] = array(
+			'name' => 'WhatsApp',
+			'url'  => 'https://wa.me/' . $wa . '?text=' . rawurlencode( 'Здравствуйте. У меня вопрос, ответьте, пожалуйста.' ),
+			'icon' => 'whatsapp.svg',
+			'goal' => 'whatsapp',
+		);
+	}
+	$max = sz_mod( 'sz_max', '' );
+	if ( $max && 0 === strpos( $max, 'https://' ) ) {
+		$out['max'] = array(
+			'name' => 'MAX',
+			'url'  => $max,
+			'icon' => 'max.svg',
+			'goal' => 'max',
+		);
+	}
+	return $out;
+}
+/** Номер для мессенджеров — как введён в «Настроить». */
+function sz_messenger_phone() {
+	return sz_mod( 'sz_wa', '+7 977 815-80-79' );
+}
+/**
+ * Ссылки на мессенджеры: иконка и подпись (подпись можно скрыть стилями).
+ * $size — размер иконки в пикселях.
+ */
+function sz_messenger_links( $size = 32 ) {
+	$html = '';
+	foreach ( sz_messengers() as $k => $m ) {
+		$html .= '<a class="msg msg--' . esc_attr( $k ) . '" href="' . esc_url( $m['url'] ) . '" target="_blank" rel="noopener nofollow" data-goal="' . esc_attr( $m['goal'] ) . '" aria-label="Написать в ' . esc_attr( $m['name'] ) . '">'
+			. '<img src="' . esc_url( get_theme_file_uri( 'assets/icons/' . $m['icon'] ) ) . '" width="' . (int) $size . '" height="' . (int) $size . '" alt="" loading="lazy">'
+			. '<span>' . esc_html( $m['name'] ) . '</span></a>';
+	}
+	return $html;
+}
 /** Номер виджета онлайн-чата Venyoo (из кода вида ...wnew.js?wc=venyoo/default/science&widget_id=НОМЕР). Пусто — чат выключен. */
 function sz_venyoo_id() {
 	return preg_replace( '/\D/', '', sz_mod( 'sz_venyoo', '6459940496605194181' ) );
@@ -158,8 +205,11 @@ add_action( 'customize_register', function ( $wp_customize ) {
 		'sz_address'   => array( 'Адрес', '391333, Рязанская область, Касимовский муниципальный округ, село Телебукино, 7Е', 'textarea' ),
 		'sz_map_oid'   => array( 'Яндекс Карты: номер организации (oid), пусто — без карты', '29901253222', 'text' ),
 		'sz_metrika'   => array( 'Номер счётчика Яндекс Метрики', '', 'text' ),
+		'sz_wa'        => array( 'WhatsApp: номер, пусто — без WhatsApp', '+7 977 815-80-79', 'text' ),
+		'sz_max'       => array( 'MAX: ссылка на профиль (https://max.ru/u/…), пусто — без MAX', '', 'text' ),
+		'sz_msg_float' => array( 'Плавающие кнопки мессенджеров в углу экрана', '1', 'checkbox' ),
 		'sz_venyoo'    => array( 'Онлайн-чат Venyoo: номер виджета (widget_id), пусто — без чата', '6459940496605194181', 'text' ),
-		'sz_extra_prices' => array( 'Показывать цены доп. услуг и отдельных процедур (бани, прокат, залы, процедуры)', '', 'checkbox' ),
+		'sz_extra_prices' => array( 'Показывать цены отдельных процедур и цены доп. услуг на других страницах (на странице «Цены» прайс доп. услуг виден всегда)', '', 'checkbox' ),
 		'sz_ny_pdf'    => array( 'Новый год: программа PDF (путь из «Медиафайлов» или адрес), пусто — без кнопки', '/wp-content/uploads/2026/11/new-year-2027.pdf', 'text' ),
 		'sz_company'   => array( 'Кто оказывает услуги (для подвала)', 'ООО «Касимовские Зори»', 'text' ),
 		'sz_company_id' => array( 'ИНН / ОГРН (для подвала)', '', 'text' ),
@@ -355,7 +405,7 @@ function sz_form( $a ) {
 				<?php elseif ( 'guests' === $f ) : ?>
 					<label class="field">Гости<select name="guests"><option>2 взрослых</option><option>1 взрослый</option><option>2 взрослых и ребёнок</option><option>2 взрослых и 2 детей</option><option>Компания, больше 4 человек</option></select></label>
 				<?php elseif ( 'ny_offer' === $f ) : ?>
-					<label class="field">Что интересует<select name="offer"><option>Номер с завтраком</option><option>Путёвка «Лайт» с питанием</option><option>Лечебная программа</option><option>Коттедж</option><option>Пока не знаю, нужна консультация</option></select></label>
+					<label class="field">Что интересует<select name="offer"><option>Путёвка «Лайт» с питанием</option><option>Лечебная программа</option><option>Коттедж</option><option>Пока не знаю, нужна консультация</option></select></label>
 				<?php elseif ( 'interest' === $f ) : ?>
 					<label class="field">Тема<select name="offer"><option>Бронирование и цены</option><option>Новый год</option><option>Лечебные программы</option><option>Коттеджи</option><option>Мероприятие или праздник</option><option>Другое</option></select></label>
 				<?php elseif ( 'spa' === $f ) : ?>

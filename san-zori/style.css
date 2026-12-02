@@ -2,7 +2,7 @@
 Theme Name: Касимовские Зори
 Theme URI: https://san-zori.ru
 Description: Тема сайта san-zori.ru: главная, «Новый год», «Цены», «Лечение», «СПА и бани», «Отдых всей семьёй», «Проживание», «Чем заняться», «Вопросы и ответы», «Мероприятия», «Территория», «Как добраться», «Контакты», политика и согласие, приём заявок.
-Version: 1.6.11
+Version: 1.6.13
 Requires at least: 6.0
 Requires PHP: 7.4
 Text Domain: san-zori
@@ -281,7 +281,8 @@ table.prices tbody tr:last-child td{border-bottom:0}
 .offer__dates{font-size:15px;font-weight:600;color:var(--blue-m)}
 .offer__body p{font-size:16px;color:var(--muted)}
 .offer__body .price{margin-top:auto}
-.offer__body .btn{margin-top:8px;align-self:flex-start}
+.offer__body .btn{margin-top:auto;align-self:flex-start}
+.offer__body .price + .btn{margin-top:8px}
 .poster{display:flex;flex-wrap:wrap;gap:32px;align-items:center}
 .poster .ph{flex:0 1 360px;aspect-ratio:941/1672;background:var(--blue-d)}
 .poster__txt{flex:1 1 380px;display:flex;flex-direction:column;gap:14px}
@@ -290,6 +291,12 @@ table.prices tbody tr:last-child td{border-bottom:0}
 .steps li::before{content:counter(st);font-family:var(--serif);font-size:40px;line-height:1;color:var(--green)}
 .steps h3{font-size:23px}
 .steps p{font-size:16px;color:var(--muted)}
+/* «Как забронировать» на странице «Новый год»: три шага в ряд (свой класс — .steps ниже переопределён для других страниц) */
+.hsteps{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:28px 24px;counter-reset:hst}
+.hsteps li{border-top:2px solid var(--green);padding-top:18px;display:flex;flex-direction:column;gap:8px;counter-increment:hst}
+.hsteps li::before{content:counter(hst);font-family:var(--serif);font-size:40px;line-height:1;color:var(--green)}
+.hsteps h3{font-size:23px}
+.hsteps p{font-size:16px;color:var(--muted)}
 
 /* Контакты и заявка */
 .contact{display:flex;flex-wrap:wrap;gap:24px}
@@ -358,6 +365,12 @@ table.prices small{display:block;font-size:13px;color:var(--muted);font-weight:4
 .acc details[open] summary{border-bottom:1px solid var(--line)}
 .acc .table-wrap{border:0;border-radius:0}
 .acc table.prices{min-width:0}
+.acc__note{padding:12px 20px 0;color:var(--muted);font-size:15px}
+.acc .table-wrap--narrow{max-width:none}
+.x-unit{display:block;font-size:14px;font-weight:400;color:var(--muted);white-space:normal}
+table.prices--x td.num{vertical-align:top}
+@media (max-width:640px){table.prices--x td,table.prices--x th{padding-left:10px;padding-right:10px}}
+.price-sec .panel{background:#fff}
 .ny-strip{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between;background:var(--blue-d);color:#fff;border-radius:20px;padding:22px 28px;margin-top:32px}
 .ny-strip p{font-size:18px}
 .ny-strip b{color:var(--sun);font-weight:600}
@@ -383,7 +396,8 @@ table.prices thead th.num{white-space:normal;min-width:96px}
 .cot__body .cot__meta{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:15px;font-weight:600;color:var(--blue-m)}
 .cot__body .price{margin-top:auto;padding-top:6px}
 .cot__body .price b{font-size:24px;color:var(--ink)}
-.cot__body .btn{align-self:flex-start;margin-top:6px}
+.cot__body .btn{align-self:flex-start;margin-top:auto}
+.cot__body .price + .btn{margin-top:6px}
 .tags{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px}
 .tags li{padding:8px 14px;border-radius:999px;background:var(--mint);color:var(--green-dd);font-size:15px}
 .lines--price li{display:flex;justify-content:space-between;gap:16px}
@@ -512,7 +526,7 @@ table.prices thead th.num{white-space:normal;min-width:96px}
 .sight__top{position:relative;aspect-ratio:16/9;background:var(--tone,var(--green-m));display:grid;place-items:center;overflow:hidden}
 .sight__top img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .sight__ic{width:84px;height:84px;opacity:.5}
-.sight__body{padding:22px 24px 26px;display:flex;flex-direction:column;gap:8px}
+.sight__body{padding:22px 24px 26px;display:flex;flex-direction:column;gap:8px;flex:1}
 .sight__tag{align-self:flex-start;padding:4px 12px;border-radius:999px;background:var(--mint);color:var(--green-dd);font-size:13px;font-weight:600}
 .sight h3{font-size:22px;line-height:1.2}
 .sight p{color:var(--muted);font-size:16px}
@@ -786,3 +800,31 @@ table.prices--grouped tr.prgrow span{color:var(--muted);font-size:14px}
 table.prices--programs td:first-child{min-width:250px}
 .table-wrap--narrow table.prices{min-width:0}
 .table-wrap--narrow table.prices td:first-child{min-width:0}
+
+/* ---------- Мессенджеры: шапка, подвал, «Контакты», плавающие кнопки ---------- */
+.msg{display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:inherit;font-weight:500}
+.msg img{display:block;flex:none}
+.hdr-msg{display:flex;gap:8px}
+.hdr-msg .msg span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.hdr-msg .msg{transition:transform .15s}
+.hdr-msg .msg:hover{transform:translateY(-2px)}
+.ft-msg{display:flex;flex-wrap:wrap;gap:10px}
+.ft-msg .msg{padding:6px 14px 6px 6px;border-radius:999px;background:rgba(255,255,255,.08);color:#fff;font-size:15px}
+.ft-msg .msg:hover{background:rgba(255,255,255,.16)}
+.msg-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
+.msg-row .msg{padding:6px 16px 6px 6px;border-radius:999px;background:#fff;border:1px solid var(--line);font-size:16px}
+.msg-row .msg:hover{border-color:var(--green)}
+.msg-float{position:fixed;left:20px;bottom:24px;z-index:55;display:flex;flex-direction:column;gap:12px}
+.msg-float .msg{width:52px;height:52px;border-radius:13px;box-shadow:0 6px 25px rgb(0 0 0 / 25%);animation:sz-msg-pulse 3s 10s infinite}
+.msg-float .msg + .msg{animation-delay:11.5s}
+.msg-float .msg span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.msg-float .msg img{width:52px;height:52px}
+@keyframes sz-msg-pulse{0%{box-shadow:0 0 0 0 rgba(0,0,0,.3)}50%,100%{box-shadow:0 0 0 20px rgba(0,0,0,0)}}
+@media (prefers-reduced-motion:reduce){.msg-float .msg{animation:none}}
+@media (max-width:760px){body.has-cookie .msg-float{bottom:calc(96px + var(--sz-cookie-h,150px) + env(safe-area-inset-bottom))}}
+@media (max-width:760px){.msg-float{left:14px;bottom:calc(84px + env(safe-area-inset-bottom))}.msg-float .msg,.msg-float .msg img{width:48px;height:48px}}
+/* В шапке иконки — только на широких экранах, где помещаются в строку; уже — есть плавающие кнопки и подвал */
+.hdr-msg{flex-direction:column;gap:4px}
+.hdr-msg .msg img{width:24px;height:24px}
+@media (min-width:1200px){.hdr-top{column-gap:20px}.hdr-links{column-gap:16px}.hdr-cta{gap:12px}}
+@media (max-width:1199px){.hdr-msg{display:none}}

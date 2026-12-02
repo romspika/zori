@@ -165,7 +165,7 @@ $url_stay = esc_url( home_url( '/prozhivanie/' ) );
 	<div class="wrap">
 		<div class="sec__head">
 			<h2>Прокат зимой и летом</h2>
-			<p><?php echo $px ? 'Цены из прайса на дополнительные услуги, он действует ' . esc_html( sz_leisure_period() ) . '.' : 'Прокат оплачивается отдельно, стоимость подскажет администратор.'; // phpcs:ignore ?></p>
+			<p><?php echo $px ? 'Цены из прайса на дополнительные услуги, он действует ' . esc_html( sz_leisure_period() ) . '.' : 'Прокат оплачивается отдельно, цены — на странице <a href="' . esc_url( home_url( '/ceny/#dop' ) ) . '">«Цены»</a>.'; // phpcs:ignore ?></p>
 		</div>
 		<div class="cols-2">
 			<div class="panel">

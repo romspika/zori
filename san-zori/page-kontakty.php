@@ -47,6 +47,13 @@ $ld = array(
 				<a class="big-link" href="<?php echo esc_attr( sz_phone_href() ); ?>"><?php echo esc_html( sz_phone() ); ?></a>
 				<p class="muted"><?php echo esc_html( sz_hours() ); ?></p>
 			</div>
+			<?php if ( sz_messengers() ) : ?>
+			<div class="panel">
+				<p class="muted small">Мессенджеры</p>
+				<p class="big-link"><?php echo esc_html( sz_messenger_phone() ); ?></p>
+				<div class="msg-row"><?php echo sz_messenger_links( 36 ); // phpcs:ignore ?></div>
+			</div>
+			<?php endif; ?>
 			<div class="panel">
 				<p class="muted small">Почта для заявок</p>
 				<a class="big-link" href="mailto:<?php echo esc_attr( sz_email() ); ?>"><?php echo esc_html( sz_email() ); ?></a>

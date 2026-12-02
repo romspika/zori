@@ -9,7 +9,6 @@ $fmt = 'sz_fmt';
 
 // Цены «Новый год 2027» — в inc/price-data.php (sz_price_ny), сверены с прейскурантами.
 $ny_p            = sz_price_ny();
-$rooms_breakfast = $ny_p['rooms_breakfast'];
 $rooms_lite      = $ny_p['rooms_lite'];
 $cottages        = $ny_p['cottages'];
 ?>
@@ -37,20 +36,11 @@ $cottages        = $ny_p['cottages'];
 		</div>
 		<div class="offers">
 			<div class="offer">
-				<div class="ph"><?php echo sz_img( 'ny-rooms', 'Номер в корпусе №1' ); // phpcs:ignore ?></div>
-				<div class="offer__body">
-					<p class="offer__dates">31 декабря — 10 января</p>
-					<h3>Номер с завтраком</h3>
-					<p>Проживание в корпусе №1 и завтрак «шведский стол». Номера от одноместного стандарта до люкса.</p>
-					<a class="btn btn--green btn--sm" href="#ceny-zavtrak">Все цены</a>
-				</div>
-			</div>
-			<div class="offer">
 				<div class="ph ph--sky"><?php echo sz_img( 'ny-lite', 'Бассейн санатория' ); // phpcs:ignore ?></div>
 				<div class="offer__body">
 					<p class="offer__dates">31 декабря — 10 января</p>
 					<h3>Путёвка «Лайт»</h3>
-					<p>Проживание, завтрак, обед, ужин и бассейн. Санаторно-курортная карта не нужна.</p>
+					<p>Проживание, трёхразовое питание «шведский стол» и бассейн. Санаторно-курортная карта не нужна.</p>
 					<a class="btn btn--green btn--sm" href="#ceny-lait">Все цены</a>
 				</div>
 			</div>
@@ -68,7 +58,7 @@ $cottages        = $ny_p['cottages'];
 				<div class="offer__body">
 					<p class="offer__dates">3 — 10 января</p>
 					<h3>Лечебные программы</h3>
-					<p>13 программ: позвоночник и суставы, сердце, дыхание, детская и другие. Проживание и процедуры по назначению врача.</p>
+					<p>12 программ: позвоночник и суставы, сердце, дыхание, детская и другие. Проживание и процедуры по назначению врача.</p>
 					<a class="btn btn--green btn--sm" href="#ceny-programmy">Все цены</a>
 				</div>
 			</div>
@@ -110,11 +100,7 @@ $cottages        = $ny_p['cottages'];
 		<?php if ( ! sz_price_active( $ny_p['to'] ) ) : ?>
 			<?php echo sz_price_expired_note(); // phpcs:ignore ?>
 		<?php else : ?>
-		<h3 class="table-title" id="ceny-zavtrak">Номера с завтраком</h3>
-		<p class="table-sub">31 декабря 2026 — 10 января 2027, корпус №1</p>
-		<?php echo sz_room_table( $rooms_breakfast ); // phpcs:ignore ?>
-
-		<h3 class="table-title" id="ceny-lait">Путёвка «Лайт»: проживание, трёхразовое питание и бассейн</h3>
+		<h3 class="table-title" id="ceny-lait">Путёвка «Лайт»: проживание, трёхразовое питание «шведский стол» и бассейн</h3>
 		<p class="table-sub">31 декабря 2026 — 10 января 2027, корпус №1</p>
 		<?php echo sz_room_table( $rooms_lite ); // phpcs:ignore ?>
 
@@ -130,7 +116,7 @@ $cottages        = $ny_p['cottages'];
 		</table></div>
 
 		<h3 class="table-title" id="ceny-programmy">Лечебные программы</h3>
-		<p class="table-sub">3 — 10 января 2027, корпус №1. Проживание, питание и процедуры по назначению врача. Нужна санаторно-курортная карта. Цена в рублях за номер в сутки, в детских программах — за ребёнка.</p>
+		<p class="table-sub">3 — 10 января 2027, корпус №1. Проживание, трёхразовое питание «шведский стол» и процедуры по назначению врача. Нужна санаторно-курортная карта. Цена в рублях за номер в сутки, в детских программах — за ребёнка.</p>
 		<?php echo sz_price_treatment_table( $ny_p['treatment'] ); // phpcs:ignore ?>
 		<p class="note">Имеются противопоказания, необходима консультация специалиста. Цены до 30 декабря и с 10 января — на <a href="<?php echo esc_url( home_url( '/ceny/' ) ); ?>">странице цен</a>.</p>
 		<?php endif; ?>
@@ -140,7 +126,7 @@ $cottages        = $ny_p['cottages'];
 <section class="sec sec--white">
 	<div class="wrap">
 		<div class="sec__head"><h2>Как забронировать</h2></div>
-		<ol class="steps">
+		<ol class="hsteps">
 			<li><h3>Оставьте заявку</h3><p>Через форму ниже или по телефону <?php echo esc_html( sz_phone() ); ?>. <?php echo esc_html( sz_hours() ); ?>.</p></li>
 			<li><h3>Менеджер подберёт номер</h3><p>Проверит свободные номера и коттеджи на ваши даты и рассчитает стоимость.</p></li>
 			<li><h3>Подтвердите бронь</h3><p>Менеджер расскажет, как оплатить, и пришлёт подтверждение бронирования.</p></li>

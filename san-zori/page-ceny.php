@@ -96,17 +96,48 @@ $month = (int) current_time( 'n' );
 <section class="price-sec" id="dop">
 	<div class="wrap">
 		<h2>Дополнительные услуги</h2>
-		<?php if ( ! $extra ) : ?>
-			<p class="table-sub">Бани и СПА, прокат, спортзал и боулинг, залы и зона барбекю, отдельные процедуры и питание для гостей коттеджей оплачиваются отдельно. Стоимость подскажет администратор.</p>
-			<div class="btn-row">
-				<a class="btn btn--ghost btn--sm" href="<?php echo esc_url( home_url( '/spa/' ) ); ?>">СПА: бассейн и бани</a>
-				<a class="btn btn--ghost btn--sm" href="<?php echo esc_url( home_url( '/chem-zanyatsya/' ) ); ?>">Чем заняться</a>
-				<a class="btn btn--ghost btn--sm" href="<?php echo esc_url( home_url( '/meropriyatiya/' ) ); ?>">Мероприятия</a>
-				<a class="btn btn--ghost btn--sm" href="<?php echo esc_url( home_url( '/lechenie/#katalog' ) ); ?>">Процедуры</a>
-			</div>
-		<?php else : ?>
-			<p class="table-sub">Цены дополнительных услуг и отдельных процедур — ниже.</p>
+		<?php
+		$xl_main = null;
+		$xl_ny   = null;
+		foreach ( sz_price_extra_lists() as $xl ) {
+			if ( ! sz_price_active( $xl['to'] ) || current_time( 'Y-m-d' ) < $xl['from'] && empty( $xl['ny'] ) ) {
+				continue;
+			}
+			if ( empty( $xl['ny'] ) ) {
+				$xl_main = $xl_main ? $xl_main : $xl;
+			} else {
+				$xl_ny = $xl_ny ? $xl_ny : $xl;
+			}
+		}
+		?>
+		<?php if ( $xl_main ) : ?>
+			<p class="table-sub">Оплачиваются отдельно, цены в рублях. Прайс <?php echo esc_html( sz_price_dates( $xl_main['from'], $xl_main['to'] ) ); ?>.</p>
+			<?php echo sz_price_extra_acc( $xl_main ); // phpcs:ignore ?>
 		<?php endif; ?>
+		<?php if ( $xl_ny ) : ?>
+			<h3 class="table-title" id="dop-ny"<?php echo $xl_main ? ' style="margin-top:32px"' : ''; ?>>Новогодние каникулы</h3>
+			<p class="table-sub">Прайс <?php echo esc_html( sz_price_dates( $xl_ny['from'], $xl_ny['to'] ) ); ?>.<?php echo $xl_main ? '' : ' Цены остальных услуг на эти даты подскажет администратор.'; ?></p>
+			<?php echo sz_price_extra_acc( $xl_ny ); // phpcs:ignore ?>
+		<?php endif; ?>
+		<?php if ( ! $xl_main && ! $xl_ny ) : ?>
+			<?php echo sz_price_expired_note(); // phpcs:ignore ?>
+		<?php endif; ?>
+
+		<div class="flex" style="margin-top:28px">
+			<div class="panel" style="flex:1 1 320px">
+				<h3 class="h3">Бесплатно для гостей</h3>
+				<ul class="lines">
+					<?php foreach ( sz_leisure_free() as $f ) : ?>
+						<li><?php echo esc_html( $f[0] ); ?><?php echo $f[1] ? ' — ' . esc_html( $f[1] ) : ''; ?></li>
+					<?php endforeach; ?>
+				</ul>
+			</div>
+			<div class="panel" style="flex:1 1 320px">
+				<h3 class="h3">Залы и праздники</h3>
+				<p class="muted">Конференц-залы, банкетный зал, зона барбекю и беседки — стоимость подскажет администратор.</p>
+				<a class="btn btn--ghost btn--sm" style="align-self:flex-start" href="<?php echo esc_url( home_url( '/meropriyatiya/' ) ); ?>">Мероприятия</a>
+			</div>
+		</div>
 	</div>
 </section>
 
@@ -124,77 +155,6 @@ $month = (int) current_time( 'n' );
 			<?php endforeach; ?>
 		</div>
 		<div class="cta-row"><a class="btn btn--ghost" href="<?php echo esc_url( home_url( '/lechenie/#katalog' ) ); ?>">Поиск по процедурам</a></div>
-	</div>
-</section>
-
-<section class="price-sec" id="banya">
-	<div class="wrap">
-		<h2>Баня и СПА</h2>
-		<p class="table-sub">Простыню и полотенце выдают. Цены в рублях.</p>
-		<?php
-		$bani = array();
-		foreach ( sz_leisure_bani() as $b ) {
-			$bani[] = array( $b[1] . ', ' . $b[2], $b[3], $b[4], $b[5] );
-		}
-		echo sz_simple_table( // phpcs:ignore
-			array( 'Услуга', 'До 6 человек', 'Каждый следующий гость', 'Каждый следующий час' ),
-			$bani
-		);
-		?>
-		<p class="note">СПА-капсула и соляная пещера — в разделе «Отдельные процедуры».</p>
-	</div>
-</section>
-
-<section class="price-sec" id="sport-ceny">
-	<div class="wrap">
-		<h2>Спорт и прокат</h2>
-		<?php
-		echo sz_simple_table( // phpcs:ignore
-			array( 'Спорт', 'Цена' ),
-			sz_leisure_rows( 'sport' )
-		);
-		?>
-		<h3 class="table-title" style="margin-top:32px">Прокат зимой</h3>
-		<?php
-		echo sz_simple_table( // phpcs:ignore
-			array( 'Что', 'Цена' ),
-			sz_leisure_rows( 'zima' )
-		);
-		?>
-		<h3 class="table-title" style="margin-top:32px">Прокат летом</h3>
-		<?php
-		echo sz_simple_table( // phpcs:ignore
-			array( 'Что', 'Цена' ),
-			sz_leisure_rows( 'leto' )
-		);
-		?>
-	</div>
-</section>
-
-<section class="price-sec" id="meropriyatiya-ceny">
-	<div class="wrap">
-		<h2>Мероприятия</h2>
-		<?php
-		echo sz_simple_table( // phpcs:ignore
-			array( 'Услуга', 'Цена' ),
-			sz_leisure_rows( 'zaly' )
-		);
-		?>
-	</div>
-</section>
-
-<section class="price-sec" id="drugoe">
-	<div class="wrap">
-		<h2>Другие услуги</h2>
-		<h3 class="table-title">Питание отдельно</h3>
-		<?php echo sz_simple_table( array( 'Приём пищи', 'Цена' ), sz_leisure_rows( 'pitanie' ) ); // phpcs:ignore ?>
-		<h3 class="table-title" style="margin-top:32px">Прочее</h3>
-		<?php
-		echo sz_simple_table( // phpcs:ignore
-			array( 'Услуга', 'Цена' ),
-			sz_leisure_rows( 'drugoe' )
-		);
-		?>
 	</div>
 </section>
 

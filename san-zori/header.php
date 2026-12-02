@@ -21,6 +21,8 @@
 			<a href="<?php echo esc_url( home_url( '/kontakty/' ) ); ?>">Контакты</a>
 		</nav>
 		<div class="hdr-cta">
+			<?php $sz_msg = sz_messenger_links( 32 ); ?>
+			<?php if ( $sz_msg ) : ?><div class="hdr-msg"><?php echo $sz_msg; // phpcs:ignore ?></div><?php endif; ?>
 			<a class="hdr-phone" href="<?php echo esc_attr( sz_phone_href() ); ?>"><b><?php echo esc_html( sz_phone() ); ?></b><span><?php echo esc_html( sz_hours() ); ?></span></a>
 			<a class="btn btn--sun btn--sm" href="<?php echo esc_url( sz_form_link() ); ?>">Забронировать</a>
 		</div>
