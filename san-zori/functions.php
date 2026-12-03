@@ -6,7 +6,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'SZ_VER', '1.6.13' );
+define( 'SZ_VER', '1.6.14' );
 
 /* ---------- Настройки темы ---------- */
 add_action( 'after_setup_theme', function () {
@@ -316,10 +316,11 @@ function sz_section_url( $id ) {
 	return home_url( '/#' . $id );
 }
 
-function sz_sections() {
+/** Разделы сайта. $short — короткие подписи для меню в шапке (иначе не помещается). */
+function sz_sections( $short = false ) {
 	return array(
 		'lechenie'      => 'Лечение',
-		'spa'           => 'СПА: бассейн и бани',
+		'spa'           => $short ? 'СПА: бассейны и бани' : 'СПА: бассейны, хаммамы и бани',
 		'kosmetologiya' => 'Косметология',
 		'varianty'      => 'Варианты отдыха',
 		'sport'         => 'Спорт',
@@ -659,7 +660,7 @@ function sz_ensure_pages() {
 		'novyj-god' => 'Новый год 2027 в санатории «Касимовские Зори»',
 		'ceny'      => 'Цены',
 		'lechenie'  => 'Лечение',
-		'spa'       => 'СПА: бассейн и бани',
+		'spa'       => 'СПА: бассейны, хаммамы и бани',
 		'semya'     => 'Отдых всей семьёй',
 		'prozhivanie' => 'Проживание',
 		'chem-zanyatsya' => 'Чем заняться',
@@ -684,11 +685,11 @@ function sz_ensure_pages() {
 	}
 	// Переименованные страницы: старое название меняем, только если его не правили вручную.
 	$renamed = array(
-		'spa' => array( 'СПА и бани', 'СПА: бассейн и бани' ),
+		'spa' => array( array( 'СПА и бани', 'СПА: бассейн и бани' ), 'СПА: бассейны, хаммамы и бани' ),
 	);
 	foreach ( $renamed as $slug => $names ) {
 		$p = get_page_by_path( $slug );
-		if ( $p && $names[0] === $p->post_title ) {
+		if ( $p && in_array( $p->post_title, $names[0], true ) ) {
 			wp_update_post( array( 'ID' => $p->ID, 'post_title' => $names[1] ) );
 		}
 	}

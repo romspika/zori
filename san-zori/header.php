@@ -29,7 +29,7 @@
 	</div>
 	<div class="wrap">
 		<nav class="hdr-nav" aria-label="Разделы санатория">
-			<?php foreach ( sz_sections() as $id => $label ) : ?>
+			<?php foreach ( sz_sections( true ) as $id => $label ) : ?>
 				<a href="<?php echo esc_url( sz_section_url( $id ) ); ?>"><?php echo sz_icon( $id ); // phpcs:ignore ?><?php echo esc_html( $label ); ?></a>
 			<?php endforeach; ?>
 		</nav>

@@ -1,6 +1,6 @@
 <?php
 /**
- * Страница «СПА: бассейн и бани»: три бассейна, баня на воде, хамам, сауна, соляная пещера, СПА-капсула.
+ * Страница «СПА: бассейны, хаммамы и бани»: три бассейна, баня на воде, хамам, сауна, соляная пещера, СПА-капсула.
  * Данные: inc/leisure-data.php (цены бань), inc/treatment-data.php (пещера, СПА-капсула), inc/spa-data.php (бассейны, подписи).
  */
 get_header();
@@ -31,11 +31,11 @@ $url_lech = esc_url( home_url( '/lechenie/' ) );
 // Цена позиции: по лечебной путёвке (при двух прайсах — одна или две цены).
 $both_price = 'sz_treatment_price';
 ?>
-<section class="hero hero--page" aria-label="СПА: бассейн и бани в санатории «Касимовские Зори»">
+<section class="hero hero--page" aria-label="СПА: бассейны, хаммамы и бани в санатории «Касимовские Зори»">
 	<div class="hero__img"><?php echo sz_img( 'spa-hero', 'Баня на воде на берегу Оки', true ); // phpcs:ignore ?></div>
 	<div class="wrap hero__in">
 		<p class="hero__kicker">Санаторий «Касимовские Зори», берег Оки</p>
-		<h1>СПА: бассейн и бани</h1>
+		<h1>СПА: бассейны, хаммамы и бани</h1>
 		<p class="hero__lead">Три плавательных бассейна с саунами и хамамами, русская баня на воде, соляная пещера и СПА-капсула. Бани — для компании до 6 человек.</p>
 		<div class="hero__facts"><span>3 плавательных бассейна</span><span>Баня на воде с купелью</span><span><?php echo $px ? 'Бани от ' . esc_html( sz_fmt( $min_bath ) ) . '&nbsp;₽ за компанию' : 'Бани для компании до 6 человек'; // phpcs:ignore ?></span></div>
 		<div class="hero__btns">
@@ -201,7 +201,7 @@ $both_price = 'sz_treatment_price';
 			<?php
 			echo sz_form( array( // phpcs:ignore
 				'anchor' => 'zayavka',
-				'topic'  => 'СПА (страница «СПА: бассейн и бани»)',
+				'topic'  => 'СПА (страница «СПА: бассейны, хаммамы и бани»)',
 				'fields' => array( 'name', 'phone', 'spa', 'comment' ),
 				'button' => 'Отправить заявку',
 			) );

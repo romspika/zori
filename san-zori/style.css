@@ -1,8 +1,8 @@
 /*
 Theme Name: Касимовские Зори
 Theme URI: https://san-zori.ru
-Description: Тема сайта san-zori.ru: главная, «Новый год», «Цены», «Лечение», «СПА и бани», «Отдых всей семьёй», «Проживание», «Чем заняться», «Вопросы и ответы», «Мероприятия», «Территория», «Как добраться», «Контакты», политика и согласие, приём заявок.
-Version: 1.6.13
+Description: Тема сайта san-zori.ru: главная, «Новый год», «Цены», «Лечение», «СПА: бассейны, хаммамы и бани», «Отдых всей семьёй», «Проживание», «Чем заняться», «Вопросы и ответы», «Мероприятия», «Территория», «Как добраться», «Контакты», политика и согласие, приём заявок.
+Version: 1.6.14
 Requires at least: 6.0
 Requires PHP: 7.4
 Text Domain: san-zori
@@ -148,7 +148,9 @@ section[id],div[id]{scroll-margin-top:150px}
 .tile__img{position:relative;display:flex;align-items:flex-end;aspect-ratio:3/4.4;border-radius:14px;overflow:hidden;background:var(--green-m);padding:14px 12px;transition:transform .25s ease;isolation:isolate}
 .tile__img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
 .tile__img::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(0,0,0,.62) 100%)}
-.tile__label{font-family:var(--serif);font-size:clamp(15px,1.2vw,17px);line-height:1.2;color:#fff;hyphens:auto;overflow-wrap:break-word}
+.tile__label{font-family:var(--serif);font-size:clamp(15px,1.2vw,17px);line-height:1.2;color:#fff;hyphens:manual;overflow-wrap:break-word}
+/* Переносы по слогам — только там, где плитки самые узкие; иначе «СПА: бассейны, хаммамы и бани» рвётся дефисами */
+@media (min-width:1000px) and (max-width:1099px){.tile__label{hyphens:auto}}
 .tile__btn{position:absolute;left:0;right:0;top:calc(100% + 10px);display:flex;align-items:center;justify-content:center;min-height:40px;border-radius:999px;background:var(--green);color:#fff;font-size:14px;font-weight:600;opacity:0;transform:translateY(-6px);transition:opacity .2s ease,transform .2s ease}
 .tile:hover .tile__img,.tile:focus-visible .tile__img{transform:translateY(-4px)}
 .tile:hover .tile__btn,.tile:focus-visible .tile__btn{opacity:1;transform:none}
@@ -637,7 +639,7 @@ table.tr-table td.num,table.tr-table th.num{width:170px}
 .tr-photo .ph,.tr-photo img{border-radius:16px;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
 .tr-photo figcaption{margin-top:8px;font-size:15px;color:var(--muted)}
 
-/* ---------- СПА и бани (1.6.1) ---------- */
+/* ---------- СПА: бассейны, хаммамы и бани (1.6.1) ---------- */
 .bath-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:22px;margin-bottom:22px}
 .bath{background:#fff;border:1px solid var(--line-2);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
 .bath__ph{border-radius:0;aspect-ratio:4/3;min-height:0}
@@ -797,6 +799,7 @@ table.prices--grouped tr.prgrow span{color:var(--muted);font-size:14px}
 .hdr-nav a{padding:9px 8px;gap:6px}
 @media (max-width:1180px){.hdr-nav a{font-size:15px;padding:8px 6px}.hdr-nav svg{width:20px;height:20px}}
 @media (max-width:1100px){.hdr-nav a{font-size:14px;padding:8px 4px;gap:5px}.hdr-nav svg{width:18px;height:18px}}
+@media (max-width:1000px){.hdr-nav a{padding:8px 3px;gap:4px}}
 table.prices--programs td:first-child{min-width:250px}
 .table-wrap--narrow table.prices{min-width:0}
 .table-wrap--narrow table.prices td:first-child{min-width:0}

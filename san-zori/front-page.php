@@ -73,7 +73,7 @@ $ny = esc_url( home_url( '/novyj-god/' ) );
 				<a class="tile" href="#<?php echo esc_attr( $id ); ?>">
 					<span class="tile__img">
 						<?php echo sz_img( 'tile-' . $id, $alts[ $id ] ); // phpcs:ignore ?>
-						<span class="tile__label"><?php echo esc_html( 'meropriyatiya' === $id ? 'Праздники и мероприятия' : $label ); ?></span>
+						<span class="tile__label"><?php echo esc_html( 'meropriyatiya' === $id ? 'Праздники и мероприятия' : str_replace( 'Косметология', "Космето\u{00AD}логия", $label ) ); ?></span>
 						<span class="tile__arrow" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0A7246" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="M6 13l6 6 6-6"/></svg></span>
 					</span>
 					<span class="tile__btn">Подробнее</span>
@@ -171,7 +171,7 @@ $ny = esc_url( home_url( '/novyj-god/' ) );
 	</div>
 </section>
 
-<!-- СПА: бассейн и бани -->
+<!-- СПА: бассейны, хаммамы и бани -->
 <?php
 // Цены бань — из inc/leisure-data.php и только с галочкой «Показывать цены доп. услуг…» в «Настроить».
 $bani      = array_column( sz_leisure_bani(), null, 0 );
@@ -185,7 +185,7 @@ $bani_line = function ( $k ) use ( $bani ) {
 <section class="sec" id="spa">
 	<div class="wrap">
 		<div class="sec__head">
-			<h2>СПА: бассейн и бани</h2>
+			<h2>СПА: бассейны, хаммамы и бани</h2>
 			<p>Три плавательных бассейна с саунами и хамамами, плавучая русская баня на Оке, соляная пещера — чтобы восстановиться после процедур или просто отдохнуть.</p>
 		</div>
 		<?php echo sz_pools_band(); // phpcs:ignore ?>

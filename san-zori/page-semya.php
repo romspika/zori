@@ -121,7 +121,7 @@ $url_stay = esc_url( home_url( '/prozhivanie/' ) );
 			</article>
 			<article class="fam">
 				<h3>Бассейн</h3>
-				<p>Бассейн корпуса №1 (санаторий) входит в путёвку «Лайт». Всего бассейнов три — подробности на странице <a href="<?php echo esc_url( home_url( '/spa/#basseyn' ) ); ?>">«СПА: бассейн и бани»</a>.</p>
+				<p>Бассейн корпуса №1 (санаторий) входит в путёвку «Лайт». Всего бассейнов три — подробности на странице <a href="<?php echo esc_url( home_url( '/spa/#basseyn' ) ); ?>">«СПА: бассейны, хаммамы и бани»</a>.</p>
 				<p class="fam__price">в путёвке</p>
 			</article>
 			<article class="fam">
