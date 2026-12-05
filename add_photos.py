@@ -41,6 +41,12 @@ def main() -> int:
                 missing.append(f'{row["slot"]}: нет файла {src}')
                 continue
             im = ImageOps.exif_transpose(Image.open(src)).convert("RGB")
+            if row["slot"].startswith("room-"):
+                large_dir = img_dir / "large"
+                large_dir.mkdir(exist_ok=True)
+                large = im.copy()
+                large.thumbnail((1600, 1600), Image.LANCZOS)
+                large.save(large_dir / f'{row["slot"]}.jpg', "JPEG", quality=80, optimize=True, progressive=True)
             max_w = int(row["max_width"])
             if im.width > max_w:
                 im = im.resize((max_w, round(im.height * max_w / im.width)), Image.LANCZOS)

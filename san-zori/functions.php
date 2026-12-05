@@ -6,7 +6,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'SZ_VER', '1.6.16' );
+define( 'SZ_VER', '1.6.17' );
 
 /* ---------- Настройки темы ---------- */
 add_action( 'after_setup_theme', function () {
@@ -257,7 +257,7 @@ add_action( 'wp_footer', function () {
  * Фото из assets/img/<slot>.jpg. Если файла нет — пустая строка,
  * а блок показывает свой цветной фон (сайт не ломается без фото).
  */
-function sz_img( $slot, $alt = '', $eager = false ) {
+function sz_img( $slot, $alt = '', $eager = false, $large_rel = '' ) {
 	foreach ( array( 'webp', 'jpg', 'jpeg', 'png' ) as $ext ) {
 		$rel  = 'assets/img/' . $slot . '.' . $ext;
 		$path = get_theme_file_path( $rel );
@@ -265,7 +265,11 @@ function sz_img( $slot, $alt = '', $eager = false ) {
 			$size = @getimagesize( $path ); // phpcs:ignore WordPress.PHP.NoSilencedErrors
 			$wh   = $size ? ' width="' . (int) $size[0] . '" height="' . (int) $size[1] . '"' : '';
 			$load = $eager ? ' fetchpriority="high"' : ' loading="lazy"';
-			return '<img src="' . esc_url( get_theme_file_uri( $rel ) ) . '?v=' . filemtime( $path ) . '" alt="' . esc_attr( $alt ) . '"' . $wh . $load . ' decoding="async">';
+			$large = '';
+			if ( $large_rel && file_exists( get_theme_file_path( $large_rel ) ) ) {
+				$large = ' data-full="' . esc_url( get_theme_file_uri( $large_rel ) . '?v=' . filemtime( get_theme_file_path( $large_rel ) ) ) . '"';
+			}
+			return '<img src="' . esc_url( get_theme_file_uri( $rel ) ) . '?v=' . filemtime( $path ) . '" alt="' . esc_attr( $alt ) . '"' . $wh . $load . $large . ' decoding="async">';
 		}
 	}
 	return '';

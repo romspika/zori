@@ -2,7 +2,7 @@
 Theme Name: Касимовские Зори
 Theme URI: https://san-zori.ru
 Description: Тема сайта san-zori.ru: главная, «Новый год», «Цены», «Лечение», «СПА: бассейны, хаммамы и бани», «Отдых всей семьёй», «Проживание», «Чем заняться», «Вопросы и ответы», «Мероприятия», «Территория», «Как добраться», «Контакты», политика и согласие, приём заявок.
-Version: 1.6.16
+Version: 1.6.17
 Requires at least: 6.0
 Requires PHP: 7.4
 Text Domain: san-zori
@@ -388,16 +388,38 @@ table.prices thead th.num{white-space:normal;min-width:96px}
 .stay-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:20px}
 .stay-grid .stay{flex:none}
 .room-gallery__frame{position:absolute;inset:0;touch-action:pan-y pinch-zoom}
-.room-gallery__controls button{touch-action:manipulation}
-.room-gallery__controls button{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.94);color:var(--green-d);display:grid;place-items:center;cursor:pointer;box-shadow:0 1px 5px #0003}
-.room-gallery__controls button:hover{background:#fff}
-.room-gallery__controls button:focus-visible{outline:3px solid var(--blue-d);outline-offset:2px}
-.room-gallery__prev{left:8px}
-.room-gallery__next{right:8px}
-.room-gallery__controls button::after{content:"";width:10px;height:10px;border:solid currentColor;border-width:2px 2px 0 0}
-.room-gallery__prev::after{transform:translateX(2px) rotate(-135deg)}
-.room-gallery__next::after{transform:translateX(-2px) rotate(45deg)}
-.room-gallery__count{position:absolute;bottom:10px;right:10px;border-radius:99px;background:#16332edb;color:#fff;padding:3px 10px;font-size:13px;font-variant-numeric:tabular-nums;line-height:1.5;pointer-events:none}
+.room-gallery__open{position:absolute;inset:0;width:100%;height:100%;border:0;background:transparent;cursor:zoom-in;touch-action:pan-y pinch-zoom}
+.room-gallery__open:focus-visible{outline:2px solid #fff;outline-offset:-5px;border-radius:16px}
+.room-gallery__controls{position:absolute;right:4px;bottom:1px}
+.room-pager{isolation:isolate;display:inline-flex;align-items:center;color:#fff;font:500 12px/1 var(--sans);font-variant-numeric:tabular-nums;white-space:nowrap}
+.room-pager[hidden],.room-viewer:not([open]){display:none}
+.room-pager::before{content:"";position:absolute;z-index:-1;inset:8px 4px;border:1px solid #ffffff36;border-radius:99px;background:rgba(17,30,27,.64);backdrop-filter:blur(6px)}
+.room-pager button,.room-viewer__close{display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;color:inherit;background:transparent;cursor:pointer;touch-action:manipulation}
+.room-pager button::after{content:"";width:8px;height:8px;border:solid currentColor;border-width:1.5px 1.5px 0 0;transition:transform .16s ease}
+.room-pager .room-gallery__prev::after{transform:rotate(-135deg)}
+.room-pager .room-gallery__next::after{transform:rotate(45deg)}
+@media(hover:hover){
+  .room-pager .room-gallery__prev:hover::after{transform:translateX(-2px) rotate(-135deg)}
+  .room-pager .room-gallery__next:hover::after{transform:translateX(2px) rotate(45deg)}
+}
+.room-pager button:focus-visible,.room-viewer__close:focus-visible{outline:2px solid #fff;outline-offset:-6px;border-radius:99px}
+.room-viewer{position:fixed;inset:0;width:min(1140px,calc(100% - 48px));max-width:none;max-height:100%;margin:auto;padding:0;border:0;overflow:auto;background:transparent;color:#fff}
+.room-viewer::backdrop{background:rgba(8,16,15,.95);backdrop-filter:blur(4px)}
+html:has(.room-viewer[open]){overflow:hidden}
+.room-viewer__head,.room-viewer__foot{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.room-viewer__head{margin-bottom:8px}
+.room-viewer__title{font:500 clamp(20px,3vw,30px)/1.2 var(--serif)}
+.room-viewer__close{flex:none;font:300 32px/1 var(--sans)}
+.room-viewer__stage{position:relative;width:100%;aspect-ratio:3/2;max-height:72vh;max-height:72dvh;touch-action:pan-y pinch-zoom}
+.room-viewer__stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.room-viewer__foot{min-height:44px;margin-top:8px}
+.room-viewer__caption{color:#e1e6e3;font-size:15px;line-height:1.4}
+.room-viewer .room-pager{position:relative;flex:none}
+@media(max-width:600px){
+  .room-viewer{width:calc(100% - 24px)}
+  .room-viewer__stage{max-height:67vh;max-height:67dvh}
+  .room-viewer__caption{font-size:14px}
+}
 .stay__body .price{margin-top:auto}
 .stay__body .price b{font-size:24px}
 .cot-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px}
