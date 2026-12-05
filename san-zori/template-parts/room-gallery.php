@@ -1,18 +1,8 @@
 <?php
-/** Фотографии одной категории номеров корпуса №1. */
-$cover = $args['cover'];
-$room  = $args['room'];
-$slots = array( $cover => $room['cover_alt'] );
-foreach ( $room['photos'] as $suffix => $alt ) {
-	$slots[ $cover . '-' . $suffix ] = $alt;
-}
-if ( 'room-lyuks' !== $cover ) {
-	$slots['room-shared-bathroom'] = 'Душевая кабина, раковина и зеркало в санузле корпуса №1';
-}
-$slots['room-shared-tableware'] = 'Чайные чашки, стаканы и графин в номерах корпуса №1';
-
+/** Галерея карточки на странице «Проживание». Слоты передаются в порядке показа. */
+$title  = $args['title'];
 $images = array();
-foreach ( $slots as $slot => $alt ) {
+foreach ( $args['slots'] as $slot => $alt ) {
 	$image = sz_img( $slot, $alt, false, 'assets/img/large/' . $slot . '.jpg' );
 	if ( '' !== $image ) {
 		$images[] = $image;
@@ -23,9 +13,9 @@ if ( ! $images ) {
 }
 $total = count( $images );
 ?>
-<div class="room-gallery ph" role="group" aria-label="<?php echo esc_attr( 'Фотографии — ' . $room['name'] ); ?>">
+<div class="room-gallery ph" role="group" aria-label="<?php echo esc_attr( 'Фотографии — ' . $title ); ?>">
 	<div class="room-gallery__frame"><?php echo array_shift( $images ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- sz_img() экранирует атрибуты. ?></div>
-	<button type="button" class="room-gallery__open" hidden aria-haspopup="dialog" aria-label="<?php echo esc_attr( 'Увеличить фото — ' . $room['name'] ); ?>"></button>
+	<button type="button" class="room-gallery__open" hidden aria-haspopup="dialog" aria-label="<?php echo esc_attr( 'Увеличить фото — ' . $title ); ?>"></button>
 	<?php if ( $images ) : ?>
 		<template><?php echo implode( '', $images ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></template>
 		<div class="room-gallery__controls room-pager" hidden>
@@ -35,9 +25,9 @@ $total = count( $images );
 			<span class="room-gallery__status sr-only" aria-live="polite" aria-atomic="true"></span>
 		</div>
 	<?php endif; ?>
-	<dialog class="room-viewer" aria-label="<?php echo esc_attr( 'Фотографии — ' . $room['name'] ); ?>">
+	<dialog class="room-viewer" aria-label="<?php echo esc_attr( 'Фотографии — ' . $title ); ?>">
 		<div class="room-viewer__head">
-			<span class="room-viewer__title"><?php echo esc_html( $room['name'] ); ?></span>
+			<span class="room-viewer__title"><?php echo esc_html( $title ); ?></span>
 			<button type="button" class="room-viewer__close" aria-label="Закрыть просмотр" autofocus>&times;</button>
 		</div>
 		<div class="room-viewer__stage"></div>

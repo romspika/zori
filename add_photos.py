@@ -41,13 +41,17 @@ def main() -> int:
                 missing.append(f'{row["slot"]}: нет файла {src}')
                 continue
             im = ImageOps.exif_transpose(Image.open(src)).convert("RGB")
-            if row["slot"].startswith("room-"):
-                large_dir = img_dir / "large"
-                large_dir.mkdir(exist_ok=True)
-                large = im.copy()
-                large.thumbnail((1600, 1600), Image.LANCZOS)
-                large.save(large_dir / f'{row["slot"]}.jpg', "JPEG", quality=80, optimize=True, progressive=True)
             max_w = int(row["max_width"])
+            if row["slot"].startswith(("room-", "cottage-")):
+                large_file = img_dir / "large" / f'{row["slot"]}.jpg'
+                if im.width > max_w:
+                    large_file.parent.mkdir(exist_ok=True)
+                    large = im.copy()
+                    large.thumbnail((1600, 1600), Image.LANCZOS)
+                    large.save(large_file, "JPEG", quality=80, optimize=True, progressive=True)
+                elif large_file.is_file():
+                    # При замене исходника на небольшой лайтбокс использует фото карточки.
+                    large_file.unlink()
             if im.width > max_w:
                 im = im.resize((max_w, round(im.height * max_w / im.width)), Image.LANCZOS)
             dst = img_dir / f'{row["slot"]}.jpg'

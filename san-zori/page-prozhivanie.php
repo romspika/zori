@@ -55,7 +55,7 @@ $vip_rooms = array( '201–206', '301–306', '401–406' );
 		<div class="stay-grid">
 			<?php foreach ( $types as $cover => $room ) : ?>
 				<div class="stay">
-					<?php get_template_part( 'template-parts/room-gallery', null, array( 'cover' => $cover, 'room' => $room ) ); ?>
+					<?php get_template_part( 'template-parts/room-gallery', null, array( 'title' => $room['name'], 'slots' => sz_stay_room_photos( $cover, $room ) ) ); ?>
 					<div class="stay__body">
 						<h3><?php echo esc_html( $room['name'] ); ?></h3>
 						<p><?php echo esc_html( $room['description'] ); ?></p>
@@ -98,10 +98,9 @@ $vip_rooms = array( '201–206', '301–306', '401–406' );
 			foreach ( $cottages as $c ) :
 				$n    = (int) $c[0];
 				$info = isset( $cot_info[ $n ] ) ? $cot_info[ $n ] : array( 0, '' );
-				$slot = 'cottage-' . $n;
 				?>
 				<article class="cot" id="kottedzh-<?php echo $n; // phpcs:ignore ?>" data-guests="<?php echo (int) $c[1]; ?>">
-					<?php if ( sz_has_img( $slot ) ) : ?><div class="ph"><?php echo sz_img( $slot, 'Коттедж №' . $n ); // phpcs:ignore ?></div><?php endif; ?>
+					<?php get_template_part( 'template-parts/room-gallery', null, array( 'title' => 'Коттедж №' . $n, 'slots' => sz_stay_cottage_photos( $n ) ) ); ?>
 					<div class="cot__body">
 						<h3>Коттедж №<?php echo $n; // phpcs:ignore ?></h3>
 						<p class="cot__meta"><span>до <?php echo (int) $c[1]; ?> гостей</span><?php if ( $info[0] ) : ?><span><?php echo (int) $info[0]; ?> м²</span><?php endif; ?></p>
