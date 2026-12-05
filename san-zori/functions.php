@@ -6,7 +6,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'SZ_VER', '1.6.14' );
+define( 'SZ_VER', '1.6.15' );
 
 /* ---------- Настройки темы ---------- */
 add_action( 'after_setup_theme', function () {

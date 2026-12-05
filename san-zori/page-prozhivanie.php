@@ -50,15 +50,15 @@ $vip_rooms = array( '201–206', '301–306', '401–406' );
 	<div class="wrap">
 		<div class="sec__head">
 			<h2>Номера в корпусе №1 (санаторий)</h2>
-			<p>Одноместные, двухместные, трёхместные, полулюкс и люкс. В каждом номере — ванная с душевой кабиной, кондиционер, телевизор и холодильник.</p>
+			<p>В каждом номере есть санузел с душем, кондиционер, телевизор, холодильник и посуда. В стандартах и полулюксе также есть раскладной диван, шкаф, телефон, полотенца и туалетные принадлежности.</p>
 		</div>
 		<div class="stay-grid">
-			<?php foreach ( $types as $t ) : ?>
+			<?php foreach ( $types as $cover => $room ) : ?>
 				<div class="stay">
-					<?php if ( sz_has_img( $t[0] ) ) : ?><div class="ph"><?php echo sz_img( $t[0], $t[1] . ' в корпусе №1' ); // phpcs:ignore ?></div><?php endif; ?>
+					<?php get_template_part( 'template-parts/room-gallery', null, array( 'cover' => $cover, 'room' => $room ) ); ?>
 					<div class="stay__body">
-						<h3><?php echo esc_html( $t[1] ); ?></h3>
-						<p><?php echo esc_html( $t[2] ); ?></p>
+						<h3><?php echo esc_html( $room['name'] ); ?></h3>
+						<p><?php echo esc_html( $room['description'] ); ?></p>
 						<a class="btn btn--ghost btn--sm" href="<?php echo $url_ceny; // phpcs:ignore ?>#korpus-1">Подробнее</a>
 					</div>
 				</div>

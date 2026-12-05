@@ -74,6 +74,47 @@
     });
   });
 
+  // Галереи в карточках номеров. Кадры из template загружаются при первом показе.
+  document.querySelectorAll('.room-gallery').forEach(function (gallery) {
+    var template = gallery.querySelector('template');
+    if (!template) return;
+    var frame = gallery.querySelector('.room-gallery__frame');
+    var photos = [frame.firstElementChild].concat(Array.from(template.content.children));
+    var counter = gallery.querySelector('.room-gallery__count');
+    var status = gallery.querySelector('.room-gallery__status');
+    var index = 0;
+
+    function move(step) {
+      index = (index + step + photos.length) % photos.length;
+      frame.replaceChild(photos[index], frame.firstElementChild);
+      counter.textContent = (index + 1) + ' / ' + photos.length;
+      status.textContent = 'Фото ' + (index + 1) + ' из ' + photos.length + '. ' + photos[index].alt;
+    }
+
+    gallery.querySelector('.room-gallery__prev').addEventListener('click', function () { move(-1); });
+    gallery.querySelector('.room-gallery__next').addEventListener('click', function () { move(1); });
+    gallery.addEventListener('keydown', function (event) {
+      if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+      event.preventDefault();
+      move(event.key === 'ArrowLeft' ? -1 : 1);
+    });
+
+    var start;
+    frame.addEventListener('touchstart', function (event) {
+      start = event.touches.length === 1 ? event.touches[0] : null;
+    }, { passive: true });
+    frame.addEventListener('touchcancel', function () { start = null; });
+    frame.addEventListener('touchend', function (event) {
+      if (!start) return;
+      var end = event.changedTouches[0];
+      var dx = end.clientX - start.clientX;
+      var dy = end.clientY - start.clientY;
+      if (Math.abs(dx) >= 40 && Math.abs(dx) > Math.abs(dy)) move(dx < 0 ? 1 : -1);
+      start = null;
+    }, { passive: true });
+    gallery.querySelector('.room-gallery__controls').hidden = false;
+  });
+
   // Фильтр коттеджей по числу гостей (страница «Проживание»).
   var cf = document.getElementById('cot-filter');
   if (cf) {
