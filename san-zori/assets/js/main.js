@@ -74,7 +74,7 @@
     });
   });
 
-  // Галереи в карточках номеров. Кадры из template загружаются при первом показе.
+  // Галереи в карточках номеров. Вперёд загружаем один кадр в направлении просмотра.
   document.querySelectorAll('.room-gallery').forEach(function (gallery) {
     var template = gallery.querySelector('template');
     if (!template) return;
@@ -82,13 +82,56 @@
     var photos = [frame.firstElementChild].concat(Array.from(template.content.children));
     var counter = gallery.querySelector('.room-gallery__count');
     var status = gallery.querySelector('.room-gallery__status');
-    var index = 0;
+    var pendingIndex = 0;
+    var ready = [];
+
+    function prepare(index) {
+      if (ready[index]) return ready[index];
+      // Внутри template изображения не загружаются. Копируем только выбранный кадр.
+      var photo = index === 0 ? photos[0] : document.importNode(photos[index], true);
+      photo.loading = 'eager';
+      var loaded = photo.decode ? photo.decode() : new Promise(function (resolve, reject) {
+        if (photo.complete && photo.naturalWidth) resolve();
+        else {
+          photo.onload = resolve;
+          photo.onerror = reject;
+        }
+      });
+      ready[index] = loaded.then(function () { return photo; }).catch(function (error) {
+        delete ready[index];
+        throw error;
+      });
+      return ready[index];
+    }
+
+    function preload(index) {
+      prepare(index).catch(function () { /* При выборе кадра повторим попытку. */ });
+    }
+
+    if ('IntersectionObserver' in window) {
+      var observer = new IntersectionObserver(function (entries) {
+        if (entries[0].isIntersecting) {
+          preload(1);
+          observer.disconnect();
+        }
+      }, { rootMargin: '160px' });
+      observer.observe(gallery);
+    } else {
+      preload(1);
+    }
 
     function move(step) {
-      index = (index + step + photos.length) % photos.length;
-      frame.replaceChild(photos[index], frame.firstElementChild);
-      counter.textContent = (index + 1) + ' / ' + photos.length;
-      status.textContent = 'Фото ' + (index + 1) + ' из ' + photos.length + '. ' + photos[index].alt;
+      var target = (pendingIndex + step + photos.length) % photos.length;
+      pendingIndex = target;
+      prepare(target).then(function (photo) {
+        if (target !== pendingIndex) return;
+        frame.replaceChild(photo, frame.firstElementChild);
+        counter.textContent = (target + 1) + ' / ' + photos.length;
+        status.textContent = 'Фото ' + (target + 1) + ' из ' + photos.length + '. ' + photo.alt;
+        preload((target + step + photos.length) % photos.length);
+      }).catch(function () {
+        if (target === pendingIndex) status.textContent = 'Не удалось загрузить фото. Можно листать дальше.';
+      });
     }
 
     gallery.querySelector('.room-gallery__prev').addEventListener('click', function () { move(-1); });

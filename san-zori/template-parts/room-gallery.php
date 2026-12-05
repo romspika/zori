@@ -2,11 +2,13 @@
 /** Фотографии одной категории номеров корпуса №1. */
 $cover = $args['cover'];
 $room  = $args['room'];
-$slots = array( $cover => $room['name'] . ' в корпусе №1' );
+$slots = array( $cover => $room['cover_alt'] );
 foreach ( $room['photos'] as $suffix => $alt ) {
 	$slots[ $cover . '-' . $suffix ] = $alt;
 }
-$slots['room-shared-bathroom']  = 'Санузел с душевой кабиной в корпусе №1';
+if ( 'room-lyuks' !== $cover ) {
+	$slots['room-shared-bathroom'] = 'Душевая кабина, раковина и зеркало в санузле корпуса №1';
+}
 $slots['room-shared-tableware'] = 'Чайные чашки, стаканы и графин в номерах корпуса №1';
 
 $images = array();
