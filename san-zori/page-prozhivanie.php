@@ -1,15 +1,16 @@
 <?php
 /**
- * Страница «Проживание»: номера корпуса №1, коттеджи, корпус №2, питание, услуги.
+ * Страница «Проживание»: номера корпусов и административного здания, коттеджи, питание и услуги.
  * Описания — в inc/stay-data.php. Цен здесь нет: кнопки «Подробнее» ведут на нужный блок страницы «Цены» (inc/price-data.php).
  */
 get_header();
 
-$cottages  = sz_price_cottages()['rows'];
+$cottages  = sz_price_cottages_2027()['rows'];
 $cot_info  = sz_stay_cottage_info();
 $types     = sz_stay_room_types();
 $url_ceny  = esc_url( home_url( '/ceny/' ) );
 $url_ny    = esc_url( home_url( '/novyj-god/' ) );
+$show_ny   = sz_price_active( sz_price_ny()['to'] );
 $vip_rooms = array( '201–206', '301–306', '401–406' );
 ?>
 
@@ -18,7 +19,7 @@ $vip_rooms = array( '201–206', '301–306', '401–406' );
 	<div class="wrap hero__in">
 		<p class="hero__kicker">Санаторий «Касимовские Зори», берег Оки</p>
 		<h1>Проживание</h1>
-		<p class="hero__lead">Номера пяти категорий в корпусе №1, 11 коттеджей и корпус №2 повышенной комфортности — всего 450 мест. Из многих номеров видна Ока.</p>
+		<p class="hero__lead">Выберите номер в одном из трёх корпусов, номер с завтраком в административном здании или один из 11 коттеджей. Из многих номеров видна Ока.</p>
 		<div class="hero__facts"><span>Номера пяти категорий</span><span>11 коттеджей на 4–14 гостей</span><span>Корпус №2 повышенной комфортности</span></div>
 		<div class="hero__btns">
 			<a class="btn btn--sun" href="#zayavka">Забронировать</a>
@@ -33,15 +34,19 @@ $vip_rooms = array( '201–206', '301–306', '401–406' );
 			<a href="#nomera">Номера</a>
 			<a href="#kottedzhi">Коттеджи</a>
 			<a href="#korpus-2">Корпус №2</a>
+			<a href="#korpus-3">Корпус №3</a>
+			<a href="#zavtrak">Номера с завтраком</a>
 			<a href="#pitanie">Питание</a>
 			<a href="#uslugi">Услуги</a>
 			<a href="#voprosy">Вопросы</a>
 			<a href="<?php echo $url_ceny; // phpcs:ignore ?>">Все цены</a>
 		</nav>
+		<?php if ( $show_ny ) : ?>
 		<div class="ny-strip">
 			<p>С 31 декабря по 10 января — <b>новогодние цены</b> на номера, путёвки и коттеджи.</p>
 			<a class="btn btn--sun btn--sm" href="<?php echo $url_ny; // phpcs:ignore ?>">Новогодние предложения</a>
 		</div>
+		<?php endif; ?>
 	</div>
 </section>
 
@@ -65,7 +70,7 @@ $vip_rooms = array( '201–206', '301–306', '401–406' );
 			<?php endforeach; ?>
 		</div>
 
-		<p class="note">В номерах корпуса №1 живут по путёвке «Лайт» (без лечения, с бассейном) или по лечебной программе — обе с трёхразовым питанием «шведский стол». Цены — на странице <a href="<?php echo $url_ceny; // phpcs:ignore ?>#korpus-1">«Цены»</a>, на новогодние каникулы — на странице <a href="<?php echo $url_ny; // phpcs:ignore ?>#ceny">«Новый год»</a>.</p>
+		<p class="note">В корпусе №1 можно выбрать путёвку «Лайт» без лечения с посещением бассейна или лечебную программу. В обе путёвки входит трёхразовое питание «шведский стол». Цены — на странице <a href="<?php echo $url_ceny; // phpcs:ignore ?>#korpus-1">«Цены»</a><?php if ( $show_ny ) : ?>, на новогодние каникулы — на странице <a href="<?php echo $url_ny; // phpcs:ignore ?>#ceny">«Новый год»</a><?php endif; ?>.</p>
 		<div class="cta-row"><a class="btn btn--green" href="#zayavka">Забронировать номер</a></div>
 	</div>
 </section>
@@ -110,15 +115,15 @@ $vip_rooms = array( '201–206', '301–306', '401–406' );
 				</article>
 			<?php endforeach; ?>
 		</div>
-		<p class="note">Цена — за весь дом без питания и зависит от сезона, дней недели и срока: при заезде от 2 суток дешевле. Заезд в 14:00, выезд в 12:00. Прейскурант — на странице <a href="<?php echo $url_ceny; // phpcs:ignore ?>#kottedzhi">«Цены»</a>.</p>
+		<p class="note">Стоимость указана за весь дом без питания и зависит от дат проживания. Заезд в 14:00, выезд в 12:00. Прейскурант — на странице <a href="<?php echo $url_ceny; // phpcs:ignore ?>#kottedzhi">«Цены»</a>.</p>
 		<div class="cta-row"><a class="btn btn--green" href="#zayavka">Выбрать коттедж</a></div>
 	</div>
 </section>
 
-<!-- Корпус №2 -->
-<section class="sec" id="korpus-2">
+<!-- Другие варианты размещения -->
+<section class="sec">
 	<div class="wrap">
-		<div class="hall">
+		<div class="hall" id="korpus-2">
 			<?php if ( sz_has_img( 'stay-korpus2' ) ) : ?><div class="ph ph--green"><?php echo sz_img( 'stay-korpus2', 'Номер корпуса №2' ); // phpcs:ignore ?></div><?php endif; ?>
 			<div class="hall__txt">
 				<p class="label-sun">Отдельный корпус</p>
@@ -127,6 +132,18 @@ $vip_rooms = array( '201–206', '301–306', '401–406' );
 				<p>Стоимость зависит от номера и дат — менеджер подберёт вариант и назовёт цену.</p>
 				<a class="btn btn--ghost-light" style="align-self:flex-start;border-color:#FFC21A" href="<?php echo $url_ceny; // phpcs:ignore ?>#korpus-2">Подробнее</a>
 			</div>
+		</div>
+		<div class="cols-2 stay-options">
+			<article class="panel" id="korpus-3">
+				<h3 class="h3">Корпус №3</h3>
+				<p>По оздоровительной программе гости живут в двухместных и трёхместных стандартных номерах. В стоимость входят питание и посещение бассейна в спорткомплексе.</p>
+				<a class="btn btn--ghost btn--sm" href="<?php echo $url_ceny; // phpcs:ignore ?>#korpus-3">Цены за человека</a>
+			</article>
+			<article class="panel" id="zavtrak">
+				<h3 class="h3">Номера в административном здании</h3>
+				<p>Здесь размещают гостей по тарифу с завтраком. На выбор — одноместные, двухместные и трёхместные стандарты, полулюкс и люкс. Есть двухместные номера с видом на Оку.</p>
+				<a class="btn btn--ghost btn--sm" href="<?php echo $url_ceny; // phpcs:ignore ?>#zavtrak">Цены с завтраком</a>
+			</article>
 		</div>
 	</div>
 </section>
@@ -137,7 +154,7 @@ $vip_rooms = array( '201–206', '301–306', '401–406' );
 		<div class="band band--mint">
 			<div style="flex:1 1 420px;display:flex;flex-direction:column;gap:10px">
 				<h3>Питание</h3>
-				<p style="color:var(--green-dd);max-width:62ch">Трёхразовое, по системе «шведский стол»: завтрак, обед и ужин входят в путёвку «Лайт» и в лечебные программы корпуса №1. В коттеджах питания нет — его можно добавить за отдельную плату.</p>
+				<p style="color:var(--green-dd);max-width:62ch">В корпусе №1 в путёвку «Лайт» и лечебные программы входят завтрак, обед и ужин по системе «шведский стол». В административном здании в стоимость входит завтрак. В коттеджах питание можно заказать отдельно.</p>
 			</div>
 			<a class="btn btn--green" href="<?php echo $url_ceny; // phpcs:ignore ?>">Цены</a>
 		</div>
@@ -175,7 +192,7 @@ $vip_rooms = array( '201–206', '301–306', '401–406' );
 			</details>
 			<details>
 				<summary>Сколько стоит проживание ребёнка?</summary>
-				<p>Для детей 3–14 лет есть основное и дополнительное место, цена зависит от путёвки и номера — она указана в таблицах на странице <a href="<?php echo $url_ceny; // phpcs:ignore ?>#korpus-1">«Цены»</a>.</p>
+				<p>Для детей 3–14 лет есть основное и дополнительное место, цена зависит от тарифа и номера — она указана в таблицах на странице <a href="<?php echo $url_ceny; // phpcs:ignore ?>">«Цены»</a>.</p>
 			</details>
 		</div>
 	</div>

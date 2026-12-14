@@ -1,17 +1,21 @@
 <?php
 /**
- * Страница «Цены». Прайсы корпуса № 1 (путёвка «Лайт», лечебные программы) и коттеджей — из inc/price-data.php:
- * там же сроки действия, после которых таблица сама пропадает. Для корпусов № 2 и № 3 цен нет.
+ * Страница «Цены». Суммы и сроки действия прайсов — в inc/price-data.php.
+ * Будущие периоды доступны для бронирования, прошедшие скрываются.
  * Цены доп. услуг и отдельных процедур — только с галочкой «Показывать цены доп. услуг…» в «Настроить» (по умолчанию нет).
  */
 get_header();
 
-$lite  = sz_price_lite_active();
-$ny    = sz_price_ny();
-$tr    = sz_price_treatment();
-$cot   = sz_price_cottages();
-$extra = sz_show_extra_prices();
-$month = (int) current_time( 'n' );
+$lite       = sz_price_active_lists( sz_price_lite_lists() );
+$ny         = sz_price_ny();
+$breakfast  = sz_price_breakfast();
+$building_3 = sz_price_building_3();
+$treatment  = sz_price_active_lists( sz_price_treatment_lists() );
+$cot        = sz_price_cottages();
+$cot_2027   = sz_price_cottages_2027();
+$show_cot   = sz_price_active( $cot['to'] );
+$show_2027  = sz_price_active( $cot_2027['to'] );
+$extra      = sz_show_extra_prices();
 ?>
 
 <section class="page-head">
@@ -22,8 +26,10 @@ $month = (int) current_time( 'n' );
 			<?php if ( sz_price_active( $ny['to'] ) ) : ?><a class="hot" href="<?php echo esc_url( home_url( '/novyj-god/#ceny' ) ); ?>">Новый год</a><?php endif; ?>
 			<a href="#lait">Путёвка «Лайт»</a>
 			<a href="#programmy">Лечебные программы</a>
+			<a href="#zavtrak">С завтраком</a>
 			<a href="#kottedzhi">Коттеджи</a>
 			<a href="#korpus-2">Корпус № 2</a>
+			<a href="#korpus-3">Корпус № 3</a>
 			<a href="#dop">Дополнительные услуги</a>
 		</nav>
 		<?php if ( sz_price_active( $ny['to'] ) ) : ?>
@@ -42,13 +48,32 @@ $month = (int) current_time( 'n' );
 
 		<h3 class="table-title" id="lait">Оздоровительная путёвка «Лайт»</h3>
 		<p class="table-sub">Без лечения: проживание, питание, бассейн корпуса № 1 и скандинавская ходьба. Бронирование от 2 суток. Санаторно-курортная карта не нужна.<?php if ( $lite ) : ?> Прайс <?php echo esc_html( sz_price_dates_list( $lite ) ); ?>.<?php endif; ?></p>
-		<?php echo sz_price_lite_table(); // phpcs:ignore ?>
+		<?php echo sz_price_room_period_table( $lite ); // phpcs:ignore ?>
 
 		<h3 class="table-title" id="programmy" style="margin-top:40px">Лечебные программы</h3>
-		<p class="table-sub">Проживание, питание и процедуры по назначению врача. Нужна санаторно-курортная карта. Цена за номер в сутки, в детских программах — за ребёнка. Прайс <?php echo esc_html( sz_price_dates( $tr['from'], $tr['to'] ) ); ?>.</p>
-		<?php if ( sz_price_active( $tr['to'] ) ) : ?>
-			<?php echo sz_price_treatment_table( $tr ); // phpcs:ignore ?>
+		<p class="table-sub">Проживание, питание и процедуры по назначению врача. Нужна санаторно-курортная карта. Цена за номер в сутки, в детских программах — за ребёнка.</p>
+		<?php if ( $treatment ) : ?>
+			<div class="acc">
+				<?php foreach ( $treatment as $index => $tr ) : ?>
+					<details<?php echo $index === count( $treatment ) - 1 ? ' open' : ''; ?>>
+						<summary>Цены <?php echo esc_html( sz_price_dates( $tr['from'], $tr['to'] ) ); ?></summary>
+						<?php echo sz_price_treatment_table( $tr ); // phpcs:ignore ?>
+					</details>
+				<?php endforeach; ?>
+			</div>
 			<p class="note">Имеются противопоказания, необходима консультация специалиста. Что входит в программы — на странице <a href="<?php echo esc_url( home_url( '/lechenie/#programmy' ) ); ?>">«Лечение»</a>.</p>
+		<?php else : ?>
+			<?php echo sz_price_expired_note(); // phpcs:ignore ?>
+		<?php endif; ?>
+	</div>
+</section>
+
+<section class="price-sec" id="zavtrak">
+	<div class="wrap">
+		<h2>Проживание с завтраком</h2>
+		<?php if ( sz_price_active( $breakfast['to'] ) ) : ?>
+			<p class="table-sub">По этому тарифу гостей размещают в административном здании. Цены <?php echo esc_html( sz_price_dates( $breakfast['from'], $breakfast['to'] ) ); ?> указаны в рублях за номер в сутки, детские места — за ребёнка в сутки.</p>
+			<?php echo sz_price_room_period_table( array( $breakfast ) ); // phpcs:ignore ?>
 		<?php else : ?>
 			<?php echo sz_price_expired_note(); // phpcs:ignore ?>
 		<?php endif; ?>
@@ -58,23 +83,47 @@ $month = (int) current_time( 'n' );
 <section class="price-sec" id="kottedzhi">
 	<div class="wrap">
 		<h2>Коттеджи</h2>
-		<p class="table-sub">Без питания, цена за весь дом в сутки. При заезде от 2 суток — дешевле. Дополнительное место — <?php echo esc_html( sz_fmt( $cot['extra'] ) ); ?>&nbsp;₽ в сутки. Заезд в 14:00, выезд в 12:00. Прайс <?php echo esc_html( sz_price_dates( $cot['from'], $cot['to'] ) ); ?>.</p>
-		<?php if ( sz_price_active( $cot['to'] ) ) : ?>
+		<p class="table-sub">Цена за весь дом в сутки без питания. Заезд в 14:00, выезд в 12:00.</p>
+		<?php if ( $show_cot || $show_2027 ) : ?>
 			<div class="acc">
-				<?php foreach ( $cot['seasons'] as $si => $season ) : ?>
-					<details<?php echo in_array( $month, $season[2], true ) ? ' open' : ''; ?>>
-						<summary><?php echo esc_html( $season[0] ); ?><span><?php echo esc_html( $season[1] ); ?></span></summary>
-						<div class="table-wrap"><table class="prices">
-							<thead><tr><th>Коттедж</th><th class="num">Гостей</th><th class="num">Будни, 1&nbsp;сутки</th><th class="num">Будни, от 2&nbsp;суток</th><th class="num">Выходные, 1&nbsp;сутки</th><th class="num">Выходные, от 2&nbsp;суток</th></tr></thead>
-							<tbody>
-							<?php foreach ( $cot['rows'] as $c ) : ?>
-								<tr><td>№<?php echo (int) $c[0]; ?></td><td class="num"><?php echo (int) $c[1]; ?></td><?php foreach ( $c[ $si + 2 ] as $v ) : ?><td class="num"><?php echo esc_html( sz_price_cell( $v ) ); ?></td><?php endforeach; ?></tr>
-							<?php endforeach; ?>
-							</tbody>
-						</table></div>
+				<?php if ( $show_cot ) : ?>
+					<details>
+						<summary>Цены <?php echo esc_html( sz_price_dates( $cot['from'], $cot['to'] ) ); ?></summary>
+						<p class="price-terms">При заезде от 2 суток дешевле. Дополнительное место — <?php echo esc_html( sz_fmt( $cot['extra'] ) ); ?>&nbsp;₽ в сутки.</p>
+						<?php foreach ( $cot['seasons'] as $si => $season ) : ?>
+							<?php
+							// Сезонный прайс действует только с сентября по декабрь 2026 года.
+							$months = array_intersect( $season[2], range( max( 9, (int) current_time( 'n' ) ), 12 ) );
+							if ( ! $months ) {
+								continue;
+							}
+							$rows = array();
+							foreach ( $cot['rows'] as $c ) {
+								$rows[] = array_merge( array( '№' . $c[0], $c[1] ), $c[ $si + 2 ] );
+							}
+							?>
+							<p class="price-terms"><b><?php echo esc_html( in_array( 12, $months, true ) ? 'Декабрь' : 'Сентябрь — ноябрь' ); ?></b></p>
+							<?php echo sz_simple_table( array( 'Коттедж', 'Гостей', 'Будни, 1 сутки', 'Будни, от 2 суток', 'Выходные, 1 сутки', 'Выходные, от 2 суток' ), $rows ); // phpcs:ignore ?>
+						<?php endforeach; ?>
 					</details>
-				<?php endforeach; ?>
+				<?php endif; ?>
+				<?php if ( $show_2027 ) : ?>
+					<details class="price-compact" open>
+						<summary>Цены <?php echo esc_html( sz_price_dates( $cot_2027['from'], $cot_2027['to'] ) ); ?></summary>
+						<p class="price-terms">Дополнительное место — <?php echo esc_html( sz_fmt( $cot_2027['extra'] ) ); ?>&nbsp;₽ за человека в сутки.</p>
+						<?php
+						$rows = array();
+						foreach ( $cot_2027['rows'] as $c ) {
+							$rows[] = array( '№' . $c[0], $c[1], $c[2], $c[3] );
+						}
+						echo sz_simple_table( array( 'Коттедж', 'Гостей', 'Будни', 'Выходные' ), $rows ); // phpcs:ignore
+						?>
+					</details>
+				<?php endif; ?>
 			</div>
+			<?php if ( sz_price_active( '2026-12-30' ) ) : ?>
+				<p class="note">Стоимость проживания в коттедже 30 декабря 2026 года <a href="#zayavka">уточните у менеджера</a>.</p>
+			<?php endif; ?>
 			<p class="note">Что есть в каждом коттедже — на странице <a href="<?php echo esc_url( home_url( '/prozhivanie/#kottedzhi' ) ); ?>">«Проживание»</a>.</p>
 		<?php else : ?>
 			<?php echo sz_price_expired_note(); // phpcs:ignore ?>
@@ -90,6 +139,18 @@ $month = (int) current_time( 'n' );
 			<a class="btn btn--green btn--sm" href="#zayavka">Узнать цену на даты</a>
 			<a class="btn btn--ghost btn--sm" href="<?php echo esc_url( home_url( '/prozhivanie/#korpus-2' ) ); ?>">О корпусе № 2</a>
 		</div>
+	</div>
+</section>
+
+<section class="price-sec price-compact" id="korpus-3">
+	<div class="wrap">
+		<h2>Корпус № 3</h2>
+		<?php if ( sz_price_active( $building_3['to'] ) ) : ?>
+			<p class="table-sub">В оздоровительную программу входят проживание в стандартном номере, питание и посещение бассейна в спорткомплексе. Цены на 2027 год в рублях <strong>за человека в сутки</strong>.</p>
+			<?php echo sz_simple_table( array( 'Период', '2 гостя в номере', '3 гостя в номере' ), $building_3['rows'] ); // phpcs:ignore ?>
+		<?php else : ?>
+			<?php echo sz_price_expired_note(); // phpcs:ignore ?>
+		<?php endif; ?>
 	</div>
 </section>
 

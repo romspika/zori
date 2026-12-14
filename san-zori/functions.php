@@ -6,7 +6,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'SZ_VER', '1.6.18' );
+define( 'SZ_VER', '1.6.19' );
 
 /* ---------- Настройки темы ---------- */
 add_action( 'after_setup_theme', function () {
@@ -66,7 +66,7 @@ add_action( 'wp_head', function () {
 	} elseif ( is_page( 'semya' ) ) {
 		echo '<meta name="description" content="Отдых с детьми в санатории «Касимовские Зори» на Оке: лечебная программа для детей 3–14 лет, дети до 3 лет без платы за проживание, коттеджи до 14 гостей, бассейн, боулинг, детская комната и площадка. Бронирование: ' . esc_attr( sz_phone() ) . '">' . "\n";
 	} elseif ( is_page( 'ceny' ) ) {
-		echo '<meta name="description" content="Цены санатория «Касимовские Зори»: путёвка «Лайт» и лечебные программы в корпусе № 1 с трёхразовым питанием, коттеджи без питания.">' . "\n";
+		echo '<meta name="description" content="Цены на путёвку «Лайт», лечебные программы, проживание с завтраком, отдых в корпусе № 3 и аренду коттеджей в санатории «Касимовские Зори».">' . "\n";
 	} elseif ( is_page( 'prozhivanie' ) ) {
 		echo '<meta name="description" content="Проживание в санатории «Касимовские Зори» на Оке: номера пяти категорий в корпусе № 1 (санаторий), корпус № 2 повышенной комфортности, 11 коттеджей на 4–14 гостей. Бронирование: ' . esc_attr( sz_phone() ) . '">' . "\n";
 	} elseif ( is_page( 'chem-zanyatsya' ) ) {
@@ -412,7 +412,7 @@ function sz_form( $a ) {
 				<?php elseif ( 'ny_offer' === $f ) : ?>
 					<label class="field">Что интересует<select name="offer"><option>Путёвка «Лайт» с питанием</option><option>Лечебная программа</option><option>Коттедж</option><option>Пока не знаю, нужна консультация</option></select></label>
 				<?php elseif ( 'interest' === $f ) : ?>
-					<label class="field">Тема<select name="offer"><option>Бронирование и цены</option><option>Новый год</option><option>Лечебные программы</option><option>Коттеджи</option><option>Мероприятие или праздник</option><option>Другое</option></select></label>
+					<label class="field">Тема<select name="offer"><option>Бронирование и цены</option><option>Новый год</option><option>Лечебные программы</option><option>Проживание с завтраком</option><option>Корпус №3</option><option>Коттеджи</option><option>Мероприятие или праздник</option><option>Другое</option></select></label>
 				<?php elseif ( 'spa' === $f ) : ?>
 					<label class="field">Что интересует<select name="offer"><option>Бассейн</option><option>Русская баня на воде</option><option>Хамам с бассейном</option><option>Финская сауна с бассейном</option><option>Соляная пещера</option><option>СПА-капсула</option><option>Другое</option></select></label>
 				<?php elseif ( 'family' === $f ) : ?>

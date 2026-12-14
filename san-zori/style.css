@@ -2,7 +2,7 @@
 Theme Name: Касимовские Зори
 Theme URI: https://san-zori.ru
 Description: Тема сайта san-zori.ru: главная, «Новый год», «Цены», «Лечение», «СПА: бассейны, хаммамы и бани», «Отдых всей семьёй», «Проживание», «Чем заняться», «Вопросы и ответы», «Мероприятия», «Территория», «Как добраться», «Контакты», политика и согласие, приём заявок.
-Version: 1.6.18
+Version: 1.6.19
 Requires at least: 6.0
 Requires PHP: 7.4
 Text Domain: san-zori
@@ -448,6 +448,12 @@ html:has(.room-viewer[open]){overflow:hidden}
   .hdr-phone b{font-size:15px}
 }
 
+@media (max-width:400px){
+  .hdr-top .logo{flex-shrink:1}
+  .hdr-top .logo__name{font-size:clamp(14px,4.2vw,16px)}
+  .hdr-top .hdr-phone b{font-size:clamp(13px,3.8vw,15px)}
+}
+
 /* Фильтр коттеджей по числу гостей (включается скриптом; без скрипта виден весь список) */
 .cot-filter{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:20px}
 .cot-filter[hidden]{display:none}
@@ -535,6 +541,8 @@ html:has(.room-viewer[open]){overflow:hidden}
 .svc__extra{list-style:none;padding:0;margin-top:auto;padding-top:10px;color:var(--muted);font-size:15px}
 .svc__extra li{padding:8px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px}
 .svc__extra b{color:var(--ink);font-weight:600;white-space:nowrap}
+.cols-2.stay-options{margin-top:24px;align-items:stretch}
+.stay-options .btn{align-self:flex-start;margin-top:auto}
 .cols-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:24px;align-items:start}
 .panel h3{font-size:clamp(24px,2.4vw,30px)}
 .panel .lines{margin-top:6px}
@@ -816,7 +824,15 @@ table.tr-table td.num,table.tr-table th.num{width:170px}
 @media (max-width:860px){.ny__box--poster{grid-template-columns:1fr}.ny__media--poster{order:0;height:min(140vw,560px)}}
 
 /* ---------- 1.6.9: прайсы на странице «Цены» ---------- */
-table.prices--programs{min-width:940px}
+.acc .price-terms{margin:0;padding:14px 20px;color:var(--muted);font-size:15px}
+.acc table.prices--programs,table.prices--programs{min-width:940px}
+@media (max-width:640px){
+  .acc .price-terms,.price-sec .acc summary{padding:12px 14px}
+  .price-compact table.prices{min-width:0;font-size:14px}
+  .price-compact table.prices th,.price-compact table.prices td{padding:10px 6px}
+  .price-compact table.prices thead th{font-size:13px}
+  .price-compact table.prices thead th.num,.price-compact table.prices td:first-child{min-width:0}
+}
 table.prices--grouped tr.grp td{background:var(--mint);color:var(--green-dd);font-size:14px;font-weight:600;letter-spacing:.03em;text-transform:uppercase;padding-top:14px}
 table.prices--grouped tr.prgrow td{background:var(--bg);padding-top:14px}
 table.prices--grouped tr.prgrow b{font-weight:600}
@@ -834,6 +850,34 @@ table.prices--grouped tr.prgrow span{color:var(--muted);font-size:14px}
 @media (max-width:1100px){.hdr-nav a{font-size:14px;padding:8px 4px;gap:5px}.hdr-nav svg{width:18px;height:18px}}
 @media (max-width:1000px){.hdr-nav a{padding:8px 3px;gap:4px}}
 table.prices--programs td:first-child{min-width:250px}
+.price-swipe{display:none}
+@media (max-width:760px){
+  .price-swipe{display:block;color:var(--muted);font-size:14px;margin:0 0 8px}
+  .acc .price-swipe{margin:10px 14px}
+  @media (min-width:390px){.price-swipe:has(+ .table-wrap--narrow){display:none}}
+  @media (min-width:582px){.price-swipe:has(+ .table-wrap thead tr :last-child:nth-child(4)){display:none}}
+  @media (min-width:720px){.price-swipe:has(+ .table-wrap thead tr :last-child:nth-child(5)){display:none}}
+  /* При прокрутке широкого прайса оставляем на виду вид размещения и название программы. */
+  .price-sec table.prices--grouped{min-width:100%;font-size:14px}
+  .price-sec .prices--grouped th,.price-sec .prices--grouped td{padding:10px 8px}
+  .price-sec .prices--grouped thead th{font-size:13px}
+  .price-sec .prices--grouped th:first-child,.price-sec .prices--grouped td:first-child:not([colspan]){
+    position:sticky;left:0;min-width:140px;width:140px;max-width:140px;box-shadow:1px 0 var(--line)
+  }
+  .price-sec .prices--grouped td:first-child:not([colspan]){background:white}
+  .price-sec .prices--grouped td[colspan] > div{position:sticky;left:8px;max-width:calc(100vw - 64px)}
+  .price-sec .prices--grouped tr.grp td{font-size:13px}
+  /* Останавливаем прокрутку на границе колонки, чтобы за подписью не пряталась часть суммы. */
+  @supports (width:1cqw) and selector(:has(table)){
+    .price-sec .table-wrap:has(.prices--grouped){container-type:inline-size;scroll-snap-type:x mandatory;scroll-padding-left:140px}
+    .price-sec .prices--grouped{--price-cols:1}
+    @container (min-width:348px){.price-sec .prices--grouped:where(:not(.prices--programs)){--price-cols:2}}
+    @container (min-width:400px){.price-sec .prices--grouped{--price-cols:2}}
+    @container (min-width:530px){.price-sec .prices--grouped{--price-cols:3}}
+    @container (min-width:660px){.price-sec .prices--grouped{--price-cols:4}}
+    .price-sec .prices--grouped thead th.num{min-width:calc((100cqw - 140px) / var(--price-cols));scroll-snap-align:start}
+  }
+}
 .table-wrap--narrow table.prices{min-width:0}
 .table-wrap--narrow table.prices td:first-child{min-width:0}
 
