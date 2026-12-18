@@ -6,7 +6,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'OK_VER', '1.0.7' );
+define( 'OK_VER', '1.0.8' );
 
 require_once get_theme_file_path( 'inc/rooms-data.php' );
 require_once get_theme_file_path( 'inc/stay-data.php' );
