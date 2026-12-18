@@ -45,7 +45,7 @@ $ok_more = ok_has_prices() ? 'Фото и цена' : 'Фото и описан�
 		<?php foreach ( ok_rooms() as $r ) : ?>
 			<a class="slide" href="<?php echo esc_url( ok_room_url( $r['num'] ) ); ?>">
 				<span class="slide__pic"><?php echo ok_photo( 'room-' . $r['num'] . '-1', '(max-width:640px) 84vw, (max-width:1000px) 78vw, (max-width:1460px) 52vw, 760px' ); // phpcs:ignore ?></span>
-				<span class="slide__cap"><b>Номер <?php echo (int) $r['num']; ?></b><span>· <?php echo (int) $r['floor']; ?>&nbsp;этаж, <?php echo (int) $r['area']; ?>&nbsp;м²</span><em><?php echo esc_html( $ok_more ); ?><?php echo ok_icon( 'out' ); // phpcs:ignore ?></em></span>
+				<span class="slide__cap"><b>Номер <?php echo (int) $r['num']; ?></b><span>· <?php echo (int) $r['floor']; ?>&nbsp;этаж, <?php echo (int) $r['area']; ?>&nbsp;м²<?php echo $r['price'] ? ', ' . esc_html( $r['price'] ) : ''; ?></span><em><?php echo esc_html( $ok_more ); ?><?php echo ok_icon( 'out' ); // phpcs:ignore ?></em></span>
 			</a>
 		<?php endforeach; ?>
 	</div>
@@ -56,7 +56,7 @@ $ok_more = ok_has_prices() ? 'Фото и цена' : 'Фото и описан�
 	<div class="wrap spa__in" data-zoom-group>
 		<div class="spa__txt">
 			<h2>SPA <br>в корпусе</h2>
-			<p>Бассейн, сауна и&nbsp;хамам, джакузи и&nbsp;соляная комната. 1&nbsp;час в&nbsp;день входит в&nbsp;стоимость.</p>
+			<p>Бассейн, сауна и&nbsp;хамам, джакузи и&nbsp;соляная комната. Входят в&nbsp;стоимость проживания.</p>
 			<a class="more more--light" href="<?php echo esc_url( home_url( '/spa/' ) ); ?>">Что есть в&nbsp;SPA<?php echo ok_icon( 'out' ); // phpcs:ignore ?></a>
 		</div>
 		<?php if ( ok_has_photo( 'spa-sauna' ) ) : ?><div class="spa__arch"><?php echo ok_zoom( 'spa-sauna', '(max-width:900px) 90vw, 600px' ); // phpcs:ignore ?></div><?php endif; ?>

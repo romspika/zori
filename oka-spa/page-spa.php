@@ -8,7 +8,7 @@ get_header();
 	<div class="wrap spa__in" data-zoom-group>
 		<div class="spa__txt">
 			<h1>SPA <br>в корпусе</h1>
-			<p>На цокольном этаже, на&nbsp;улицу выходить не&nbsp;нужно. 1&nbsp;час в&nbsp;день входит в&nbsp;стоимость проживания.</p>
+			<p>На цокольном этаже, на&nbsp;улицу выходить не&nbsp;нужно. Входит в&nbsp;стоимость проживания.</p>
 			<a class="btn btn--sand btn--big" href="<?php echo esc_url( ok_book_url() ); ?>">Выбрать даты</a>
 		</div>
 		<?php if ( ok_has_photo( 'spa-sauna' ) ) : ?><div class="spa__arch"><?php echo ok_zoom( 'spa-sauna', '(max-width:900px) 90vw, 600px', true ); // phpcs:ignore ?></div><?php endif; ?>
@@ -27,9 +27,15 @@ $ok_tile = function ( $z, $sizes ) {
 };
 ?>
 <section class="wrap zones">
-	<h2>Входит в&nbsp;стоимость, 1&nbsp;час в&nbsp;день</h2>
+	<h2>Входит в&nbsp;стоимость</h2>
 	<div class="tiles tiles--lead" data-zoom-group>
 		<?php foreach ( ok_spa_zones() as $i => $z ) { $ok_tile( $z, $i ? '(max-width:640px) 92vw, (max-width:1000px) 46vw, 340px' : '(max-width:1000px) 92vw, 700px' ); } ?>
+	</div>
+</section>
+<section class="wrap zones zones--also">
+	<h2>Здесь&nbsp;же</h2>
+	<div class="tiles tiles--two" data-zoom-group>
+		<?php foreach ( ok_spa_also() as $z ) { $ok_tile( $z, '(max-width:640px) 92vw, (max-width:1400px) 46vw, 690px' ); } ?>
 	</div>
 </section>
 <section class="wrap zones zones--also">
@@ -38,10 +44,8 @@ $ok_tile = function ( $z, $sizes ) {
 	<?php if ( ok_video_by_word( 'холл' ) ) : ?><div class="vbtns"><?php echo ok_video_btn( ok_video_by_word( 'холл' ), 'Видео: холл, бассейн и бильярд' ); // phpcs:ignore ?></div><?php endif; ?>
 </section>
 <section class="wrap zones zones--also">
-	<h2>Здесь&nbsp;же</h2>
-	<div class="tiles tiles--two" data-zoom-group>
-		<?php foreach ( ok_spa_also() as $z ) { $ok_tile( $z, '(max-width:640px) 92vw, (max-width:1400px) 46vw, 690px' ); } ?>
-	</div>
+	<h2 id="foto">Фото SPA</h2>
+	<?php echo ok_mosaic( ok_slots( 'spa-foto-' ), 'hall' ); // phpcs:ignore ?>
 </section>
 <section class="wrap note">
 	<h2>Процедуры и&nbsp;лечение</h2>

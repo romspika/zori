@@ -25,14 +25,14 @@ $ok_filters = array( 'all' => 'Все', 'komfort' => 'Комфорт', 'oka' => 
 					if ( $floor !== $r['floor'] ) {
 						continue;
 					}
-					$tags = array_filter( array( 'Комфорт' === $r['cat'] ? 'komfort' : '', 'oka' === $r['view'] ? 'oka' : '', $r['balcony'] ? 'balkon' : '', 'twin' === $r['bed'] ? 'twin' : '', false !== strpos( $r['sofa'], ', раскладывается' ) ? 'sofa' : '' ) );
+					$tags = array_filter( array( 0 === strpos( $r['cat'], 'Комфорт' ) ? 'komfort' : '', 'oka' === $r['view'] ? 'oka' : '', $r['balcony'] ? 'balkon' : '', 'twin' === $r['bed'] ? 'twin' : '', false !== strpos( $r['sofa'], ', раскладывается' ) ? 'sofa' : '' ) );
 					?>
 					<a class="room" href="<?php echo esc_url( ok_room_url( $n ) ); ?>" data-tags="<?php echo esc_attr( implode( ' ', $tags ) ); ?>">
 						<span class="room__pic"><?php echo ok_photo( 'room-' . $n . '-1', '(max-width:640px) 92vw, (max-width:1000px) 46vw, 430px' ); // phpcs:ignore ?></span>
 						<span class="room__cap">
 							<b>№&nbsp;<?php echo (int) $n; ?></b><span class="room__cat"><?php echo esc_html( $r['cat'] ); ?>, <?php echo (int) $r['area']; ?>&nbsp;м²</span>
 							<span class="room__facts"><?php ok_e( ok_view_label( $r['view'] ) . '. ' . ok_bed_label( $r['bed'] ) . ( $r['balcony'] ? '. ' . ( false !== strpos( $r['balcony'], 'общий' ) ? 'Балкон на два номера' : $r['balcony'] ) : '' ) . ( $r['kitchen'] ? '. Кухонная зона' : '' ) . '.' ); ?></span>
-							<?php if ( $r['price'] ) : ?><span class="room__price"><?php echo esc_html( $r['price'] ); ?></span><?php endif; ?>
+							<?php if ( $r['price'] ) : ?><span class="room__price"><?php echo esc_html( $r['price'] ); ?> <small>за&nbsp;человека в&nbsp;сутки</small></span><?php endif; ?>
 						</span>
 					</a>
 				<?php endforeach; ?>
