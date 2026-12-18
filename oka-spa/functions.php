@@ -6,7 +6,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'OK_VER', '1.0.8' );
+define( 'OK_VER', '1.0.10' );
 
 require_once get_theme_file_path( 'inc/rooms-data.php' );
 require_once get_theme_file_path( 'inc/stay-data.php' );
@@ -25,7 +25,7 @@ add_action( 'after_setup_theme', function () {
 add_action( 'wp_enqueue_scripts', function () {
 	wp_enqueue_style( 'ok-style', get_stylesheet_uri(), array(), filemtime( get_theme_file_path( 'style.css' ) ) );
 	wp_enqueue_script( 'ok-main', get_theme_file_uri( 'assets/js/main.js' ), array(), filemtime( get_theme_file_path( 'assets/js/main.js' ) ), array( 'strategy' => 'defer', 'in_footer' => true ) );
-	wp_localize_script( 'ok-main', 'OKA', array( 'metrika' => ok_metrika_id() ) );
+	wp_localize_script( 'ok-main', 'OKA', array( 'metrika' => ok_metrika_id(), 'chat' => is_customize_preview() ? '' : ok_chat_src() ) );
 	// Блога на сайте нет — блочные стили WordPress не нужны.
 	foreach ( array( 'wp-block-library', 'classic-theme-styles', 'global-styles' ) as $h ) {
 		wp_dequeue_style( $h );

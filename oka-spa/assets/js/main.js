@@ -4,6 +4,7 @@
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var metrika = window.OKA ? parseInt(window.OKA.metrika, 10) : 0;
+  var chat = window.OKA && window.OKA.chat ? String(window.OKA.chat) : '';
 
   /* Меню на телефоне */
   var burger = $('.burger'), menu = $('#menu');
@@ -240,9 +241,9 @@
     ['focusin', 'pointerdown', 'keydown'].forEach(function (ev) { f.addEventListener(ev, arm, { once: true, passive: true }); });
   });
 
-  /* Яндекс Метрика — только после согласия */
+  /* Онлайн-чат Venyoo работает у всех сразу; Яндекс Метрика — только после согласия на cookie */
   var goal = function (name) { if (metrika && typeof window.ym === 'function') window.ym(metrika, 'reachGoal', name); };
-  var start = function () {
+  var startMetrika = function () {
     if (!metrika || window.ym) return;
     window.ym = function () { (window.ym.a = window.ym.a || []).push(arguments); };
     window.ym.l = 1 * new Date();
@@ -252,22 +253,43 @@
     document.head.appendChild(s);
     window.ym(metrika, 'init', { clickmap: true, trackLinks: true, accurateTrackBounce: true, webvisor: true });
   };
+  var chatOn = false;
+  var startChat = function () {
+    if (!chat || chatOn) return;
+    chatOn = true;
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = chat;
+    document.body.appendChild(s);
+  };
+  startChat();
   var bar = $('#cookie');
   if (bar) {
+    // «ask» — спрашиваем про Метрику, «info» — только сообщаем про чат, выбирать нечего.
+    var ask = bar.dataset.mode === 'ask';
+    // Плашка занимает место внизу экрана: на телефоне плавающие кнопки поднимаются над ней.
+    var lift = function () {
+      document.body.style.setProperty('--cookie-h', (bar.hidden ? 0 : bar.offsetHeight) + 'px');
+      document.body.classList.toggle('has-cookie', !bar.hidden);
+    };
     var saved = null;
     try { saved = localStorage.getItem('oka-cookie'); } catch (e) { /* хранилище закрыто */ }
-    if (saved === 'yes') start();
-    if (!saved) bar.hidden = false;
+    if (ask && saved === 'yes') startMetrika();
+    // Согласие на Метрику спрашиваем, пока нет ответа «да» или «нет» (отметка «Понятно» от прежней плашки ответом не считается).
+    if (ask ? (saved !== 'yes' && saved !== 'no') : !saved) bar.hidden = false;
+    lift();
+    window.addEventListener('resize', lift);
     bar.addEventListener('click', function (e) {
       var b = e.target.closest('[data-cookie]');
       if (!b) return;
       try { localStorage.setItem('oka-cookie', b.dataset.cookie); } catch (er) { /* выбор действует до перезагрузки */ }
       bar.hidden = true;
-      if (b.dataset.cookie === 'yes') start();
-      else if (window.ym) window.location.reload();
+      lift();
+      if (b.dataset.cookie === 'yes') startMetrika();
+      else if (window.ym) window.location.reload();   // уже запущенную Метрику можно убрать только перезагрузкой
     });
     var again = $('[data-cookie-open]');
-    if (again) again.addEventListener('click', function () { bar.hidden = false; $('button', bar).focus(); });
+    if (again) again.addEventListener('click', function () { bar.hidden = false; lift(); $('button', bar).focus(); });
   }
   document.addEventListener('click', function (e) {
     var a = e.target.closest('a[href^="tel:"]');
@@ -281,5 +303,24 @@
     u.searchParams.delete('sent');
     u.searchParams.delete('f');
     window.history.replaceState(null, '', u.pathname + u.search + u.hash);
+  }
+
+  /* Кнопка «Наверх»: появляется, когда страница прокручена больше чем на экран */
+  var up = $('[data-up]');
+  if (up) {
+    var upBusy = false;
+    var upShow = function () { up.classList.toggle('is-on', window.scrollY > window.innerHeight); };
+    window.addEventListener('scroll', function () {
+      if (upBusy) return;
+      upBusy = true;
+      window.requestAnimationFrame(function () { upBusy = false; upShow(); });
+    }, { passive: true });
+    upShow();
+    up.addEventListener('click', function (e) {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: calm ? 'auto' : 'smooth' });
+      var top = $('#top');
+      if (top) top.focus({ preventScroll: true });   // клавиатура продолжает с начала страницы
+    });
   }
 })();

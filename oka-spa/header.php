@@ -13,7 +13,7 @@
 $ok_menu = array( 'nomera' => 'Номера', 'o-korpuse' => 'О корпусе', 'spa' => 'SPA', 'territoriya' => 'На территории', 'ceny' => 'Цены', 'kontakty' => 'Контакты' );
 $ok_here = ok_current_room() ? 'nomera' : ( is_page() ? get_post_field( 'post_name', get_queried_object_id() ) : '' );
 ?>
-<header class="top<?php echo is_front_page() ? ' top--over' : ''; ?>">
+<header class="top<?php echo is_front_page() ? ' top--over' : ''; ?>" id="top" tabindex="-1">
 	<div class="wrap top__in">
 		<a class="logo" href="<?php echo esc_url( home_url( '/' ) ); ?>" aria-label="Ока SPA, на главную"><span>Ока</span><span>SPA</span></a>
 		<nav class="menu" id="menu" aria-label="Разделы сайта">
