@@ -10,7 +10,7 @@
 <?php wp_body_open(); ?>
 <a class="skip" href="#main">К содержанию</a>
 <?php
-$ok_menu = array( 'nomera' => 'Номера', 'o-korpuse' => 'О корпусе', 'spa' => 'SPA', 'territoriya' => 'На территории', 'kontakty' => 'Контакты' );
+$ok_menu = array( 'nomera' => 'Номера', 'o-korpuse' => 'О корпусе', 'spa' => 'SPA', 'territoriya' => 'На территории', 'ceny' => 'Цены', 'kontakty' => 'Контакты' );
 $ok_here = ok_current_room() ? 'nomera' : ( is_page() ? get_post_field( 'post_name', get_queried_object_id() ) : '' );
 ?>
 <header class="top<?php echo is_front_page() ? ' top--over' : ''; ?>">

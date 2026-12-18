@@ -2,7 +2,7 @@
 Theme Name: Ока SPA
 Theme URI: https://oka-spa-zori.ru/
 Description: Сайт корпуса № 2 санатория «Касимовские Зори»: номера, SPA, бронирование через Bnovo.
-Version: 1.0.6
+Version: 1.0.7
 Requires at least: 6.3
 Requires PHP: 7.4
 Text Domain: oka-spa
@@ -358,10 +358,12 @@ h3{font-size:22px;font-weight:600;letter-spacing:-.01em;line-height:1.25}
 .rules p{margin-top:18px}
 .rules .facts{margin-top:0}
 .head__more{margin-top:18px}
-.prices{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.1fr);gap:24px clamp(32px,5vw,80px);padding-block:64px 8px;scroll-margin-top:20px}
+.prices{display:grid;gap:24px;padding-block:8px 64px}
+.prices .row{margin-top:8px}
+.ptable tbody th a{color:inherit}
 .prices__head p{line-height:1.45;color:var(--soft)}
 .prices h2{margin-bottom:12px}
-.prices__notes{grid-column:2;margin-top:-4px}
+.prices__notes{margin-top:-4px}
 .prices__notes li{padding:6px 0;border:0;line-height:1.45}
 .ptable{width:100%;border-collapse:collapse;text-align:left}
 .ptable th,.ptable td{padding:14px 16px 14px 0;border-top:1px solid var(--line);vertical-align:top;font-weight:400}
@@ -401,7 +403,7 @@ h3{font-size:22px;font-weight:600;letter-spacing:-.01em;line-height:1.25}
 .cookie div{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}
 .cookie .btn{min-height:44px;padding:8px 18px;font-size:16px}
 
-@media (max-width:1360px){
+@media (max-width:1420px){
   .top__msg{display:none}
 }
 @media (max-width:1280px){
@@ -436,8 +438,6 @@ h3{font-size:22px;font-weight:600;letter-spacing:-.01em;line-height:1.25}
   .tiles--lead .tile:first-child{grid-area:1/1/2/3}
   .tiles--lead .tile:first-child .zoom{flex:none}
   .tiles--lead .tile:first-child img{position:static;height:auto;aspect-ratio:2/1}
-  .prices{grid-template-columns:minmax(0,1fr)}
-  .prices__notes{grid-column:auto}
   .one__grid,.book,.road,.rules,.terr__in{grid-template-columns:minmax(0,1fr)}
   .terr__in{gap:20px}
   .incl__grid,.incl__grid--3{grid-template-columns:repeat(2,minmax(0,1fr))}

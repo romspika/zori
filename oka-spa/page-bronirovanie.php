@@ -15,7 +15,7 @@ $ok_on   = ok_bnovo_on();
 		<?php else : ?>
 			<p class="head__lead">Укажите даты и&nbsp;телефон: менеджер проверит свободные номера и&nbsp;рассчитает стоимость. Питание и&nbsp;SPA входят в&nbsp;цену.</p>
 		<?php endif; ?>
-		<?php if ( ok_prices()['rows'] ) : ?><a class="more head__more" href="#ceny"><?php echo esc_html( ok_prices()['title'] ); ?><?php echo ok_icon( 'out' ); // phpcs:ignore ?></a><?php endif; ?>
+		<?php if ( ok_prices()['rows'] ) : ?><a class="more head__more" href="<?php echo esc_url( home_url( '/ceny/' ) ); ?>"><?php echo esc_html( ok_prices()['title'] ); ?><?php echo ok_icon( 'out' ); // phpcs:ignore ?></a><?php endif; ?>
 	</div>
 </section>
 <?php if ( $ok_on ) : ?>
@@ -31,28 +31,6 @@ $ok_on   = ok_bnovo_on();
 		<?php if ( ok_mod( 'ok_hours' ) ) : ?><p><?php echo esc_html( ok_mod( 'ok_hours' ) ); ?></p><?php endif; ?>
 		<p><a href="mailto:<?php echo esc_attr( ok_email() ); ?>"><?php echo esc_html( ok_email() ); ?></a></p>
 	</div>
-</section>
-<?php endif; ?>
-<?php $ok_pr = ok_prices(); ?>
-<?php if ( $ok_pr['rows'] ) : ?>
-<section class="wrap prices" id="ceny">
-	<div class="prices__head">
-		<h2><?php echo esc_html( $ok_pr['title'] ); ?></h2>
-		<p>За&nbsp;человека в&nbsp;сутки. Трёхразовое питание и&nbsp;SPA в&nbsp;корпусе уже в&nbsp;цене.</p>
-	</div>
-	<div class="prices__box">
-		<table class="ptable">
-			<thead><tr><th scope="col">Категория</th><?php foreach ( $ok_pr['seasons'] as $x ) : ?><th scope="col"><?php echo esc_html( $x ); ?></th><?php endforeach; ?></tr></thead>
-			<tbody>
-				<?php foreach ( $ok_pr['rows'] as $cat => $vals ) : ?>
-					<?php $ok_n = array_keys( wp_list_filter( ok_rooms(), array( 'cat' => $cat ) ) ); ?>
-					<tr><th scope="row"><?php echo esc_html( $cat ); ?><span><?php echo esc_html( count( $ok_n ) > 3 ? count( $ok_n ) . ' номеров' : ( count( $ok_n ) > 1 ? 'Номера ' : 'Номер ' ) . implode( ' и ', $ok_n ) ); ?></span></th><?php foreach ( $vals as $i => $v ) : ?><td data-s="<?php echo esc_attr( $ok_pr['seasons'][ $i ] ); ?>"><?php echo esc_html( ok_rub( $v ) ); ?></td><?php endforeach; ?></tr>
-				<?php endforeach; ?>
-				<?php if ( $ok_pr['extra'] ) : ?><tr class="ptable__extra"><th scope="row">Дополнительное место<span><?php $ok_x = array_keys( wp_list_filter( ok_rooms(), array( 'guests' => 3 ) ) ); echo esc_html( 'На диване, в номерах ' . implode( ', ', array_slice( $ok_x, 0, -1 ) ) . ' и ' . end( $ok_x ) ); ?></span></th><?php foreach ( $ok_pr['extra'] as $i => $v ) : ?><td data-s="<?php echo esc_attr( $ok_pr['seasons'][ $i ] ); ?>"><?php echo esc_html( ok_rub( $v ) ); ?></td><?php endforeach; ?></tr><?php endif; ?>
-			</tbody>
-		</table>
-	</div>
-	<ul class="plain prices__notes"><?php foreach ( $ok_pr['notes'] as $x ) : ?><li><?php ok_e( $x ); ?></li><?php endforeach; ?></ul>
 </section>
 <?php endif; ?>
 <section class="incl"><div class="wrap">

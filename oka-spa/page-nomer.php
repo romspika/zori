@@ -49,7 +49,7 @@ $facts = array(
 				<?php if ( $ok_p ) : ?>
 					<p class="one__price"><?php echo esc_html( $r['price'] ); ?> <small>за&nbsp;человека в&nbsp;сутки, питание и&nbsp;SPA включены</small></p>
 					<dl class="seasons"><?php foreach ( $ok_p as $k => $v ) : ?><div><dt><?php echo esc_html( $k ); ?></dt><dd><?php echo esc_html( ok_rub( $v ) ); ?></dd></div><?php endforeach; ?></dl>
-					<a class="more" href="<?php echo esc_url( home_url( '/bronirovanie/#ceny' ) ); ?>">Все цены и&nbsp;скидки для детей<?php echo ok_icon( 'out' ); // phpcs:ignore ?></a>
+					<a class="more" href="<?php echo esc_url( home_url( '/ceny/' ) ); ?>">Все цены и&nbsp;скидки для детей<?php echo ok_icon( 'out' ); // phpcs:ignore ?></a>
 				<?php else : ?>
 					<p class="one__price"><?php echo ok_bnovo_on() ? 'Цена зависит от дат' : 'Цену на ваши даты подскажет менеджер'; ?></p>
 				<?php endif; ?>

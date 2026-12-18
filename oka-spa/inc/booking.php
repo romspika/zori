@@ -19,7 +19,15 @@ function ok_has_prices() {
 	return ok_bnovo_on() || array_filter( wp_list_pluck( ok_rooms(), 'price' ) );
 }
 function ok_book_label() {
-	return ok_has_prices() ? 'Цены и бронирование' : 'Бронирование';
+	return 'Бронирование';   // цены — отдельная страница /ceny/
+}
+/** Номера списком ссылок: «201 и 301»; больше трёх — «15 номеров» со ссылкой на все номера. */
+function ok_room_links( $nums ) {
+	if ( count( $nums ) > 3 ) {
+		return '<a href="' . esc_url( home_url( '/nomera/' ) ) . '">' . count( $nums ) . ' номеров</a>';
+	}
+	$a = array_map( function ( $n ) { return '<a href="' . esc_url( ok_room_url( $n ) ) . '">' . (int) $n . '</a>'; }, $nums );
+	return ( count( $a ) > 1 ? 'Номера ' : 'Номер ' ) . ( count( $a ) > 1 ? implode( ', ', array_slice( $a, 0, -1 ) ) . ' и ' . end( $a ) : $a[0] );
 }
 function ok_book_url( $room = 0 ) {
 	return home_url( '/bronirovanie/' ) . ( $room ? '?nomer=' . (int) $room : '' );
