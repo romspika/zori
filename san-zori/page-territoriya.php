@@ -112,6 +112,7 @@ $tones   = array( 'tone-green', 'tone-blue', 'tone-forest', 'tone-sky', 'tone-na
 			<?php endforeach; ?>
 		</div>
 		<div class="cta-row"><a class="btn btn--green" href="<?php echo esc_url( home_url( '/chem-zanyatsya/#sport' ) ); ?>">Весь прокат и цены</a></div>
+		<?php get_template_part( 'template-parts/winter-gallery', null, array( 'collection' => 'park' ) ); ?>
 	</div>
 </section>
 

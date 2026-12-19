@@ -11,13 +11,20 @@ $fmt = 'sz_fmt';
 $ny_p            = sz_price_ny();
 $rooms_lite      = $ny_p['rooms_lite'];
 $cottages        = $ny_p['cottages'];
+$evening         = sz_has_img( 'winter-alley' );
 ?>
 
-<section class="hero hero--page" aria-label="Новый год 2027">
-	<div class="hero__img"><?php echo sz_img( 'ny-hero', 'Зимний лес и коттеджи санатория «Касимовские Зори»', true ); // phpcs:ignore ?></div>
+<section class="hero hero--page<?php echo $evening ? ' hero--evening' : ''; ?>" aria-label="Новый год 2027">
+	<div class="hero__img">
+		<?php
+		echo $evening
+			? sz_img( 'winter-alley', 'Заснеженная аллея санатория в свете фонарей', true )
+			: sz_img( 'ny-hero', 'Корпус санатория и заснеженные ели', true );
+		?>
+	</div>
 	<div class="wrap hero__in">
 		<p class="hero__kicker">Новый год 2027 в санатории «Касимовские Зори»</p>
-		<h1>Новый год на Оке</h1>
+		<h1>Новый год на&nbsp;Оке</h1>
 		<p class="hero__lead">Встречайте 2027 год в лесу на берегу Оки: праздничный банкет и шоу-программа, баня на воде, бассейн, лыжи и коньки. Номера, коттеджи для компании и лечебные программы.</p>
 		<div class="hero__facts"><span>31 декабря — 10 января</span><span>Номера, путёвки и коттеджи</span><span>Дети с 3 лет</span></div>
 		<div class="hero__btns">
@@ -87,6 +94,9 @@ $cottages        = $ny_p['cottages'];
 				<?php if ( sz_ny_pdf() ) : ?><a class="btn btn--ghost" href="<?php echo esc_url( sz_ny_pdf() ); ?>" target="_blank" rel="noopener">Новогодняя программа</a><?php endif; ?>
 			</div>
 		</div>
+	</div>
+	<div class="wrap">
+		<?php get_template_part( 'template-parts/winter-gallery', null, array( 'collection' => 'newyear' ) ); ?>
 	</div>
 </section>
 

@@ -73,3 +73,30 @@ function sz_territory_rules() {
 		array( 'Животные', 'Проживание с домашним животным возможно в коттедже, за дополнительную плату. Не оставляйте животное без присмотра в номере и на территории.' ),
 	);
 }
+
+/** Зимние виды. Порядок первых пяти снимков определяет раскладку галереи. */
+function sz_winter_photos( $collection ) {
+	$captions = array(
+		'winter-alley'      => 'Вечерняя аллея с фонарями и скамейками',
+		'winter-tree'       => 'Новогодняя ель у входа в корпус',
+		'winter-deer'       => 'Красный шар на еловой ветке и светящийся олень',
+		'winter-sign'       => 'Светящаяся вывеска «Касимовские Зори» среди заснеженных елей',
+		'winter-fence'      => 'Белые гирлянды на узорной ограде у заснеженных деревьев',
+		'winter-entrance'   => 'Украшенный гирляндами вход в ресторан',
+		'winter-path'       => 'Заснеженная дорожка между рядами белых огней',
+		'winter-bauble'     => 'Ёлочная игрушка на заснеженной ветке',
+		'winter-blue'       => 'Голубые огни вдоль аллеи с берёзами',
+		'winter-restaurant' => 'Вечерняя подсветка ресторана за молодыми елями',
+	);
+	$slots = 'park' === $collection
+		? array( 'alley', 'blue', 'restaurant', 'path', 'fence' )
+		: array( 'tree', 'deer', 'sign', 'fence', 'entrance', 'path', 'bauble', 'alley' );
+	$photos = array();
+	foreach ( $slots as $name ) {
+		$slot = 'winter-' . $name;
+		if ( sz_has_img( $slot ) ) {
+			$photos[ $slot ] = $captions[ $slot ];
+		}
+	}
+	return $photos;
+}

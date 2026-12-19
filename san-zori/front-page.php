@@ -38,8 +38,8 @@ $ny = esc_url( home_url( '/novyj-god/' ) );
 		<div class="ny__box ny__box--poster">
 			<div class="ny__txt">
 				<p class="ny__label">Новый год 2027</p>
-				<h2>Новогодние каникулы на Оке</h2>
-				<p class="ny__dates">31 декабря 2026 — 10 января 2027</p>
+				<h2>Новогодние каникулы на&nbsp;Оке</h2>
+				<p class="ny__dates">31&nbsp;декабря 2026&nbsp;— 10&nbsp;января&nbsp;2027</p>
 				<ul class="ny__list">
 					<li><span>Путёвка «Лайт» с питанием и бассейном</span></li>
 					<li><span>Коттедж для семьи или компании</span></li>
@@ -49,6 +49,12 @@ $ny = esc_url( home_url( '/novyj-god/' ) );
 					<a class="btn btn--sun" href="<?php echo $ny; // phpcs:ignore ?>">Подробнее</a>
 					<?php if ( sz_ny_pdf() ) : ?><a class="btn btn--ghost-light" href="<?php echo esc_url( sz_ny_pdf() ); ?>" target="_blank" rel="noopener">Новогодняя программа</a><?php endif; ?>
 				</div>
+				<?php if ( sz_winter_photos( 'newyear' ) ) : ?>
+					<a class="ny__photos" href="<?php echo esc_url( home_url( '/novyj-god/#zimnie-vechera' ) ); ?>">
+						<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="m3 17 4-4 4 4 5-6 5 5"/></svg>
+						Посмотреть фотографии
+					</a>
+				<?php endif; ?>
 			</div>
 			<a class="ny__media ny__media--poster" href="<?php echo $ny; // phpcs:ignore ?>" aria-label="Новогодние предложения — подробнее"><?php echo sz_img( 'ny-poster', 'Афиша «Новогодние приключения в Касимовских Зорях»: развлекательная программа шоу-дуэта ФМ+1' ); // phpcs:ignore ?></a>
 		</div>

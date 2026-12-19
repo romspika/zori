@@ -41,7 +41,6 @@ $ok_tile = function ( $z, $sizes ) {
 <section class="wrap zones zones--also">
 	<h2 id="bilyard">Бильярд и&nbsp;зона отдыха</h2>
 	<?php echo ok_mosaic( ok_slots( 'bil-' ), 'hall' ); // phpcs:ignore ?>
-	<?php if ( ok_video_by_word( 'холл' ) ) : ?><div class="vbtns"><?php echo ok_video_btn( ok_video_by_word( 'холл' ), 'Видео: холл, бассейн и бильярд' ); // phpcs:ignore ?></div><?php endif; ?>
 </section>
 <section class="wrap zones zones--also">
 	<h2 id="foto">Фото SPA</h2>

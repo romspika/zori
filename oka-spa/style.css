@@ -2,7 +2,7 @@
 Theme Name: Ока SPA
 Theme URI: https://oka-spa-zori.ru/
 Description: Сайт корпуса № 2 санатория «Касимовские Зори»: номера, SPA, бронирование через Bnovo.
-Version: 1.0.10
+Version: 1.0.11
 Requires at least: 6.3
 Requires PHP: 7.4
 Text Domain: oka-spa
@@ -89,7 +89,7 @@ h3{font-size:22px;font-weight:600;letter-spacing:-.01em;line-height:1.25}
 .msgs--row .msg{min-height:44px;font-weight:500}
 .msgs--row .msg:hover span{text-decoration:underline;text-underline-offset:.28em}
 .msgfloat{flex-direction:column;gap:10px}
-.floats{position:fixed;z-index:45;right:18px;bottom:22px;display:flex;flex-direction:column;align-items:center;gap:10px;pointer-events:none}
+.floats{position:fixed;z-index:45;left:18px;bottom:22px;display:flex;flex-direction:column;align-items:center;gap:10px;pointer-events:none}
 .floats>*{pointer-events:auto}
 .up{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:var(--terra);color:#fff6ee;box-shadow:0 0 0 2px #fff6ee,0 5px 12px rgba(48,26,28,.35);opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .2s,transform .2s,visibility 0s .2s,background-color .15s}
 .up.is-on{opacity:1;visibility:visible;transform:none;transition:opacity .2s,transform .2s,visibility 0s,background-color .15s}
@@ -405,9 +405,11 @@ h3{font-size:22px;font-weight:600;letter-spacing:-.01em;line-height:1.25}
 .prose p,.prose ul{margin-bottom:14px}
 .prose ul{list-style:disc;padding-left:1.2em}
 .prose li{margin-bottom:6px}
-.cookie{position:fixed;z-index:60;left:20px;bottom:20px;max-width:520px;padding:22px 24px;border-radius:16px;background:var(--ink);color:#f6e7db;font-size:16px;line-height:1.45;box-shadow:0 14px 36px -10px rgba(0,0,0,.5)}
+.cookie{position:fixed;z-index:60;left:0;right:0;bottom:20px;width:min(560px,calc(100% - 40px));margin-inline:auto;padding:22px 24px;border-radius:16px;background:var(--ink);color:#f6e7db;font-size:16px;line-height:1.45;box-shadow:0 14px 36px -10px rgba(0,0,0,.5)}
 .cookie div{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}
 .cookie .btn{min-height:44px;padding:8px 18px;font-size:16px}
+/* Справа внизу стоит плашка чата Venyoo (около 345 × 70 px): где центр плашки cookie до неё достаёт, поднимаем плашку над ней */
+@media (min-width:901px) and (max-width:1359px){.cookie{bottom:96px}}
 
 @media (max-width:1420px){
   .top__msg{display:none}
@@ -482,14 +484,14 @@ h3{font-size:22px;font-weight:600;letter-spacing:-.01em;line-height:1.25}
   .mos .zoom:first-child{grid-area:1/1/2/3;aspect-ratio:3/2}
   .mos--food{grid-template-columns:repeat(3,minmax(0,1fr))}
   .mos--food .zoom:first-child{grid-area:1/1/2/4}
-  .floats{right:14px;bottom:calc(88px + env(safe-area-inset-bottom))}
+  .floats{left:14px;bottom:calc(88px + env(safe-area-inset-bottom))}
   body.has-cookie .floats{bottom:calc(98px + var(--cookie-h,150px) + env(safe-area-inset-bottom))}
   .place,.place:nth-child(even):not(.place--text){grid-template-columns:minmax(0,1fr)}
   .place:nth-child(even) .place__pic{order:0}
   .mbar{position:fixed;z-index:50;inset:auto 0 0;display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:var(--cream);border-top:1px solid var(--line)}
   .mbar .btn{min-height:54px}
   .mbar .btn--sand{border-color:var(--line)}
-  .cookie{left:12px;right:12px;bottom:calc(86px + env(safe-area-inset-bottom));padding:16px 18px;font-size:15px}
+  .cookie{left:12px;right:12px;width:auto;bottom:calc(86px + env(safe-area-inset-bottom));padding:16px 18px;font-size:15px}
   .cookie div{flex-wrap:nowrap;gap:8px;margin-top:12px}
   .cookie .btn{flex:1 1 0;min-width:0;padding-inline:10px;font-size:15px;line-height:1.2;text-align:center;white-space:normal}
   .foot__btns{margin-left:0}

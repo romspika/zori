@@ -102,11 +102,15 @@
     };
   }
 
-  // Галереи в карточках номеров. Вперёд загружаем один кадр в направлении просмотра.
-  document.querySelectorAll('.room-gallery').forEach(function (gallery) {
+  // Карточки переключают один кадр, зимняя галерея открывает любой снимок из сетки.
+  document.querySelectorAll('.room-gallery, .winter-gallery').forEach(function (gallery) {
     var template = gallery.querySelector('template');
     var frame = gallery.querySelector('.room-gallery__frame');
-    var photos = [frame.firstElementChild].concat(template ? Array.from(template.content.children) : []);
+    var tiles = Array.from(gallery.querySelectorAll('.winter-gallery__photo'));
+    var photos = frame
+      ? [frame.firstElementChild].concat(template ? Array.from(template.content.children) : [])
+      : tiles.map(function (tile) { return tile.querySelector('img'); });
+    var all = gallery.querySelector('.winter-gallery__all');
     var counter = gallery.querySelector('.room-gallery__count');
     var status = gallery.querySelector('.room-gallery__status');
     var opener = gallery.querySelector('.room-gallery__open');
@@ -116,6 +120,7 @@
     var viewerCount = viewer.querySelector('.room-viewer__count');
     var shownIndex = 0;
     var pendingIndex = 0;
+    var returnFocus;
     var swipedOpener = false;
     var ready = [];
 
@@ -135,17 +140,39 @@
       }).catch(function () { /* Если крупный файл недоступен, остаётся фото из карточки. */ });
     }
 
+    function openViewer(trigger, index) {
+      returnFocus = trigger;
+      shownIndex = pendingIndex = index;
+      viewer.showModal();
+      showInViewer(frame ? frame.firstElementChild : photos[index]);
+      if (tiles.length > 1) preload((index + 1) % photos.length);
+    }
+
     if (typeof viewer.showModal === 'function') {
-      opener.hidden = false;
-      opener.addEventListener('click', function (event) {
-        if (swipedOpener && event.detail) {
-          swipedOpener = false;
-          return;
+      if (opener) {
+        opener.hidden = false;
+        opener.addEventListener('click', function (event) {
+          if (swipedOpener && event.detail) {
+            swipedOpener = false;
+            return;
+          }
+          openViewer(opener, shownIndex);
+        });
+      } else {
+        tiles.forEach(function (tile, index) {
+          tile.setAttribute('aria-haspopup', 'dialog');
+          tile.addEventListener('click', function (event) {
+            if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+            event.preventDefault();
+            openViewer(tile, index);
+          });
+        });
+        if (all) {
+          all.hidden = false;
+          all.addEventListener('click', function () { openViewer(all, 0); });
         }
-        pendingIndex = shownIndex;
-        viewer.showModal();
-        showInViewer(frame.firstElementChild);
-      });
+        if (tiles.length >= 5) gallery.classList.add('winter-gallery--mosaic');
+      }
       viewer.querySelector('.room-viewer__close').addEventListener('click', function () { viewer.close(); });
       viewer.addEventListener('click', function (event) {
         if (event.target === viewer) viewer.close();
@@ -153,7 +180,7 @@
       viewer.addEventListener('close', function () {
         if (viewer.open) return;
         stage.replaceChildren();
-        opener.focus({ preventScroll: true });
+        if (returnFocus) returnFocus.focus({ preventScroll: true });
       });
     }
 
@@ -162,7 +189,7 @@
     function prepare(index) {
       if (ready[index]) return ready[index];
       // Внутри template изображения не загружаются. Копируем только выбранный кадр.
-      var photo = index === 0 ? photos[0] : document.importNode(photos[index], true);
+      var photo = frame && index > 0 ? document.importNode(photos[index], true) : photos[index];
       photo.loading = 'eager';
       ready[index] = roomPhotoLoaded(photo).then(function () { return photo; }).catch(function (error) {
         delete ready[index];
@@ -175,7 +202,7 @@
       prepare(index).catch(function () { /* При выборе кадра повторим попытку. */ });
     }
 
-    if ('IntersectionObserver' in window) {
+    if (frame && 'IntersectionObserver' in window) {
       var observer = new IntersectionObserver(function (entries) {
         if (entries[0].isIntersecting) {
           preload(1);
@@ -183,7 +210,7 @@
         }
       }, { rootMargin: '160px' });
       observer.observe(gallery);
-    } else {
+    } else if (frame) {
       preload(1);
     }
 
@@ -193,13 +220,17 @@
       prepare(target).then(function (photo) {
         if (target !== pendingIndex) return;
         shownIndex = target;
-        showRoomPhoto(frame, photo);
-        counter.textContent = (target + 1) + ' / ' + photos.length;
-        status.textContent = 'Фото ' + (target + 1) + ' из ' + photos.length + '. ' + photo.alt;
+        if (frame) {
+          showRoomPhoto(frame, photo);
+          counter.textContent = (target + 1) + ' / ' + photos.length;
+          status.textContent = 'Фото ' + (target + 1) + ' из ' + photos.length + '. ' + photo.alt;
+        } else if (!viewer.open) {
+          return;
+        }
         if (viewer.open) showInViewer(photo);
         preload((target + step + photos.length) % photos.length);
       }).catch(function () {
-        if (target === pendingIndex) {
+        if (target === pendingIndex && (viewer.open || status)) {
           (viewer.open ? caption : status).textContent = 'Не удалось загрузить фото. Можно листать дальше.';
         }
       });
@@ -212,12 +243,14 @@
       button.addEventListener('click', function () { move(1); });
     });
     gallery.addEventListener('keydown', function (event) {
+      if (!frame && !viewer.open) return;
       if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
       event.preventDefault();
       move(event.key === 'ArrowLeft' ? -1 : 1);
     });
 
-    [opener.hidden ? frame : opener, stage].forEach(function (surface) {
+    var surfaces = frame ? [opener.hidden ? frame : opener, stage] : [stage];
+    surfaces.forEach(function (surface) {
       var start;
       surface.addEventListener('pointerdown', function () { swipedOpener = false; });
       surface.addEventListener('touchstart', function (event) {
@@ -236,8 +269,24 @@
         start = null;
       }, { passive: true });
     });
-    gallery.querySelector('.room-gallery__controls').hidden = false;
+    if (frame) gallery.querySelector('.room-gallery__controls').hidden = false;
   });
+
+  // После подстановки шрифтов высота афиши и текста над галереей может измениться.
+  if (location.hash === '#zimnie-vechera' && document.fonts) {
+    var winterSection = document.getElementById('zimnie-vechera');
+    if (winterSection) {
+      window.addEventListener('load', function () {
+        document.fonts.ready.then(function () {
+          if (location.hash !== '#zimnie-vechera') return;
+          var top = winterSection.getBoundingClientRect().top;
+          if (top > 0 && top < window.innerHeight / 2) {
+            winterSection.scrollIntoView({ block: 'start', behavior: 'instant' });
+          }
+        });
+      }, { once: true });
+    }
+  }
 
   // Фильтр коттеджей по числу гостей (страница «Проживание»).
   var cf = document.getElementById('cot-filter');

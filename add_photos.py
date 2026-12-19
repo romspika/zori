@@ -42,7 +42,7 @@ def main() -> int:
                 continue
             im = ImageOps.exif_transpose(Image.open(src)).convert("RGB")
             max_w = int(row["max_width"])
-            if row["slot"].startswith(("room-", "cottage-")):
+            if row["slot"].startswith(("room-", "cottage-", "winter-")):
                 large_file = img_dir / "large" / f'{row["slot"]}.jpg'
                 if im.width > max_w:
                     large_file.parent.mkdir(exist_ok=True)
