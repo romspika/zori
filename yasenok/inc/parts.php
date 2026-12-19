@@ -40,31 +40,76 @@ function ys_icon( $name, $size = 20 ) {
 }
 
 /* ---------- Фото ---------- */
-/** Размеры фото в assets/img: имя => [ширина, высота, ширина малой копии]. Малая копия — «имя-s.webp». */
-function ys_img_sizes() {
-	static $s = null;
-	if ( null === $s ) {
-		$s = include get_theme_file_path( 'inc/img-sizes.php' );
+/**
+ * Таблица фото — inc/photos.csv (слот, источник, подпись). Файлы кладёт build_yasenok.py в assets/img/:
+ * «слот.webp» (до 960 px) и «слот-l.webp» (до 1600 px). Нет файла — фото просто не показывается.
+ */
+function ys_photo_alts() {
+	static $a = null;
+	if ( null === $a ) {
+		$a = array();
+		$f = fopen( get_theme_file_path( 'inc/photos.csv' ), 'r' ); // phpcs:ignore WordPress.WP.AlternativeFunctions
+		while ( $f && false !== ( $row = fgetcsv( $f, 0, ',', '"', '' ) ) ) {
+			if ( 'slot' !== $row[0] && isset( $row[2] ) ) {
+				$a[ $row[0] ] = $row[2];
+			}
+		}
+		if ( $f ) {
+			fclose( $f ); // phpcs:ignore WordPress.WP.AlternativeFunctions
+		}
 	}
-	return $s;
+	return $a;
 }
-function ys_img_url( $name, $small = false ) {
-	return get_theme_file_uri( 'assets/img/' . $name . ( $small ? '-s' : '' ) . '.webp' );
+function ys_has_photo( $slot ) {
+	return '' !== (string) $slot && file_exists( get_theme_file_path( 'assets/img/' . $slot . '.webp' ) );
+}
+/** Подпись слота из таблицы. */
+function ys_alt( $slot ) {
+	$a = ys_photo_alts();
+	return $a[ $slot ] ?? '';
+}
+/** Первый слот из списка, для которого есть файл: ys_pick( 'perehod', 'korpus' ). */
+function ys_pick( ...$slots ) {
+	foreach ( $slots as $s ) {
+		if ( ys_has_photo( $s ) ) {
+			return $s;
+		}
+	}
+	return '';
+}
+/** Только слоты с файлами, порядок сохраняется. */
+function ys_existing( $slots ) {
+	return array_values( array_filter( $slots, 'ys_has_photo' ) );
+}
+/** Адрес файла с меткой версии или пустая строка. $large — копия до 1600 px. */
+function ys_img_url( $slot, $large = false ) {
+	$rel = 'assets/img/' . $slot . ( $large ? '-l' : '' ) . '.webp';
+	$p   = get_theme_file_path( $rel );
+	if ( $large && ! file_exists( $p ) ) {
+		return ys_img_url( $slot );
+	}
+	return file_exists( $p ) ? get_theme_file_uri( $rel ) . '?v=' . filemtime( $p ) : '';
 }
 /** <img> с двумя размерами. $sizes — подсказка браузеру, какой ширины будет фото. */
-function ys_img( $name, $alt, $sizes = '(max-width: 760px) 100vw, 50vw', $eager = false ) {
-	$all = ys_img_sizes();
-	if ( ! isset( $all[ $name ] ) ) {
+function ys_img( $slot, $alt = null, $sizes = '(max-width: 760px) 100vw, 50vw', $eager = false ) {
+	if ( ! ys_has_photo( $slot ) ) {
 		return '';
 	}
-	list( $w, $h, $sw ) = $all[ $name ];
-	return '<img src="' . esc_url( ys_img_url( $name, true ) ) . '" srcset="' . esc_url( ys_img_url( $name, true ) ) . ' ' . (int) $sw . 'w, ' . esc_url( ys_img_url( $name ) ) . ' ' . (int) $w . 'w" sizes="' . esc_attr( $sizes ) . '" width="' . (int) $w . '" height="' . (int) $h . '" alt="' . esc_attr( $alt ) . '"' . ( $eager ? ' fetchpriority="high"' : ' loading="lazy"' ) . ' decoding="async">';
+	$s   = getimagesize( get_theme_file_path( 'assets/img/' . $slot . '.webp' ) );
+	$lp  = get_theme_file_path( 'assets/img/' . $slot . '-l.webp' );
+	$l   = file_exists( $lp ) ? getimagesize( $lp ) : null;
+	$set = ys_img_url( $slot ) . ' ' . $s[0] . 'w' . ( $l && $l[0] > $s[0] ? ', ' . ys_img_url( $slot, true ) . ' ' . $l[0] . 'w' : '' );
+	return '<img src="' . esc_url( ys_img_url( $slot ) ) . '" srcset="' . esc_attr( $set ) . '" sizes="' . esc_attr( $sizes ) . '" width="' . (int) $s[0] . '" height="' . (int) $s[1] . '" alt="' . esc_attr( null !== $alt ? $alt : ys_alt( $slot ) ) . '"' . ( $eager ? ' fetchpriority="high"' : ' loading="lazy"' ) . ' decoding="async">';
 }
-/** Фото «полароидом»: белая рамка, скотч, подпись от руки. Нажатие открывает крупно. */
-function ys_polaroid( $name, $caption, $tape = 'yellow', $tilt = 'l' ) {
+/** Фото «полароидом»: белая рамка, скотч, подпись от руки. Нажатие открывает крупно. Нет фото — пусто. */
+function ys_polaroid( $slot, $caption = null, $tape = 'yellow', $tilt = 'l' ) {
+	if ( ! ys_has_photo( $slot ) ) {
+		return '';
+	}
+	$caption = null !== $caption ? $caption : ys_alt( $slot );
 	return '<figure class="pola pola--' . esc_attr( $tilt ) . '"><span class="pola__tape pola__tape--' . esc_attr( $tape ) . '" aria-hidden="true"></span>'
-		. '<a class="pola__pic" href="' . esc_url( ys_img_url( $name ) ) . '" data-zoom="' . esc_attr( $caption ) . '">' . ys_img( $name, $caption, '(max-width: 760px) 92vw, 46vw' ) . '</a>'
-		. '<figcaption>' . esc_html( $caption ) . '</figcaption></figure>';
+		. '<a class="pola__pic" href="' . esc_url( ys_img_url( $slot, true ) ) . '" data-zoom="' . esc_attr( $caption ) . '">' . ys_img( $slot, $caption, '(max-width: 760px) 92vw, 46vw' ) . '</a>'
+		. '<figcaption>' . esc_html( ys_nb( $caption ) ) . '</figcaption></figure>';
 }
 
 /* ---------- Заголовки ---------- */
@@ -126,7 +171,7 @@ function ys_tip( $key, $side = 'l' ) {
 	if ( ! $text || ! ys_tips_on() ) {
 		return '';
 	}
-	return '<aside class="tip tip--' . esc_attr( $side ) . '" aria-label="Подсказка" data-tip><img class="tip__boy" src="' . esc_url( get_theme_file_uri( 'assets/img/yasenok-boy.webp' ) ) . '" width="157" height="320" alt="" loading="lazy" decoding="async"><p class="tip__say">' . esc_html( ys_nb( $text ) ) . '</p></aside>';
+	return '<aside class="tip tip--' . esc_attr( $side ) . '" aria-label="Подсказка" data-tip><img class="tip__boy" src="' . esc_url( get_theme_file_uri( 'assets/brand/yasenok-boy.webp' ) ) . '" width="157" height="320" alt="" loading="lazy" decoding="async"><p class="tip__say">' . esc_html( ys_nb( $text ) ) . '</p></aside>';
 }
 
 /* ---------- Смены и цены ---------- */
@@ -201,7 +246,7 @@ function ys_scheme() {
 function ys_route_block( $title = 'Как добраться' ) {
 	return '<section class="route wrap" id="doroga"><div class="route__card"><div class="route__text">' . ys_title( $title )
 		. '<p class="route__addr">' . esc_html( ys_nb( ys_mod( 'ys_address' ) ) ) . '</p>'
-		. '<p class="route__note">Село Ясенок — в 8&nbsp;км к северо-западу от Ухолова.</p>'
+		. '<p class="route__note">' . esc_html( ys_nb( '120 км от Рязани и 350 км от Москвы, 8 км к северо-западу от Ухолова.' ) ) . '</p>'
 		. '<a class="btn btn--orange" href="' . esc_url( ys_map_link() ) . '" target="_blank" rel="noopener">Построить маршрут ' . ys_icon( 'out', 18 ) . '</a></div>'
 		. '<div class="route__map">' . ys_scheme() . '</div></div></section>';
 }
@@ -222,7 +267,7 @@ function ys_cta_block( $title = 'Едете группой?', $text = '' ) {
 				</div>
 			</div>
 			<div class="cta__pic" aria-hidden="true">
-				<img src="<?php echo esc_url( get_theme_file_uri( 'assets/img/cta-boy.webp' ) ); ?>" width="760" height="593" alt="" loading="lazy" decoding="async">
+				<img src="<?php echo esc_url( get_theme_file_uri( 'assets/brand/cta-boy.webp' ) ); ?>" width="760" height="593" alt="" loading="lazy" decoding="async">
 			</div>
 		</div>
 	</section>
@@ -273,6 +318,9 @@ function ys_split( $pola, $body, $flip = false, $id = '' ) {
 function ys_cards( $items, $label = 'Фото лагеря' ) {
 	$h = '<div class="cards" data-slider><div class="cards__track" data-track tabindex="0" role="region" aria-label="' . esc_attr( $label ) . '">';
 	foreach ( $items as $c ) {
+		if ( ! ys_has_photo( $c[0] ) ) {
+			continue;
+		}
 		$h .= '<a class="card" href="' . esc_url( $c[2] ) . '">' . ys_img( $c[0], $c[1], '(max-width: 760px) 80vw, 31vw' ) . '<span class="card__cap">' . esc_html( ys_nb( $c[1] ) ) . '<i>' . ys_icon( 'next', 18 ) . '</i></span></a>';
 	}
 	return $h . '</div></div>';
@@ -281,13 +329,21 @@ function ys_cards( $items, $label = 'Фото лагеря' ) {
 function ys_arrows() {
 	return '<div class="arrows" data-arrows hidden><button type="button" data-step="-1" aria-label="Назад">' . ys_icon( 'prev', 22 ) . '</button><button type="button" data-step="1" aria-label="Вперёд">' . ys_icon( 'next', 22 ) . '</button></div>';
 }
-/** Фотогалерея: фото открываются крупно. $items: [фото, подпись]. */
-function ys_gallery( $items ) {
-	$h = '<div class="gal" data-slider><div class="gal__track" data-track tabindex="0" role="region" aria-label="Фотогалерея лагеря" data-zoom-group>';
-	foreach ( $items as $c ) {
-		$h .= '<a class="gal__item" href="' . esc_url( ys_img_url( $c[0] ) ) . '" data-zoom="' . esc_attr( $c[1] ) . '">' . ys_img( $c[0], $c[1], '(max-width: 760px) 80vw, 40vw' ) . '</a>';
+/** Фотогалерея: фото открываются крупно. $slots — слоты (подписи из таблицы) или пары [слот, подпись]. */
+function ys_gallery( $slots, $label = 'Фотогалерея лагеря' ) {
+	$h = '';
+	foreach ( $slots as $c ) {
+		list( $slot, $cap ) = is_array( $c ) ? $c : array( $c, ys_alt( $c ) );
+		if ( ys_has_photo( $slot ) ) {
+			$h .= '<a class="gal__item" href="' . esc_url( ys_img_url( $slot, true ) ) . '" data-zoom="' . esc_attr( $cap ) . '">' . ys_img( $slot, $cap, '(max-width: 760px) 80vw, 40vw' ) . '</a>';
+		}
 	}
-	return $h . '</div></div>';
+	return $h ? '<div class="gal" data-slider><div class="gal__track" data-track tabindex="0" role="region" aria-label="' . esc_attr( $label ) . '" data-zoom-group>' . $h . '</div></div>' : '';
+}
+/** Галерея с заголовком и стрелками; если фото нет ни одного — ничего. */
+function ys_gallery_block( $title, $slots, $id = 'foto' ) {
+	$g = ys_gallery( $slots, $title );
+	return $g ? '<section class="gallery wrap" id="' . esc_attr( $id ) . '"><div class="head-row">' . ys_title( $title, array( 'rays' => true ) ) . ys_arrows() . '</div>' . $g . '</section>' : '';
 }
 /** Окно просмотра фото крупно. */
 function ys_viewer() {

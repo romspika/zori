@@ -139,6 +139,8 @@ echo ys_split( '<div data-zoom-group>' . ys_polaroid( 'stolovaya', 'Наша с�
 	<?php echo ys_included_block(); // phpcs:ignore ?>
 </section>
 
+<?php echo ys_gallery_block( 'Фотогалерея лагеря', array( 'sad', 'besedka', 'alleya', 'fontan', 'cvety', 'territoriya', 'bassejn-2', 'trenazher', 'stolovaya-2', 'korpus-3' ) ); // phpcs:ignore ?>
+
 <section class="faq-wrap wrap" id="voprosy">
 	<?php echo ys_title( 'Частые вопросы', array( 'rays' => true ) ); // phpcs:ignore ?>
 	<?php echo ys_faq_block(); // phpcs:ignore ?>

@@ -1,0 +1,26 @@
+slot,source,alt,where
+hero,kit:hero.jpg,Дети на территории лагеря «Ясенок» у фонтана,"Главная, первый экран (картинка из макета)"
+korpus,y:images/photos/house-19.jpg|kit:korpus.jpg,Спальный корпус и фонтан,"Главная (вступление), «О лагере», «Проживание и питание»"
+dvorik,y:images/photos/house-12.jpg|kit:dvorik.jpg,Двор с фонтаном,"Главная (вступление), «Территория», галереи"
+fontan,y:images/photos/house-02.jpg,Фонтан у спального корпуса,Галереи
+korpus-2,y:images/photos/house-04.jpg,Корпус среди деревьев,"«Для групп», первый экран"
+korpus-3,y:images/photos/house-17.jpg,Спальный корпус,Галереи
+territoriya,y:images/photos/house-09.jpg,Территория санатория,"«Смены и цены», первый экран; галереи"
+alleya,y:images/photos/house-18.jpg,Аллея в парке,"«Территория», галереи"
+sad,y:images/photos/house-21.jpg,Яблоневый сад,"«Территория», галереи"
+sad-2,y:images/photos/house-20.jpg,Яблони у корпуса,Галереи
+besedka,y:images/photos/house-22.jpg,Беседка в парке,"«Территория», галереи"
+cvety,y:images/photos/house-16.jpg,Цветники у корпуса,Галереи
+perehod,y:images/header.jpg,Корпуса соединены тёплым переходом,"«Безопасность и медицина», первый экран"
+bassejn,y:images/medical/001.jpg|y:images/photos/house-23.jpg|kit:bassejn.jpg,Крытый бассейн 18 × 6 м,"Главная, «Бассейн и хамам»"
+bassejn-2,"y:images/section3.jpg;crop:0,0,1,0.95|y:images/photos/poor01.jpg;crop:0,0,1,0.86",Бассейн,«Бассейн и хамам»
+hamam,"y:images/section5.jpg;crop:0,0,1,0.95|y:images/photos/poor02.jpg;crop:0,0,1,0.86",Хамам,«Бассейн и хамам»
+trenazher,y:images/medical/002.jpg,Тренажёрный зал,"«Бассейн и хамам», «Программа»"
+nomer,y:images/rooms/double_comfort.jpg|kit:nomer.jpg,Номер на двоих,"Главная, «Проживание и питание»"
+nomer-2,y:images/rooms/double_budget.jpg,Двухместный номер,«Проживание и питание»
+nomer-3,y:images/rooms/triple_budget.jpg,Трёхместный номер,«Проживание и питание»
+stolovaya,y:images/photos/hall02.jpg|kit:stolovaya.jpg,Наша столовая,"Главная, «Проживание и питание»"
+stolovaya-2,y:images/photos/hall01.jpg,Столовая: линия раздачи,«Проживание и питание»
+pena,kit:pena.jpg,Пенная вечеринка,"Главная (досуг), «Программа»"
+shou,kit:shou.jpg,Дискотека и шоу-программа,"Главная (досуг), «Программа»"
+master,kit:master.jpg,Творческий мастер-класс,"Главная (досуг), «Программа»"

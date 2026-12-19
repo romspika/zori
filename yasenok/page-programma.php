@@ -18,13 +18,7 @@ echo ys_stats_band( array( array( 'people', 'Педагоги', 'и анимат
 	</div>
 	<?php echo ys_tip( 'fun', 'r' ); // phpcs:ignore ?>
 </section>
-<section class="gallery wrap" id="foto">
-	<div class="head-row">
-		<?php echo ys_title( 'Фотогалерея', array( 'rays' => true ) ); // phpcs:ignore ?>
-		<?php echo ys_arrows(); // phpcs:ignore ?>
-	</div>
-	<?php echo ys_gallery( array( array( 'pena', 'Пенная вечеринка' ), array( 'shou', 'Дискотека и шоу-программа' ), array( 'master', 'Творческий мастер-класс' ) ) ); // phpcs:ignore ?>
-</section>
+<?php echo ys_gallery_block( 'Фотогалерея', array( 'pena', 'shou', 'master', 'trenazher', 'besedka' ) ); // phpcs:ignore ?>
 <?php
 echo ys_cta_block(); // phpcs:ignore
 get_footer();

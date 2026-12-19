@@ -2,7 +2,7 @@
 Theme Name: Ясенок
 Description: Сайт детского лагеря «Ясенок»: тексты и цены по КП 2027, вид — по одобренному макету.
 Author: ИП, для ООО «АРТ-ГРУПП»
-Version: 1.0.0
+Version: 1.0.1
 Requires PHP: 7.4
 Text Domain: yasenok
 */
@@ -444,7 +444,8 @@ main > .phero { margin-bottom: 0; }
 	.phero__sun { left: -10px; top: -30px; }
 	.phero + .band { margin-top: -40px; }
 }
-.text-block { max-width: 980px; }
+.text-block > * { max-width: 900px; }
+.text-block > .tip { max-width: 440px; }
 .steps-ys { list-style: none; margin: 10px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
 .steps-ys li { padding: 26px 24px; background: #fff; border: 1.5px solid var(--line); border-radius: var(--r); }
 .steps-ys b { display: grid; place-items: center; width: 46px; height: 46px; margin-bottom: 14px; border-radius: 50%; background: linear-gradient(180deg, var(--orange2), var(--orange)); color: #fff; font: 900 21px var(--f-head); }

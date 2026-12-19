@@ -117,7 +117,12 @@ function ys_cookie_text() {
 	}
 	return 'На сайте работает онлайн-чат Venyoo: в нём можно задать вопрос прямо на сайте. Сервис может использовать cookie.';
 }
-/** Яндекс Карты: поиск по адресу (там же кнопка «Маршрут»). */
+/** Координаты санатория (со старого сайта лагеря): широта, долгота. */
+function ys_geo() {
+	return array( 53.820763, 40.378032 );
+}
+/** Яндекс Карты: маршрут до санатория (откуда — посетитель выберет сам или возьмётся его местоположение). */
 function ys_map_link() {
-	return 'https://yandex.ru/maps/?text=' . rawurlencode( ys_mod( 'ys_address' ) );
+	list( $lat, $lon ) = ys_geo();
+	return 'https://yandex.ru/maps/?rtext=~' . $lat . '%2C' . $lon . '&rtt=auto';
 }

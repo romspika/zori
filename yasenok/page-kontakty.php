@@ -11,6 +11,11 @@ echo ys_page_head( 'Контакты' ); // phpcs:ignore
 	<?php endif; ?>
 </section>
 <?php echo ys_route_block(); // phpcs:ignore ?>
+<section class="wrap text-block">
+	<h2 class="req__t">Общественным транспортом</h2>
+	<p><?php ys_e( 'От Москвы до Рязани — электричкой или автобусом от станции метро «Выхино». Из Рязани — автобусами Рязань — Ухолово, Рязань — Сараи или Рязань — Максы до села Ясенок.' ); ?></p>
+	<p><?php ys_e( 'Организованные группы приезжают на трансфере — он входит в стоимость путёвки.' ); ?></p>
+</section>
 <section class="wrap text-block req">
 	<h2 class="req__t">Реквизиты</h2>
 	<p><?php echo esc_html( ys_company_line( true ) ); ?></p>

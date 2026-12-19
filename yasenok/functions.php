@@ -8,7 +8,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'YS_VER', '1.0.0' );
+define( 'YS_VER', '1.0.1' );
 
 require_once get_theme_file_path( 'inc/settings.php' );
 require_once get_theme_file_path( 'inc/data.php' );
@@ -49,7 +49,7 @@ function ys_pages() {
 		'o-lagere'              => array( 'О лагере', 'Детский лагерь «Ясенок» в Рязанской области: отдых для организованных групп детей круглый год. Проживание, 5-разовое питание, бассейн, медпост и программа досуга на одной охраняемой территории.', '' ),
 		'prozhivanie-i-pitanie' => array( 'Проживание и питание', 'Номера на 2, 3, 4, 6 и 8 человек со всеми удобствами, кондиционером, телевизором и Wi‑Fi. Столовая на 200 мест в спальном корпусе, питание 5 раз в день.', 'o-lagere' ),
 		'bassejn'               => array( 'Бассейн и хамам', 'Крытый бассейн 18 × 6 м и хамам в детском лагере «Ясенок» уже включены в стоимость путёвки. Есть тренажёрный зал.', 'o-lagere' ),
-		'territoriya'           => array( 'Территория', 'Территория 4 га в селе Ясенок Ухоловского района Рязанской области: фонтан, парк, яблоневый сад, пруд, летняя веранда и беседки. Огорожена и охраняется круглосуточно.', 'o-lagere' ),
+		'territoriya'           => array( 'Территория', 'Территория 3 га в селе Ясенок Ухоловского района Рязанской области: фонтан, парк, яблоневый сад, пруд, летняя веранда и беседки. Огорожена и охраняется круглосуточно.', 'o-lagere' ),
 		'bezopasnost'           => array( 'Безопасность и медицина', 'Территория лагеря «Ясенок» огорожена, охрана и видеонаблюдение круглосуточно. Медкабинет и медицинский пост 24/7, тёплый переход в лечебный корпус.', 'o-lagere' ),
 		'programma'             => array( 'Программа и досуг', 'Педагоги и аниматоры лагеря «Ясенок»: творческие и кулинарные мастер-классы, пенные вечеринки, бумажные шоу, фотосессии. Тренажёрный зал, летняя веранда, беседки.', '' ),
 		'smeny-i-ceny'          => array( 'Смены и цены 2027', 'Лето 2027 в детском лагере «Ясенок»: 7 смен с 31 мая по 29 августа. Путёвка на 14 дней — от ' . $from . ', короткая смена на 7 дней. Что входит в стоимость.', '' ),
@@ -149,9 +149,9 @@ add_action( 'wp_head', function () {
 		echo '<link rel="preload" href="' . esc_url( get_theme_file_uri( 'assets/fonts/' . $f . '.woff2' ) ) . '" as="font" type="font/woff2" crossorigin>' . "\n";
 	}
 	if ( ! has_site_icon() ) {
-		echo '<link rel="icon" href="' . esc_url( get_theme_file_uri( 'assets/img/icon-32.png' ) ) . '" sizes="32x32">' . "\n";
-		echo '<link rel="icon" href="' . esc_url( get_theme_file_uri( 'assets/img/icon-512.png' ) ) . '" sizes="512x512">' . "\n";
-		echo '<link rel="apple-touch-icon" href="' . esc_url( get_theme_file_uri( 'assets/img/icon-180.png' ) ) . '">' . "\n";
+		echo '<link rel="icon" href="' . esc_url( get_theme_file_uri( 'assets/brand/icon-32.png' ) ) . '" sizes="32x32">' . "\n";
+		echo '<link rel="icon" href="' . esc_url( get_theme_file_uri( 'assets/brand/icon-512.png' ) ) . '" sizes="512x512">' . "\n";
+		echo '<link rel="apple-touch-icon" href="' . esc_url( get_theme_file_uri( 'assets/brand/icon-180.png' ) ) . '">' . "\n";
 	}
 }, 1 );
 
@@ -168,9 +168,9 @@ add_action( 'wp_head', function () {
 		'telephone' => ys_phone(),
 		'email'     => ys_email(),
 		'image'     => ys_img_url( 'hero' ),
-		'logo'      => get_theme_file_uri( 'assets/img/logo-full.jpg' ),
+		'logo'      => get_theme_file_uri( 'assets/brand/logo-full.jpg' ),
 		'address'   => array( '@type' => 'PostalAddress', 'postalCode' => '391911', 'addressRegion' => 'Рязанская область', 'addressLocality' => 'село Ясенок', 'streetAddress' => 'улица Однодворцы, 38', 'addressCountry' => 'RU' ),
-		'geo'       => array( '@type' => 'GeoCoordinates', 'latitude' => 53.8197, 'longitude' => 40.3794 ),
+		'geo'       => array( '@type' => 'GeoCoordinates', 'latitude' => ys_geo()[0], 'longitude' => ys_geo()[1] ),
 	);
 	echo '<script type="application/ld+json">' . wp_json_encode( $ld, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES ) . '</script>' . "\n"; // phpcs:ignore
 }, 6 );
