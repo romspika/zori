@@ -90,7 +90,8 @@ function ok_chat_hook( WP_REST_Request $r ) {
 		'Телефон'  => $phone,
 		'E-mail'   => $email,
 		'Вопрос'   => $text,
-		'Город'    => $get( 'geo_city' ) ? $get( 'geo_city' ) : $get( 'region' ),
+		// region — город, который гость сам написал в чате; geo_city — город по IP, он часто неточный.
+		'Город'    => $get( 'region' ) ? $get( 'region' ) : $get( 'geo_city' ),
 		'Страница' => preg_replace( '/[?#].*$/', '', $page ),
 	);
 	$body = array();
