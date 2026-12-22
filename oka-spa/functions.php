@@ -6,7 +6,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'OK_VER', '1.0.13' );
+define( 'OK_VER', '1.0.14' );
 
 require_once get_theme_file_path( 'inc/rooms-data.php' );
 require_once get_theme_file_path( 'inc/stay-data.php' );
@@ -14,6 +14,7 @@ require_once get_theme_file_path( 'inc/photos.php' );
 require_once get_theme_file_path( 'inc/settings.php' );
 require_once get_theme_file_path( 'inc/booking.php' );
 require_once get_theme_file_path( 'inc/leads.php' );
+require_once get_theme_file_path( 'inc/chat.php' );
 require_once get_theme_file_path( 'inc/legal.php' );
 
 /* ---------- Основа ---------- */

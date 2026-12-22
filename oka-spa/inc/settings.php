@@ -11,6 +11,7 @@ function ok_fields() {
 		'ok_phone'    => array( 'Телефон', '+7 (495) 085-98-30', 'text' ),
 		'ok_email'    => array( 'Почта, которую видят посетители (подвал, «Контакты», политика)', 'oka-spa-zori@bk.ru', 'email' ),
 		'ok_amo_email' => array( 'amoCRM: адрес источника «Автообработка писем» для заявок с форм сайта. Пусто — заявки в amoCRM не отправляются', '', 'text' ),
+		'ok_amo_chat_email' => array( 'amoCRM: адрес второго источника «Автообработка писем» — для чата Venyoo. Пусто — чат в amoCRM не отправляется', '', 'text' ),
 		'ok_amo_empty' => array( 'amoCRM: что писать в письме, если поле не заполнено', 'blank', 'select', array(
 			'blank' => 'Оставить строку пустой',
 			'skip'  => 'Убрать строку из письма',
@@ -58,7 +59,7 @@ add_action( 'customize_register', function ( $c ) {
 	$ctl = array( 'code' => 'textarea', 'metrika' => 'text', 'venyoo' => 'text' );
 	foreach ( ok_fields() as $id => $f ) {
 		$c->add_setting( $id, array( 'default' => $f[1], 'sanitize_callback' => $san[ $f[2] ] ?? 'sanitize_text_field' ) );
-		$c->add_control( $id, array( 'label' => $f[0], 'section' => 'ok_main', 'type' => $ctl[ $f[2] ] ?? $f[2], 'choices' => $f[3] ?? array() ) );
+		$c->add_control( $id, array( 'label' => $f[0], 'section' => 'ok_main', 'type' => $ctl[ $f[2] ] ?? $f[2], 'choices' => $f[3] ?? array(), 'description' => 'ok_amo_chat_email' === $id ? 'Адрес для Venyoo (Интеграции → Webhook → Адрес скрипта), никому его не показывайте:<br><code style="display:block;margin-top:6px;word-break:break-all;user-select:all">' . esc_html( ok_chat_hook_url() ) . '</code>' : '' ) );
 	}
 } );
 
@@ -99,10 +100,14 @@ function ok_email() {
 function ok_amo_email() {
 	return (string) sanitize_email( ok_mod( 'ok_amo_email' ) );
 }
+/** Адрес парсера amoCRM для чата или пустая строка. */
+function ok_amo_chat_email() {
+	return (string) sanitize_email( ok_mod( 'ok_amo_chat_email' ) );
+}
 /** Кому, кроме amoCRM, отправлять заявку. Без amoCRM и без отдельного адреса — на почту сайта. */
 function ok_lead_emails() {
 	$list = array_filter( array_map( 'sanitize_email', preg_split( '/[\s,;]+/', ok_mod( 'ok_lead_email' ) ) ) );
-	$list = array_values( array_diff( array_unique( $list ), array( ok_amo_email() ) ) );
+	$list = array_values( array_diff( array_unique( $list ), array( ok_amo_email(), ok_amo_chat_email() ) ) );
 	return $list || ok_amo_email() ? $list : array( ok_email() );
 }
 function ok_metrika_id() {

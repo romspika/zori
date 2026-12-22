@@ -102,12 +102,6 @@ function ok_phone_e164( $phone ) {
  * прочерк в поле даты amoCRM превращает в 01.01.1970, поэтому по умолчанию после двоеточия ничего нет.
  */
 function ok_amo_body( $id, $rows, $marks, $page ) {
-	$from = 'прямой заход или не определено';
-	if ( $marks['utm_source'] ) {
-		$from = 'реклама: ' . $marks['utm_source'];
-	} elseif ( $marks['ok_ref'] ) {
-		$from = $marks['ok_ref'];
-	}
 	$out = array(
 		'Номер заявки'    => (string) $id,
 		'Источник'        => 'Форма на сайте',
@@ -121,13 +115,24 @@ function ok_amo_body( $id, $rows, $marks, $page ) {
 		'Номер в корпусе' => $rows['Номер'],
 		'Комментарий'     => $rows['Комментарий'],
 		'Страница'        => preg_replace( '/[?#].*$/', '', $page ),
-		'Откуда пришёл'   => $from,
+		'Откуда пришёл'   => ok_lead_from( $marks ),
 	);
 	foreach ( ok_mark_keys() as $k ) {
 		if ( 'ok_ref' !== $k ) {
 			$out[ $k ] = $marks[ $k ];
 		}
 	}
+	return ok_amo_lines( $out );
+}
+/** «Откуда пришёл»: реклама по utm_source, сайт перехода или прямой заход. */
+function ok_lead_from( $marks ) {
+	if ( $marks['utm_source'] ) {
+		return 'реклама: ' . $marks['utm_source'];
+	}
+	return $marks['ok_ref'] ? $marks['ok_ref'] : 'прямой заход или не определено';
+}
+/** Строки «Подпись: значение» для письма в amoCRM. */
+function ok_amo_lines( $out ) {
 	$lines = array();
 	$empty = ok_mod( 'ok_amo_empty' );
 	foreach ( $out as $k => $v ) {
@@ -140,24 +145,31 @@ function ok_amo_body( $id, $rows, $marks, $page ) {
 	return implode( "\n", $lines );
 }
 
-/** Отправка заявки: в amoCRM и копия людям. Возвращает пометку для списка «Заявки». */
-function ok_send_lead( $id, $body, $amo_body, $phone ) {
+/**
+ * Отправка заявки: в amoCRM и копия людям. Возвращает пометку для списка «Заявки».
+ * $chat — заявка из чата: у неё свой источник в amoCRM, а копию людям присылает сам Venyoo.
+ */
+function ok_send_lead( $id, $body, $amo_body, $phone, $chat = false ) {
 	$head = array( 'Content-Type: text/plain; charset=UTF-8' );
 	$host = preg_replace( '/^www\./', '', (string) wp_parse_url( home_url(), PHP_URL_HOST ) );
 	if ( $host && strtolower( substr( (string) strrchr( ok_email(), '@' ), 1 ) ) === $host ) {
 		$head[] = 'From: Ока SPA <' . ok_email() . '>';
 	}
 	$note = array();
-	$to   = ok_lead_emails();
-	if ( ok_amo_email() ) {
-		$ok     = wp_mail( ok_amo_email(), 'Заявка с сайта Ока SPA', $amo_body, $head );
+	$to   = $chat ? array() : ok_lead_emails();
+	$amo  = $chat ? ok_amo_chat_email() : ok_amo_email();
+	if ( $chat && ! $amo ) {
+		return 'адрес amoCRM для чата не заполнен, письмо не отправлялось';
+	}
+	if ( $amo ) {
+		$ok     = wp_mail( $amo, $chat ? 'Сообщение из чата Ока SPA' : 'Заявка с сайта Ока SPA', $amo_body, $head );
 		$note[] = $ok ? 'amoCRM: отправлено' : 'amoCRM: НЕ отправлено';
 		if ( ! $ok && ! $to ) {
 			$to = array( ok_email() );
 		}
 	}
 	if ( $to ) {
-		$note[] = wp_mail( $to, 'Заявка с сайта Ока SPA: ' . $phone, $body, $head ) ? 'письмо отправлено' : 'письмо НЕ отправлено';
+		$note[] = wp_mail( $to, ( $chat ? 'Чат на сайте Ока SPA: ' : 'Заявка с сайта Ока SPA: ' ) . $phone, $body, $head ) ? 'письмо отправлено' : 'письмо НЕ отправлено';
 	}
 	update_post_meta( $id, '_ok_sent', time() );
 	return implode( '; ', $note );
@@ -293,6 +305,10 @@ add_filter( 'manage_ok_lead_posts_columns', function ( $c ) {
 add_action( 'manage_ok_lead_posts_custom_column', function ( $col, $id ) {
 	if ( 'ok_info' === $col ) {
 		echo nl2br( esc_html( get_post_field( 'post_content', $id ) ) );
+		$raw = (string) get_post_meta( $id, '_ok_raw', true );
+		if ( $raw ) {
+			echo '<details><summary>Всё, что прислал Venyoo</summary>' . nl2br( esc_html( $raw ) ) . '</details>';
+		}
 	} elseif ( 'ok_mail' === $col ) {
 		echo esc_html( get_post_meta( $id, '_ok_mail', true ) );
 	}
