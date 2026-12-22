@@ -235,6 +235,26 @@
   });
 
   /* Формы: выезд позже заезда и метка «заполнено в браузере» против роботов */
+  /* Откуда пришёл посетитель: UTM-метки и сайт перехода. Помним до закрытия вкладки, прикладываем к заявке */
+  var marks = null;
+  try { marks = JSON.parse(sessionStorage.getItem('oka-src')); } catch (e) { /* хранилище закрыто */ }
+  (function () {
+    var fresh = {}, has = false, ref = '';
+    location.search.slice(1).split('&').forEach(function (p) {
+      var i = p.indexOf('='), k = p.slice(0, i);
+      if (!/^utm_(source|medium|campaign|content|term)$/.test(k)) return;
+      try { fresh[k] = decodeURIComponent(p.slice(i + 1).replace(/\+/g, ' ')).slice(0, 200); has = true; } catch (e) { /* битая метка */ }
+    });
+    if (marks && !has) return;
+    var a = document.createElement('a');
+    a.href = document.referrer || location.href;
+    if (a.hostname && a.hostname !== location.hostname) ref = a.hostname;
+    fresh.ok_ref = ref;
+    marks = fresh;
+    try { sessionStorage.setItem('oka-src', JSON.stringify(marks)); } catch (e) { /* метки только на этой странице */ }
+  })();
+  $$('[data-mark]').forEach(function (i) { i.value = marks[i.dataset.mark] || ''; });
+
   $$('[data-lead]').forEach(function (f) {
     linkDates(f.elements.checkin, f.elements.checkout);
     var arm = function () { f.elements.ok_js.value = (f.elements.ok_t.value.split('.')[1] || '').split('').reverse().join(''); };

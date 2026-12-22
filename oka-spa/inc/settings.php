@@ -9,7 +9,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 function ok_fields() {
 	return array(
 		'ok_phone'    => array( 'Телефон', '+7 (495) 085-98-30', 'text' ),
-		'ok_email'    => array( 'Почта на сайте и для заявок', 'oka-spa-zori@bk.ru', 'email' ),
+		'ok_email'    => array( 'Почта, которую видят посетители (подвал, «Контакты», политика)', 'oka-spa-zori@bk.ru', 'email' ),
+		'ok_amo_email' => array( 'amoCRM: адрес источника «Автообработка писем» для заявок с форм сайта. Пусто — заявки в amoCRM не отправляются', '', 'text' ),
+		'ok_lead_email' => array( 'Копия заявок с форм людям: адрес или несколько через запятую. Не указывайте ящик, подключённый к amoCRM, — будут двойные сделки. Пусто — копия не отправляется, а пока не заполнен адрес amoCRM, заявки идут на почту выше', '', 'text' ),
 		'ok_hours'    => array( 'Часы работы отдела бронирования, пусто — не показывать', 'Ежедневно с 9:00 до 21:00', 'text' ),
 		'ok_max'      => array( 'MAX: ссылка на профиль (https://max.ru/u/…), пусто — без MAX', 'https://max.ru/u/f9LHodD0cOLQ0iyLe1uCsH8jj5ft_8vFl9f4Cz6z2IL9Ttn-ICZ_dBJOr1g', 'text' ),
 		'ok_wa'       => array( 'WhatsApp: номер, пусто — без WhatsApp', '+7 977 815-80-79', 'text' ),
@@ -87,6 +89,16 @@ function ok_messenger_links( $size ) {
 }
 function ok_email() {
 	return ok_mod( 'ok_email' );
+}
+/** Адрес парсера amoCRM («Автообработка писем») или пустая строка. */
+function ok_amo_email() {
+	return (string) sanitize_email( ok_mod( 'ok_amo_email' ) );
+}
+/** Кому, кроме amoCRM, отправлять заявку. Без amoCRM и без отдельного адреса — на почту сайта. */
+function ok_lead_emails() {
+	$list = array_filter( array_map( 'sanitize_email', preg_split( '/[\s,;]+/', ok_mod( 'ok_lead_email' ) ) ) );
+	$list = array_values( array_diff( array_unique( $list ), array( ok_amo_email() ) ) );
+	return $list || ok_amo_email() ? $list : array( ok_email() );
 }
 function ok_metrika_id() {
 	return (int) ok_sanitize_metrika( ok_mod( 'ok_metrika' ) );

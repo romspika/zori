@@ -54,6 +54,7 @@ function ok_form( $a = array() ) {
 		<input type="hidden" name="anchor" value="<?php echo esc_attr( $a['anchor'] ); ?>">
 		<input type="hidden" name="ok_t" value="<?php echo esc_attr( ok_form_token() ); ?>">
 		<input type="hidden" name="ok_js" value="">
+		<?php foreach ( ok_mark_keys() as $k ) : ?><input type="hidden" name="<?php echo esc_attr( $k ); ?>" value="" data-mark="<?php echo esc_attr( $k ); ?>"><?php endforeach; ?>
 		<?php wp_referer_field(); ?>
 		<div class="hp" aria-hidden="true"><label>Сайт <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
 		<div class="form__grid">
@@ -79,6 +80,82 @@ function ok_form( $a = array() ) {
 	</form>
 	<?php
 	return ob_get_clean();
+}
+
+/** Метки перехода: UTM и сайт, с которого пришёл посетитель. Заполняет main.js. */
+function ok_mark_keys() {
+	return array( 'utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'ok_ref' );
+}
+
+/** +7XXXXXXXXXX для российских номеров: по телефону amoCRM ищет дубли. Остальные номера — как ввели. */
+function ok_phone_e164( $phone ) {
+	$d = preg_replace( '/\D/', '', $phone );
+	if ( 10 === strlen( $d ) && '+' !== substr( trim( $phone ), 0, 1 ) ) {
+		$d = '7' . $d;
+	}
+	return 11 === strlen( $d ) && preg_match( '/^[78]/', $d ) ? '+7' . substr( $d, 1 ) : $phone;
+}
+
+/**
+ * Письмо для amoCRM. Набор и порядок строк всегда один и тот же, пустые значения — прочерк:
+ * по этим строкам в «Автообработке писем» размечены поля. Меняете строки — заново разметьте письмо в amoCRM.
+ */
+function ok_amo_body( $id, $rows, $marks, $page ) {
+	$from = 'прямой заход или не определено';
+	if ( $marks['utm_source'] ) {
+		$from = 'реклама: ' . $marks['utm_source'];
+	} elseif ( $marks['ok_ref'] ) {
+		$from = $marks['ok_ref'];
+	}
+	$out = array(
+		'Номер заявки'    => (string) $id,
+		'Источник'        => 'Форма на сайте',
+		'Сайт'            => (string) wp_parse_url( home_url(), PHP_URL_HOST ),
+		'Тема'            => $rows['Тема'],
+		'Имя'             => $rows['Имя'] ? $rows['Имя'] : 'Без имени',
+		'Телефон'         => ok_phone_e164( $rows['Телефон'] ),
+		'Заезд'           => $rows['Заезд'],
+		'Выезд'           => $rows['Выезд'],
+		'Гости'           => $rows['Гости'],
+		'Номер в корпусе' => $rows['Номер'],
+		'Комментарий'     => $rows['Комментарий'],
+		'Страница'        => preg_replace( '/[?#].*$/', '', $page ),
+		'Откуда пришёл'   => $from,
+	);
+	foreach ( ok_mark_keys() as $k ) {
+		if ( 'ok_ref' !== $k ) {
+			$out[ $k ] = $marks[ $k ];
+		}
+	}
+	$lines = array();
+	foreach ( $out as $k => $v ) {
+		$v       = trim( preg_replace( '/\s+/u', ' ', (string) $v ) );
+		$lines[] = $k . ': ' . ( '' === $v ? '—' : $v );
+	}
+	return implode( "\n", $lines );
+}
+
+/** Отправка заявки: в amoCRM и копия людям. Возвращает пометку для списка «Заявки». */
+function ok_send_lead( $id, $body, $amo_body, $phone ) {
+	$head = array( 'Content-Type: text/plain; charset=UTF-8' );
+	$host = preg_replace( '/^www\./', '', (string) wp_parse_url( home_url(), PHP_URL_HOST ) );
+	if ( $host && strtolower( substr( (string) strrchr( ok_email(), '@' ), 1 ) ) === $host ) {
+		$head[] = 'From: Ока SPA <' . ok_email() . '>';
+	}
+	$note = array();
+	$to   = ok_lead_emails();
+	if ( ok_amo_email() ) {
+		$ok     = wp_mail( ok_amo_email(), 'Заявка с сайта Ока SPA', $amo_body, $head );
+		$note[] = $ok ? 'amoCRM: отправлено' : 'amoCRM: НЕ отправлено';
+		if ( ! $ok && ! $to ) {
+			$to = array( ok_email() );
+		}
+	}
+	if ( $to ) {
+		$note[] = wp_mail( $to, 'Заявка с сайта Ока SPA: ' . $phone, $body, $head ) ? 'письмо отправлено' : 'письмо НЕ отправлено';
+	}
+	update_post_meta( $id, '_ok_sent', time() );
+	return implode( '; ', $note );
 }
 
 add_action( 'admin_post_nopriv_ok_lead', 'ok_handle_lead' );
@@ -124,7 +201,18 @@ function ok_handle_lead() {
 		'Согласие'    => 'дано ' . wp_date( 'd.m.Y H:i' ),
 		'Страница'    => esc_url_raw( $back ),
 	);
+	$marks = array();
+	foreach ( ok_mark_keys() as $k ) {
+		$marks[ $k ] = mb_substr( $get( $k ), 0, 200 );
+	}
 	// phpcs:enable
+	// Та же заявка второй раз за 10 минут (двойное нажатие, «Назад» и снова «Отправить»): вторую не создаём.
+	$dup = 'ok_dup_' . md5( preg_replace( '/\D/', '', ok_phone_e164( $phone ) ) . '|' . implode( '|', array( $rows['Тема'], $rows['Заезд'], $rows['Выезд'], $rows['Гости'], $rows['Номер'], $rows['Комментарий'] ) ) );
+	if ( get_transient( $dup ) ) {
+		wp_safe_redirect( $ok_url );
+		exit;
+	}
+	set_transient( $dup, 1, 10 * MINUTE_IN_SECONDS );
 	$lines = array();
 	foreach ( array_filter( $rows ) as $k => $v ) {
 		$lines[] = $k . ': ' . $v;
@@ -137,13 +225,17 @@ function ok_handle_lead() {
 		'post_title'   => ( $rows['Имя'] ? $rows['Имя'] : 'Без имени' ) . ', ' . $phone,
 		'post_content' => $body,
 	) );
-	if ( $reasons ) {
-		$note = 'спам: ' . implode( '; ', $reasons ) . '. Письмо не отправлялось';
-	} else {
-		$sent = wp_mail( ok_email(), 'Заявка с сайта Ока SPA: ' . $phone, $body, array( 'Content-Type: text/plain; charset=UTF-8' ) );
-		$note = $sent ? 'письмо отправлено' : 'письмо НЕ отправлено';
+	$id       = is_wp_error( $id ) ? 0 : (int) $id;
+	$amo_body = ok_amo_body( $id, $rows, $marks, $back );
+	if ( $id ) {
+		update_post_meta( $id, '_ok_amo_body', wp_slash( $amo_body ) );
 	}
-	if ( $id && ! is_wp_error( $id ) ) {
+	if ( $reasons ) {
+		$note = 'спам: ' . implode( '; ', $reasons ) . '. Никуда не отправлялось';
+	} else {
+		$note = ok_send_lead( $id, $body, $amo_body, $phone );
+	}
+	if ( $id ) {
 		update_post_meta( $id, '_ok_mail', $note );
 	}
 	wp_safe_redirect( $ok_url );
@@ -191,7 +283,7 @@ add_action( 'ok_spam_cleanup', function () {
 
 /* ---------- Список заявок в админке ---------- */
 add_filter( 'manage_ok_lead_posts_columns', function ( $c ) {
-	return array( 'cb' => $c['cb'], 'title' => 'Имя и телефон', 'ok_info' => 'Заявка', 'ok_mail' => 'Почта', 'date' => 'Дата' );
+	return array( 'cb' => $c['cb'], 'title' => 'Имя и телефон', 'ok_info' => 'Заявка', 'ok_mail' => 'Отправка', 'date' => 'Дата' );
 } );
 add_action( 'manage_ok_lead_posts_custom_column', function ( $col, $id ) {
 	if ( 'ok_info' === $col ) {
@@ -214,7 +306,15 @@ add_action( 'admin_post_ok_lead_status', function () {
 	if ( 'ok_lead' !== get_post_type( $id ) || ! current_user_can( 'edit_post', $id ) ) {
 		wp_die( 'Нет доступа к заявке.' );
 	}
-	wp_update_post( array( 'ID' => $id, 'post_status' => isset( $_GET['to'] ) && 'private' === $_GET['to'] ? 'private' : 'ok_spam' ) );
+	$good = isset( $_GET['to'] ) && 'private' === $_GET['to'];
+	wp_update_post( array( 'ID' => $id, 'post_status' => $good ? 'private' : 'ok_spam' ) );
+	// «Не спам»: заявка ещё не уходила ни в amoCRM, ни на почту — отправляем сейчас, один раз.
+	$amo_body = (string) get_post_meta( $id, '_ok_amo_body', true );
+	if ( $good && $amo_body && ! get_post_meta( $id, '_ok_sent', true ) ) {
+		$body  = (string) get_post_field( 'post_content', $id, 'raw' );
+		$phone = preg_match( '/^Телефон: (.+)$/mu', $body, $m ) ? trim( $m[1] ) : '';
+		update_post_meta( $id, '_ok_mail', 'не спам; ' . ok_send_lead( $id, $body, $amo_body, $phone ) );
+	}
 	wp_safe_redirect( admin_url( 'edit.php?post_type=ok_lead' ) );
 	exit;
 } );
