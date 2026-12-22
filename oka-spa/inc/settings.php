@@ -11,6 +11,11 @@ function ok_fields() {
 		'ok_phone'    => array( 'Телефон', '+7 (495) 085-98-30', 'text' ),
 		'ok_email'    => array( 'Почта, которую видят посетители (подвал, «Контакты», политика)', 'oka-spa-zori@bk.ru', 'email' ),
 		'ok_amo_email' => array( 'amoCRM: адрес источника «Автообработка писем» для заявок с форм сайта. Пусто — заявки в amoCRM не отправляются', '', 'text' ),
+		'ok_amo_empty' => array( 'amoCRM: что писать в письме, если поле не заполнено', 'blank', 'select', array(
+			'blank' => 'Оставить строку пустой',
+			'skip'  => 'Убрать строку из письма',
+			'dash'  => 'Поставить прочерк (даты в amoCRM станут 01.01.1970)',
+		) ),
 		'ok_lead_email' => array( 'Копия заявок с форм людям: адрес или несколько через запятую. Не указывайте ящик, подключённый к amoCRM, — будут двойные сделки. Пусто — копия не отправляется, а пока не заполнен адрес amoCRM, заявки идут на почту выше', '', 'text' ),
 		'ok_hours'    => array( 'Часы работы отдела бронирования, пусто — не показывать', 'Ежедневно с 9:00 до 21:00', 'text' ),
 		'ok_max'      => array( 'MAX: ссылка на профиль (https://max.ru/u/…), пусто — без MAX', 'https://max.ru/u/f9LHodD0cOLQ0iyLe1uCsH8jj5ft_8vFl9f4Cz6z2IL9Ttn-ICZ_dBJOr1g', 'text' ),
@@ -53,7 +58,7 @@ add_action( 'customize_register', function ( $c ) {
 	$ctl = array( 'code' => 'textarea', 'metrika' => 'text', 'venyoo' => 'text' );
 	foreach ( ok_fields() as $id => $f ) {
 		$c->add_setting( $id, array( 'default' => $f[1], 'sanitize_callback' => $san[ $f[2] ] ?? 'sanitize_text_field' ) );
-		$c->add_control( $id, array( 'label' => $f[0], 'section' => 'ok_main', 'type' => $ctl[ $f[2] ] ?? $f[2] ) );
+		$c->add_control( $id, array( 'label' => $f[0], 'section' => 'ok_main', 'type' => $ctl[ $f[2] ] ?? $f[2], 'choices' => $f[3] ?? array() ) );
 	}
 } );
 
