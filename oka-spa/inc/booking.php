@@ -87,10 +87,19 @@ function ok_bnovo_module() {
 	if ( ! $uid ) {
 		return '';
 	}
-	$opt = array( 'html_id' => 'booking_iframe', 'uid' => $uid, 'lang' => 'ru', 'width' => 'auto', 'height' => 'auto', 'rooms' => '', 'IsMobile' => '0', 'scroll_to_rooms' => '0' );
+	// На телефоне внизу закреплена панель «Позвонить / Забронировать» (.mbar, до 900 px): Bnovo ставит свою корзину над ней.
+	$opt = array(
+		'html_id' => 'booking_iframe', 'uid' => $uid, 'lang' => 'ru', 'width' => 'auto', 'height' => 'auto', 'rooms' => '', 'IsMobile' => '0', 'scroll_to_rooms' => '0',
+		'fixed_mobile_header_width' => 900, 'fixed_mobile_footer_width' => 900, 'fixed_mobile_footer_selector' => '.mbar',
+	);
+	// Метки рекламы (utm), с которыми гость пришёл на сайт, тема хранит до закрытия вкладки (oka-src).
+	// Модуль Bnovo берёт их из адреса страницы, поэтому перед запуском дописываем их в адрес.
+	$utm = "try{var m=JSON.parse(sessionStorage.getItem('oka-src'))||{},u=new URL(location.href),c=0;"
+		. "['utm_source','utm_medium','utm_campaign','utm_content','utm_term'].forEach(function(k){if(m[k]&&!u.searchParams.has(k)){u.searchParams.set(k,m[k]);c=1;}});"
+		. "if(c)history.replaceState(history.state,'',u);}catch(e){}";
 	return '<div class="bnovo"><div id="booking_iframe"></div></div>'
 		. '<script src="https://widget.reservationsteps.ru/iframe/library/dist/booking_iframe.js"></script>' // phpcs:ignore WordPress.WP.EnqueuedResources
-		. '<script>if(window.BookingIframe){(new BookingIframe(' . wp_json_encode( $opt ) . ')).init();}</script>'
+		. '<script>' . $utm . 'if(window.BookingIframe){(new BookingIframe(' . wp_json_encode( $opt ) . ')).init();}</script>'
 		. '<p class="bnovo-alt">Модуль не открылся? <a href="' . esc_url( ok_bnovo_link() ) . '" target="_blank" rel="noopener">Откройте его в новой вкладке</a> или позвоните: <a href="' . esc_attr( ok_phone_href() ) . '">' . esc_html( ok_phone() ) . '</a>.</p>';
 }
 
