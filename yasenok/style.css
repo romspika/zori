@@ -2,7 +2,7 @@
 Theme Name: Ясенок
 Description: Сайт детского лагеря «Ясенок»: тексты и цены по КП 2027, вид — по одобренному макету.
 Author: ИП, для ООО «АРТ-ГРУПП»
-Version: 1.0.1
+Version: 1.0.2
 Requires PHP: 7.4
 Text Domain: yasenok
 */
@@ -524,8 +524,11 @@ a.contact:hover { box-shadow: var(--shadow); color: var(--text); }
 @media (max-width: 760px) {
 	.mbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 35; display: grid; grid-template-columns: 1fr 1.4fr; gap: 10px; padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); background: rgba(255, 255, 255, .97); box-shadow: 0 -4px 18px rgba(0, 0, 0, .1); }
 	.mbar .btn { min-height: 48px; padding: 8px 12px; font-size: 15.5px; }
-	.floats { left: 14px; bottom: calc(82px + env(safe-area-inset-bottom)); }
-	.msgfloat .msg img { width: 44px; height: 44px; }
+	.foot__up { display: none; }   /* на телефоне «наверх» — только плавающая кнопка слева */
+	.floats { left: 12px; bottom: calc(80px + env(safe-area-inset-bottom)); gap: 8px; }
+	.msgfloat .msg img { width: 40px; height: 40px; }
+	.up { width: 40px; height: 40px; }
+	.up .ic { width: 18px; height: 18px; }
 	body.has-cookie .floats { bottom: calc(92px + var(--cookie-h, 0px)); }
 }
 .cookie { position: fixed; z-index: 45; left: 12px; right: 12px; bottom: 12px; width: min(560px, 100% - 24px); margin-inline: auto; padding: 18px 20px; background: #fff; border-radius: 20px; box-shadow: 0 14px 40px rgba(0, 0, 0, .22); font-size: 14.5px; }

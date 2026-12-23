@@ -80,7 +80,7 @@ echo ys_title( 'Бассейн и хамам', array( 'leaf' => true ) ); // php
 <p class="more"><a href="<?php echo esc_url( ys_url( 'bassejn' ) ); ?>">Подробнее о бассейне <?php echo ys_icon( 'go', 18 ); // phpcs:ignore ?></a></p>
 <?php
 echo ys_tip( 'pool' ); // phpcs:ignore
-echo ys_split( '<div data-zoom-group>' . ys_polaroid( 'bassejn', 'Крытый бассейн 18 × 6 м', 'green', 'l' ) . '</div>', ob_get_clean(), false, 'bassejn' ); // phpcs:ignore
+echo ys_split( '<div data-zoom-group>' . ys_polaroid( 'bassejn', 'Крытый бассейн 14 × 4 м', 'green', 'l' ) . '</div>', ob_get_clean(), false, 'bassejn' ); // phpcs:ignore
 
 ob_start();
 echo ys_title( 'Номера', array( 'mark' => 'Номера' ) ); // phpcs:ignore
