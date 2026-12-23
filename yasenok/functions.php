@@ -8,7 +8,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'YS_VER', '1.0.2' );
+define( 'YS_VER', '1.0.3' );
 
 require_once get_theme_file_path( 'inc/settings.php' );
 require_once get_theme_file_path( 'inc/data.php' );
@@ -149,9 +149,10 @@ add_action( 'wp_head', function () {
 		echo '<link rel="preload" href="' . esc_url( get_theme_file_uri( 'assets/fonts/' . $f . '.woff2' ) ) . '" as="font" type="font/woff2" crossorigin>' . "\n";
 	}
 	if ( ! has_site_icon() ) {
-		echo '<link rel="icon" href="' . esc_url( get_theme_file_uri( 'assets/brand/icon-32.png' ) ) . '" sizes="32x32">' . "\n";
-		echo '<link rel="icon" href="' . esc_url( get_theme_file_uri( 'assets/brand/icon-512.png' ) ) . '" sizes="512x512">' . "\n";
-		echo '<link rel="apple-touch-icon" href="' . esc_url( get_theme_file_uri( 'assets/brand/icon-180.png' ) ) . '">' . "\n";
+		echo '<link rel="icon" href="' . esc_url( ys_brand( 'favicon.ico' ) ) . '" sizes="48x48">' . "\n";
+		echo '<link rel="icon" href="' . esc_url( ys_brand( 'icon-32.png' ) ) . '" sizes="32x32" type="image/png">' . "\n";
+		echo '<link rel="icon" href="' . esc_url( ys_brand( 'icon-192.png' ) ) . '" sizes="192x192" type="image/png">' . "\n";
+		echo '<link rel="apple-touch-icon" href="' . esc_url( ys_brand( 'icon-180.png' ) ) . '">' . "\n";
 	}
 }, 1 );
 
@@ -176,6 +177,11 @@ add_action( 'wp_head', function () {
 }, 6 );
 
 /* ---------- Мелкие помощники ---------- */
+/** Файл из assets/brand с меткой версии: после замены логотипа или иконки браузеры возьмут новый файл. */
+function ys_brand( $file ) {
+	$p = get_theme_file_path( 'assets/brand/' . $file );
+	return get_theme_file_uri( 'assets/brand/' . $file ) . ( file_exists( $p ) ? '?v=' . filemtime( $p ) : '' );
+}
 /** Неразрывные пробелы после коротких слов и в «14 × 4 м», «53 200 ₽». */
 function ys_nb( $s ) {
 	$s = preg_replace( '/(?<=^|[\s(«—])(в|во|на|с|со|к|и|а|о|об|от|до|из|за|по|у|не|для|без|при|все|всё)\s+/iu', "$1\u{00A0}", $s );

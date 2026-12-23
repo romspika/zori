@@ -1,7 +1,7 @@
 </main>
 <footer class="foot">
 	<div class="wrap foot__main">
-		<a class="foot__logo" href="<?php echo esc_url( home_url( '/' ) ); ?>"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/brand/logo.webp' ) ); ?>" width="245" height="53" alt="Ясенок — детский лагерь" loading="lazy"></a>
+		<a class="foot__logo" href="<?php echo esc_url( home_url( '/' ) ); ?>"><img src="<?php echo esc_url( ys_brand( 'logo.webp' ) ); ?>" width="229" height="52" alt="Ясенок — детский лагерь" loading="lazy"></a>
 		<a class="foot__link foot__tel" href="<?php echo esc_attr( ys_phone_href() ); ?>"><?php echo ys_icon( 'phone', 22 ); // phpcs:ignore ?><?php echo esc_html( ys_phone() ); ?></a>
 		<a class="foot__link" href="mailto:<?php echo esc_attr( ys_email() ); ?>"><?php echo ys_icon( 'mail', 22 ); // phpcs:ignore ?><?php echo esc_html( ys_email() ); ?></a>
 		<?php if ( ys_messengers() ) : ?><div class="msgs msgs--row"><?php echo ys_messenger_links( 26 ); // phpcs:ignore ?></div><?php endif; ?>

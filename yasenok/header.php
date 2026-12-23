@@ -18,7 +18,7 @@ $ys_about = 'o-lagere' === $ys_here || in_array( $ys_here, $ys_sub, true );
 ?>
 <header class="top" id="top" tabindex="-1">
 	<div class="wrap top__in">
-		<a class="logo" href="<?php echo esc_url( home_url( '/' ) ); ?>"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/brand/logo.webp' ) ); ?>" width="306" height="66" alt="Ясенок — детский лагерь, на главную"></a>
+		<a class="logo" href="<?php echo esc_url( home_url( '/' ) ); ?>"><img src="<?php echo esc_url( ys_brand( 'logo.webp' ) ); ?>" width="291" height="66" alt="Ясенок — детский лагерь, на главную"></a>
 		<nav class="menu" id="menu" aria-label="Разделы сайта">
 			<div class="menu__drop">
 				<a class="menu__parent" href="<?php echo esc_url( ys_url( 'o-lagere' ) ); ?>"<?php echo $ys_about ? ' aria-current="page"' : ''; ?>>О лагере</a>
